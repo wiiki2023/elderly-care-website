@@ -4,661 +4,376 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>长寿乐爱（AI）｜让每一份关心，都能走到家里</title>
-  <meta name="description" content="长寿乐爱，扎根社区、服务居家老人与家庭的养老服务品牌。将有温度的真人服务、贯穿服务全过程的数字系统与有边界的 AI 辅助能力结合起来，提供24小时住家保姆、住院一对一照护、4小时陪诊及上海中心城区中环内分时钟点工服务。" />
-  <!-- 引入中文人文衬线体、无衬线正文字体及精密等宽数字西文字体 -->
+  <meta name="description" content="长寿乐爱，扎根社区、服务居家老人与家庭的养老服务品牌。将有温度的真人服务、贯穿服务全过程的数字系统与 AI 辅助能力结合起来，提供24小时住家保姆、住院一对一照护、4小时陪诊及上海中心城区中环内分时钟点工服务。" />
+  <!-- 引入圆润现代的西文数字字体 Nunito 与兜底中文 Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- 引入免费商用开源中文字体：寒蝉半圆体 -->
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/243/main/result.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 顶部导航栏：磨砂玻璃材质 + 品牌 AI 标识 + 大字关怀模式 -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
+  <!-- 顶部磨砂奶油导航栏 -->
+  <header class="top" id="site-header">
+    <nav class="nav" aria-label="主导航">
       <a href="#top" class="brand" aria-label="返回长寿乐爱首页">
-        <span class="brand-mark" aria-hidden="true">
-          <!-- 专属品牌标识：温润家宅轮廓 + AI 星芒心形 -->
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-            <path d="M16 4L4.5 13.2V25.5C4.5 26.6046 5.39543 27.5 6.5 27.5H25.5C26.6046 27.5 27.5 26.6046 27.5 25.5V13.2L16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M16 22.8C16 22.8 10.6 19.3 10.6 15.3C10.6 13.3 12.2 11.7 14.1 11.7C15.1 11.7 15.6 12.1 16 12.8C16.4 12.1 16.9 11.7 17.9 11.7C19.8 11.7 21.4 13.3 21.4 15.3C21.4 19.3 16 22.8 16 22.8Z" fill="#D9754E"/>
-            <path d="M23.5 6.2L24.1 7.9L25.8 8.5L24.1 9.1L23.5 10.8L22.9 9.1L21.2 8.5L22.9 7.9L23.5 6.2Z" fill="#2FA690"/>
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4L4.5 13.2V25.5C4.5 26.6046 5.39543 27.5 6.5 27.5H25.5C26.6046 27.5 27.5 26.6046 27.5 25.5V13.2L16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 22.8C16 22.8 10.6 19.3 10.6 15.3C10.6 13.3 12.2 11.7 14.1 11.7C15.1 11.7 15.6 12.1 16 12.8C16.4 12.1 16.9 11.7 17.9 11.7C19.8 11.7 21.4 13.3 21.4 15.3C21.4 19.3 16 22.8 16 22.8Z" fill="#ae683d"/>
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-title-row">
+          <span class="brand-name-row">
             <strong>长寿乐爱</strong>
-            <span class="brand-ai-pill" aria-label="AI 智能辅助">AI</span>
+            <span class="brand-ai-badge" aria-label="AI 智能辅助">AI</span>
           </span>
-          <small>有温度的养老 · 有边界的 AI</small>
+          <small>社区居家养老 · 温暖到家</small>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="主导航">
-        <a href="#empathy">服务初心</a>
+      <div class="navlinks">
+        <a href="#story">一家人的故事</a>
         <a href="#services">四项服务</a>
-        <a href="#process">服务流程</a>
-        <a href="#ai-tech">数字与AI</a>
-        <a href="#values">价值观与愿景</a>
-      </nav>
+        <a href="#process">如何服务</a>
+        <a href="#ai">AI 与人</a>
+        <a href="#future">未来方向</a>
+      </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn-font-toggle" id="font-toggle-btn" aria-pressed="false" title="切换大字关怀模式，方便长辈阅读">
+      <div class="nav-actions">
+        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" title="切换大字关怀模式，方便长辈阅读">
           <span class="font-icon">Aa</span>
           <span class="font-label">大字模式</span>
         </button>
-        <button type="button" class="btn btn-primary btn-sm open-consult-modal">预约沟通</button>
+        <button type="button" class="nav-cta-btn open-consult-modal">预约沟通</button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="打开菜单" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- 移动端抽屉导航 -->
+    <!-- 移动端抽屉菜单 -->
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-      <a href="#empathy" class="mobile-link">服务初心</a>
+      <a href="#story" class="mobile-link">一家人的故事</a>
       <a href="#services" class="mobile-link">四项服务</a>
-      <a href="#process" class="mobile-link">服务流程</a>
-      <a href="#ai-tech" class="mobile-link">数字与AI</a>
-      <a href="#values" class="mobile-link">价值观与愿景</a>
-      <button type="button" class="btn btn-primary open-consult-modal mobile-cta">预约前期沟通</button>
+      <a href="#process" class="mobile-link">如何服务</a>
+      <a href="#ai" class="mobile-link">AI 与人</a>
+      <a href="#future" class="mobile-link">未来方向</a>
+      <button type="button" class="btn mobile-cta open-consult-modal">预约顾问沟通</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- 1. 首屏主视觉（Hero）：暖光人文 × AI 协同微界面 -->
+    <!-- 首屏宽幅温暖卡通画框（严格复刻参考网页渐变融合风格，不遮挡人物） -->
     <section class="hero">
-      <div class="hero-ambient-grid" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>长寿乐爱 · AI 赋能社区居家养老</span>
-          </div>
-          <h1>让每一份关心，<br />都能走到家里。</h1>
-          <p class="hero-lead">
-            我们正在筹建一家扎根社区、服务居家老人与家庭的养老服务公司——<strong>长寿乐爱</strong>（爱，也是 AI）。我们希望将<strong>有温度的真人服务</strong>、贯穿服务全过程的<strong>数字系统</strong>与 <strong>AI 辅助能力</strong>结合起来，让老人在熟悉的生活中获得合适的支持，也让关心他们的家人多一份安心。
-          </p>
-          <blockquote class="hero-subquote">
-            “好的养老服务，从认识一个人开始。了解他的生活习惯、身体状况、个人意愿，以及家庭正在面对的困难，才能找到真正适合他的帮助。”
-          </blockquote>
-          <div class="hero-actions">
-            <a href="#services" class="btn btn-primary btn-lg">了解四项首期服务</a>
-            <button type="button" class="btn btn-outline btn-lg open-consult-modal">预约顾问沟通</button>
-          </div>
-          <div class="hero-trust-row">
-            <div class="trust-item">
-              <span class="trust-dot" aria-hidden="true"></span>
-              <span>养老顾问一对一需求沟通</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-dot" aria-hidden="true"></span>
-              <span>服务全过程透明约定与跟进</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-dot" aria-hidden="true"></span>
-              <span>上海中心城区中环内可享分时服务</span>
-            </div>
-          </div>
+      <div class="hero-copy reveal">
+        <span class="eyebrow">长寿乐爱（AI） · 扎根社区的居家养老服务</span>
+        <h1>让每一份关心，<br /><em>都能走到家里。</em></h1>
+        <p class="lead">
+          我们正在筹建一家扎根社区、服务居家老人与家庭的养老服务公司——<strong>长寿乐爱</strong>（爱，也是 AI）。将有温度的真人服务、贯穿服务全过程的数字系统与 AI 辅助能力结合起来，让老人在熟悉的生活中获得合适的支持，也让关心他们的家人多一份安心。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#services">了解四项服务 ↓</a>
+          <button type="button" class="btn btn-soft open-consult-modal">预约顾问沟通</button>
         </div>
+        <p class="hint">好的养老服务，从认识一个人开始。</p>
+      </div>
+    </section>
 
-        <div class="hero-visual reveal">
-          <div class="hero-image-card">
-            <img src="assets/hero-home-care.jpg" alt="长寿乐爱养老顾问小晴在温馨居家客厅与阿寿爷爷、阿乐奶奶亲切交谈" loading="eager" />
+    <!-- 01 / 一家人的故事与服务初心 -->
+    <section class="section" id="story">
+      <div class="head reveal">
+        <div>
+          <span class="eyebrow">01 / 从老人的生活出发，也看见家人的不容易</span>
+          <h2>被照顾的人，<br />和照顾他的人，都需要支持。</h2>
+        </div>
+      </div>
 
-            <!-- 右上角：AI 质感磨砂浮卡 -->
-            <div class="floating-ai-card">
-              <div class="floating-ai-head">
-                <span class="pulse-dot pulse-dot-teal" aria-hidden="true"></span>
-                <strong>AI 协同记录</strong>
-              </div>
-              <span>授权整理沟通纪要 · 同步家属待办</span>
-            </div>
-
-            <!-- 左下角：真人温度磨砂浮卡 -->
-            <div class="floating-badge">
-              <div class="badge-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 21s-7-4.35-9.5-8.5C.6 9.3 2.5 5.5 6 4.7c2-.5 4 .3 5.2 1.8L12 7.5l.8-1c1.2-1.5 3.2-2.3 5.2-1.8 3.5.8 5.4 4.6 3.5 7.8C19 16.65 12 21 12 21z"/>
-                </svg>
-              </div>
-              <div>
-                <strong>养老顾问小晴 · 真人跟进</strong>
-                <span>从一次沟通、一次上门开始，让每一次照顾都有回应</span>
-              </div>
-            </div>
-          </div>
+      <div class="story reveal">
+        <img src="assets/story.png" alt="阿寿爷爷、阿乐奶奶、女儿与照护人员的暖冬照护故事六格漫画" loading="lazy" />
+        <div>
+          <span class="label">从认识一个人开始</span>
+          <h3>了解他的生活习惯、身体状况与个人意愿，才能找到真正适合的帮助。</h3>
+          <p>
+            随着年龄增长，原本熟悉的日常，可能渐渐需要他人的帮助。照顾老人的伴侣也会疲惫，子女需要在工作、家庭与父母之间来回奔忙。很多时候，一个家庭需要有人认真听懂他们的处境，并把合适的帮助安排妥当。
+          </p>
+          <p class="quote">
+            我们希望成为老人和家庭身边长期、可信赖的服务伙伴。从一次沟通、一次上门开始，逐步建立了解，在需要时提供支持，在服务后持续跟进，让每一次照顾都有回应、有衔接。
+          </p>
+          <p class="notice">漫画故事用于温暖示意家庭日常照护场景；具体服务内容由顾问与您共同沟通确认。</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. 品牌初心：从老人的生活出发，也看见家人的不容易 -->
-    <section class="section empathy-section" id="empathy">
-      <div class="container">
-        <div class="empathy-grid">
-          <div class="empathy-image-wrap reveal">
-            <div class="empathy-image-frame">
-              <img src="assets/companion-walk.jpg" alt="社区梧桐树荫下护理员芳姐温和陪伴阿乐奶奶散步交谈" loading="lazy" />
-              <div class="empathy-caption-glass">
-                <span class="caption-dot" aria-hidden="true"></span>
-                <span>护理员芳姐与阿乐奶奶 · 在熟悉的生活节奏里获得恰如其分的支持</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="empathy-content reveal">
-            <span class="section-tag">理解与陪伴</span>
-            <h2 class="section-title">从老人的生活出发，<br />也看见家人的不容易</h2>
-            <p class="section-p">
-              随着年龄增长，原本熟悉的日常，可能渐渐需要他人的帮助。照顾老人的伴侣也会疲惫，子女需要在工作、家庭与父母之间来回奔忙。
-            </p>
-            <p class="section-p">
-              很多时候，一个家庭需要有人认真听懂他们的处境，并把合适的帮助安排妥当。
-            </p>
-            <div class="highlight-box">
-              <p>
-                我们希望成为老人和家庭身边<strong>长期、可信赖的服务伙伴</strong>。从一次沟通、一次上门开始，逐步建立了解，在需要时提供支持，在服务后持续跟进，让每一次照顾都有回应、有衔接。
-              </p>
-            </div>
-          </div>
+    <!-- 价值观深苔绿宽带 -->
+    <section class="band" id="values">
+      <div class="section">
+        <span class="eyebrow band-eyebrow">我们的价值观</span>
+        <h2 class="band-title">尊重人 · 服务人 · 成就人</h2>
+        <div class="values">
+          <article class="reveal">
+            <b>尊重人</b>
+            <p>尊重老人的意愿、习惯、隐私与选择，也理解家属的处境，尊重服务人员的劳动和付出。</p>
+          </article>
+          <article class="reveal">
+            <b>服务人</b>
+            <p>从真实需要出发，认真对待每一次沟通，把约定的事情落实，在出现问题时主动回应、及时处理。</p>
+          </article>
+          <article class="reveal">
+            <b>成就人</b>
+            <p>支持老人保有力所能及的自主生活，让家庭获得帮助，也让认真服务的人得到成长机会、职业尊重和合理回报。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. 四项核心服务（Bento 精密网格卡片） -->
-    <section class="section services-section" id="services">
-      <div class="container">
-        <div class="section-header center reveal">
-          <span class="section-tag">首期服务体系</span>
-          <h2 class="section-title">四项服务，回应老人和家庭的不同需要</h2>
-          <p class="section-desc">
-            首期服务围绕日常居家、住院照护与外出就医展开。服务开展前，我们会先沟通老人的情况、家庭需求与服务条件，共同确认具体内容和安排。
+    <!-- 02 / 首期四项服务 -->
+    <section class="section" id="services">
+      <div class="head reveal">
+        <div>
+          <span class="eyebrow">02 / 首期四项服务</span>
+          <h2>四项服务，回应老人和<br />家庭的不同需要。</h2>
+        </div>
+        <p>
+          首期服务围绕日常居家、住院照护与外出就医展开。服务开展前，我们会先沟通老人的情况、家庭需求与服务条件，共同确认具体内容和安排。
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 服务 01 -->
+        <article class="service-card reveal">
+          <div class="service-card-head">
+            <span class="service-num">01</span>
+            <span class="label">长期居家照料</span>
+          </div>
+          <h3>24小时住家为老保姆服务</h3>
+          <p>
+            面向需要长期居家照料的老人及家庭，安排住家服务人员，围绕双方约定提供生活照料与日常陪伴，让老人在熟悉的家中获得持续支持，也帮助家人分担照顾压力。
           </p>
+          <div class="service-card-foot">
+            <span class="service-tag-text">生活照料 · 日常陪伴</span>
+            <button type="button" class="link-btn open-consult-modal" data-service="24小时住家为老保姆服务">咨询此项服务 →</button>
+          </div>
+        </article>
+
+        <!-- 服务 02 -->
+        <article class="service-card reveal">
+          <div class="service-card-head">
+            <span class="service-num">02</span>
+            <span class="label">住院专人陪护</span>
+          </div>
+          <h3>24小时住院一对一照护服务</h3>
+          <p>
+            面向住院期间需要专人照顾的老人，提供一对一生活照护，协助应对住院期间的日常生活需要，并按约定向家属反馈照护情况。
+          </p>
+          <p class="service-boundary">
+            具体服务遵循医院管理要求，不替代医护人员开展诊疗及专业护理操作。
+          </p>
+          <div class="service-card-foot">
+            <span class="service-tag-text">生活照护 · 按约反馈</span>
+            <button type="button" class="link-btn open-consult-modal" data-service="24小时住院一对一照护服务">咨询此项服务 →</button>
+          </div>
+        </article>
+
+        <!-- 服务 03 -->
+        <article class="service-card reveal">
+          <div class="service-card-head">
+            <span class="service-num">03</span>
+            <span class="label">外出就医陪伴</span>
+          </div>
+          <h3>陪诊服务｜每次4小时</h3>
+          <p>
+            面向需要有人陪同就医的老人及家庭，提供每次4小时的陪诊服务，协助就诊流程、院内引导及信息记录，让老人就医有人陪伴，也帮助家属了解就诊过程中的相关安排。
+          </p>
+          <div class="service-card-foot">
+            <span class="service-tag-text">流程协助 · 院内引导 · 信息记录</span>
+            <button type="button" class="link-btn open-consult-modal" data-service="陪诊服务｜每次4小时">预约陪诊服务 →</button>
+          </div>
+        </article>
+
+        <!-- 服务 04 -->
+        <article class="service-card reveal">
+          <div class="service-card-head">
+            <span class="service-num">04</span>
+            <span class="label label-warm">上海中心城区中环内</span>
+          </div>
+          <h3>分时钟点工为老服务｜上海中心城区中环内</h3>
+          <p>
+            面向暂不需要住家照料、但在部分时段需要帮助的居家老人，在上海中心城区中环内提供分时钟点工为老服务。根据约定时段与具体需求，安排生活协助及家务支持，让家庭可以按需选择适合的帮助。
+          </p>
+          <div class="service-card-foot">
+            <span class="service-tag-text">按需选择 · 生活协助与家务</span>
+            <button type="button" class="link-btn open-consult-modal" data-service="分时钟点工为老服务｜上海中心城区中环内">咨询分时服务 →</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice-box reveal">
+        <strong>关于服务安排的说明：</strong>住家与住院服务中的“24小时”，指相应的照护服务安排。具体作息、夜间照护需求、休息与替班方式，在服务前明确约定。
+      </div>
+    </section>
+
+    <!-- 03 / 一次服务如何发生（交互式 4 步切换面板） -->
+    <section class="section section-compact-top" id="process">
+      <div class="head reveal">
+        <div>
+          <span class="eyebrow">03 / 把需要听清楚，把服务落实好</span>
+          <h2>从一次认真倾听，<br />到持续跟进的照顾。</h2>
         </div>
+        <p>
+          无论选择哪一项服务，我们都希望先认真了解老人，再安排合适的人员。点击每一步，看看我们如何把约定落实好。
+        </p>
+      </div>
 
-        <div class="services-grid">
-          <!-- 服务 01 -->
-          <article class="service-card spotlight-card reveal">
-            <div class="service-card-top">
-              <span class="service-num tabular-num">01 · 24h</span>
-              <span class="service-badge">长期居家照料</span>
-            </div>
-            <div class="service-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
-              </svg>
-            </div>
-            <h3>24小时住家为老保姆服务</h3>
-            <p class="service-text">
-              面向需要长期居家照料的老人及家庭，安排住家服务人员，围绕双方约定提供生活照料与日常陪伴，让老人在熟悉的家中获得持续支持，也帮助家人分担照顾压力。
-            </p>
-            <div class="service-pills">
-              <span class="pill">生活照料</span>
-              <span class="pill">日常陪伴</span>
-              <span class="pill">住家持续支持</span>
-            </div>
-            <div class="service-meta">
-              <span>双方约定作息与替班安排</span>
-              <button type="button" class="text-link open-consult-modal" data-service="24小时住家为老保姆服务">咨询此项服务 →</button>
-            </div>
-          </article>
+      <div class="tabs" role="tablist" aria-label="服务步骤">
+        <button type="button" role="tab" aria-selected="true" data-panel="0">01 前期沟通</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="1">02 确认匹配</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="2">03 服务交付</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="3">04 回访改进</button>
+      </div>
 
-          <!-- 服务 02 -->
-          <article class="service-card spotlight-card reveal">
-            <div class="service-card-top">
-              <span class="service-num tabular-num">02 · 24h</span>
-              <span class="service-badge">住院专人陪护</span>
-            </div>
-            <div class="service-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="M12 8v8M8 12h8"/>
-              </svg>
-            </div>
-            <h3>24小时住院一对一照护服务</h3>
-            <p class="service-text">
-              面向住院期间需要专人照顾的老人，提供一对一生活照护，协助应对住院期间的日常生活需要，并按约定向家属反馈照护情况。
-            </p>
-            <p class="service-note">
-              注：具体服务遵循医院管理要求，不替代医护人员开展诊疗及专业护理操作。
-            </p>
-            <div class="service-pills">
-              <span class="pill">一对一生活照护</span>
-              <span class="pill">按约反馈情况</span>
-              <span class="pill">严守医护边界</span>
-            </div>
-            <div class="service-meta">
-              <span>住院期间专人生活支持</span>
-              <button type="button" class="text-link open-consult-modal" data-service="24小时住院一对一照护服务">咨询此项服务 →</button>
-            </div>
-          </article>
-
-          <!-- 服务 03 -->
-          <article class="service-card spotlight-card reveal">
-            <div class="service-card-top">
-              <span class="service-num tabular-num">03 · 4h</span>
-              <span class="service-badge">每次 4 小时</span>
-            </div>
-            <div class="service-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7v5l3 2"/>
-              </svg>
-            </div>
-            <h3>陪诊服务｜每次4小时</h3>
-            <p class="service-text">
-              面向需要有人陪同就医的老人及家庭，提供每次4小时的陪诊服务，协助就诊流程、院内引导及信息记录，让老人就医有人陪伴，也帮助家属了解就诊过程中的相关安排。
-            </p>
-            <div class="service-pills">
-              <span class="pill">就诊流程协助</span>
-              <span class="pill">院内全程引导</span>
-              <span class="pill">就诊信息记录</span>
-            </div>
-            <div class="service-meta">
-              <span>让老人就医不孤单、信息更清楚</span>
-              <button type="button" class="text-link open-consult-modal" data-service="陪诊服务｜每次4小时">预约陪诊服务 →</button>
-            </div>
-          </article>
-
-          <!-- 服务 04 -->
-          <article class="service-card spotlight-card reveal">
-            <div class="service-card-top">
-              <span class="service-num tabular-num">04 · 灵活分时</span>
-              <span class="service-badge badge-accent">上海中心城区中环内</span>
-            </div>
-            <div class="service-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9"/>
-                <path d="M3.6 15h4.8M12 7v5l3 1.5"/>
-              </svg>
-            </div>
-            <h3>分时钟点工为老服务｜上海中心城区中环内</h3>
-            <p class="service-text">
-              面向暂不需要住家照料、但在部分时段需要帮助的居家老人，在上海中心城区中环内提供分时钟点工为老服务。根据约定时段与具体需求，安排生活协助及家务支持，让家庭可以按需选择适合的帮助。
-            </p>
-            <div class="service-pills">
-              <span class="pill">按需约定时段</span>
-              <span class="pill">居家生活协助</span>
-              <span class="pill">精细家务支持</span>
-            </div>
-            <div class="service-meta">
-              <span>覆盖上海中心城区中环内</span>
-              <button type="button" class="text-link open-consult-modal" data-service="分时钟点工为老服务｜上海中心城区中环内">咨询分时服务 →</button>
-            </div>
-          </article>
+      <div class="panel reveal" role="tabpanel" aria-live="polite">
+        <div class="num" id="stepnum">01</div>
+        <div>
+          <h3 id="steptitle">先认真了解老人，也听懂家人的处境</h3>
+          <p id="stepbody">由养老顾问与老人及家属共同沟通，了解老人的生活习惯、身体状况、个人意愿以及家庭正在面对的实际困难。</p>
+          <p id="stepnote">从前期沟通开始建立彼此信任，让后续安排真正贴合老人原来的生活。</p>
         </div>
+      </div>
 
-        <!-- 24小时透明约定信任横幅 -->
-        <div class="service-clarification reveal">
-          <div class="clarification-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="M9 12l2 2 4-4"/>
-            </svg>
+      <div class="flow reveal">
+        <span>前期沟通</span>
+        <span>方案确认</span>
+        <span>人员匹配</span>
+        <span>服务交付</span>
+        <span>回访改进</span>
+        <span>理解持续更新 ↺</span>
+      </div>
+    </section>
+
+    <!-- 04 / AI 与人的工作方式（明亮浅草奶绿区 + 五方入口） -->
+    <section class="ai" id="ai">
+      <div class="section">
+        <div class="head reveal">
+          <div>
+            <span class="eyebrow">04 / AI 帮人省下时间，人把时间留给人</span>
+            <h2>把事务交给 AI，<br />把时间与温度留给人。</h2>
           </div>
           <p>
-            <strong>关于服务时长的透明约定：</strong>住家与住院服务中的“24小时”，指相应的照护服务安排。具体作息、夜间照护需求、休息与替班方式，均会在服务开展前与老人及家属明确约定。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 服务流程：流动链路时间轴 + 小红书人物伙伴展示 -->
-    <section class="section process-section" id="process">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">全周期服务保障</span>
-          <h2 class="section-title">把需要听清楚，把服务落实好</h2>
-          <p class="section-desc">
-            无论选择哪一项服务，我们都希望先认真了解老人，再安排合适的人员。由养老顾问与老人及家属共同沟通，让各方都清楚：需要做什么、由谁负责、遇到变化怎样联系和处理。
+            我们计划从创业之初，就把 AI 融入日常服务与组织协作。让顾问有更多时间倾听，照护人员有更多精力照顾，管理者能够更及时地支持一线。
           </p>
         </div>
 
-        <div class="process-track">
-          <div class="process-steps">
-            <div class="process-step reveal">
-              <div class="step-index tabular-num">01</div>
-              <h3>前期沟通与了解</h3>
-              <p>养老顾问与老人及家属深入沟通，认真倾听老人的生活习惯、身体状况、个人意愿以及家庭的现实条件。</p>
-            </div>
-            <div class="process-step reveal">
-              <div class="step-index tabular-num">02</div>
-              <h3>方案确认与匹配</h3>
-              <p>共同确认具体服务内容、作息与衔接约定，由顾问协调并匹配真正合适、值得信赖的服务人员。</p>
-            </div>
-            <div class="process-step reveal">
-              <div class="step-index tabular-num">03</div>
-              <h3>服务交付与跟进</h3>
-              <p>服务开展过程中持续跟进，权责明确，确保遇到任何突发状况或需要调整时，都能第一时间联系和处理。</p>
-            </div>
-            <div class="process-step reveal">
-              <div class="step-index tabular-num">04</div>
-              <h3>持续回访与陪伴</h3>
-              <p>随着服务持续开展，更深入地认识每一位老人，通过定期回访改进服务，让后续支持跟上生活与需求的变化。</p>
-            </div>
-          </div>
+        <div class="ai-layout">
+          <article class="ai-card reveal">
+            <div class="circle">团队<br />AI 协作</div>
+            <h3>在日常服务与组织协作中</h3>
+            <p>
+              在获得授权的范围内，AI 可以帮助团队整理沟通和服务记录、提醒待办、汇总反馈，减少重复事务，让信息更顺畅地传递，让需要跟进的事情得到关注。
+            </p>
+            <p>
+              需求确认、服务安排、关键判断与责任承担，始终由相应的服务人员负责。
+            </p>
+          </article>
+
+          <article class="ai-card reveal">
+            <div class="circle">老人<br />专属 AI</div>
+            <h3>探索适合老人的专属入口</h3>
+            <p>
+              面向未来，我们希望探索适合老人的专属 AI 助手，为日常交流、生活提醒和联系服务提供更便捷的入口。
+            </p>
+            <p>
+              是否使用、哪些信息可以记录和共享，应尊重老人意愿，并与相关使用者明确约定。
+            </p>
+          </article>
         </div>
 
-        <!-- 社区大家庭与照护团队插画展示 -->
-        <div class="team-showcase reveal">
-          <div class="team-showcase-media">
-            <img src="assets/family-team.jpg" alt="长寿乐爱社区大家庭全家福：阿寿爷爷、阿乐奶奶、家庭成员、护理员芳姐与社区管家团队" loading="lazy" />
+        <p class="quote ai-quote reveal">
+          技术的价值，最终要体现在人的体验上。我们计划逐步建设连接老人、家属、养老顾问、照护人员与管理团队的数字服务系统，让服务安排、过程记录与反馈更好地衔接。
+        </p>
+
+        <!-- 连接服务的五个入口 -->
+        <div class="roles-header reveal">
+          <span class="eyebrow">连接服务的五个角色入口</span>
+          <h3>让老人、家属与服务团队都清楚：需要做什么、由谁负责</h3>
+        </div>
+        <div class="roles">
+          <div class="role reveal">
+            <b>老人</b>
+            <span>表达生活习惯与意愿<br />便捷联系服务伙伴</span>
           </div>
-          <div class="team-showcase-text">
-            <span class="section-tag">身边的照护伙伴</span>
-            <h3>让老人、家属与服务者彼此看见</h3>
-            <p>
-              在社区日常中，专业上门护理员与年轻社区管家共同围绕老人与家庭的真实生活展开协作——既尊重长辈原本的习惯，也分担子女与伴侣的照顾压力。
-            </p>
-            <div class="character-tags" aria-label="长寿乐爱人物伙伴">
-              <span class="char-tag">阿寿爷爷 &amp; 阿乐奶奶</span>
-              <span class="char-tag">社区家庭成员</span>
-              <span class="char-tag">上门护理员 · 芳姐</span>
-              <span class="char-tag">社区管家团队</span>
-            </div>
+          <div class="role reveal">
+            <b>家属</b>
+            <span>经授权按约定了解<br />服务安排与进展反馈</span>
+          </div>
+          <div class="role reveal">
+            <b>养老顾问</b>
+            <span>倾听理解家庭需要<br />确认方案与持续回访</span>
+          </div>
+          <div class="role reveal">
+            <b>照护人员</b>
+            <span>明确服务约定内容<br />专注用心做好交付</span>
+          </div>
+          <div class="role reveal">
+            <b>管理团队</b>
+            <span>及时看见变化与需求<br />有力支持一线服务</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 科技向善：AI 帮人省下时间，人把时间留给人 -->
-    <section class="section ai-section" id="ai-tech">
-      <div class="ai-grid-overlay" aria-hidden="true"></div>
-      <div class="container ai-container">
-        <div class="ai-header reveal">
-          <span class="section-tag tag-light">有边界、有温度的技术 · 爱即 AI</span>
-          <h2 class="section-title">AI 帮人省下时间，人把时间留给人</h2>
-          <p class="section-desc">
-            我们计划从创业之初，就把 AI 融入日常服务与组织协作。技术的价值，最终要体现在人的体验上——需求确认、服务安排、关键判断与责任承担，始终由相应的服务人员负责。
+    <!-- 05 / 发展路径与使命愿景 -->
+    <section class="section" id="future">
+      <div class="head reveal">
+        <div>
+          <span class="eyebrow">05 / 先亲自做好，再支持更多人一起做好</span>
+          <h2>从一户家庭开始，<br />走向更多社区家庭。</h2>
+        </div>
+        <p>
+          我们的起点，是亲自走进社区、走进家庭，把服务做扎实，形成能够持续改进的服务方式，再与更多愿意认真做服务的人同行。
+        </p>
+      </div>
+
+      <div class="stages">
+        <article class="stage reveal">
+          <small>第一步 · 深入社区亲自运营</small>
+          <h3>把每户家庭的服务做扎实</h3>
+          <p>
+            通过真实运营，逐步验证家庭需要什么、愿意为什么付费，怎样组织稳定的服务交付，以及怎样让服务者获得合理回报、让公司持续经营。
           </p>
-        </div>
-
-        <!-- 交互式：长寿乐爱 AI 与数字协同体验窗 -->
-        <div class="ai-console reveal">
-          <div class="ai-console-bar">
-            <div class="console-brand">
-              <span class="pulse-dot pulse-dot-teal" aria-hidden="true"></span>
-              <span>长寿乐爱 · AI 与数字协同体验窗</span>
-            </div>
-            <div class="ai-tabs" role="tablist" aria-label="AI 协同能力演示切换">
-              <button type="button" class="ai-tab-btn active" role="tab" aria-selected="true" aria-controls="panel-team" id="tab-team" data-ai-tab="team">
-                01 团队 AI 协作助理
-              </button>
-              <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" aria-controls="panel-network" id="tab-network" data-ai-tab="network">
-                02 五方数字协同网络
-              </button>
-              <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" aria-controls="panel-elder" id="tab-elder" data-ai-tab="elder">
-                03 老人专属 AI 助手
-              </button>
-            </div>
-          </div>
-
-          <div class="ai-console-body">
-            <!-- 标签页 1：团队 AI 协作助理 -->
-            <div class="ai-tab-panel active" id="panel-team" role="tabpanel" aria-labelledby="tab-team">
-              <div class="console-split">
-                <div class="console-card">
-                  <div class="console-card-label">经授权整理的沟通过程记录（示例）</div>
-                  <h4>阿寿爷爷居家服务需求沟通纪要</h4>
-                  <ul class="console-list">
-                    <li><strong>生活习惯：</strong>习惯早起喝温茶，午饭偏好软烂少油，下午喜欢在小区林荫道散步。</li>
-                    <li><strong>重点提醒：</strong>夜间起夜需留一盏小夜灯，每周二上午需跟进配药提醒。</li>
-                    <li><strong>家庭约定：</strong>周中由女儿对接服务反馈，周末安排上门回访。</li>
-                  </ul>
-                </div>
-                <div class="console-card console-card-accent">
-                  <div class="console-card-label">AI 自动生成的顾问待办与衔接提示</div>
-                  <div class="todo-item">
-                    <span class="todo-check">✓</span>
-                    <span>已整理沟通摘要，待养老顾问小晴核对后确认</span>
-                  </div>
-                  <div class="todo-item">
-                    <span class="todo-check">✓</span>
-                    <span>待办：服务前与家属确认夜间作息及替班约定</span>
-                  </div>
-                  <div class="todo-item">
-                    <span class="todo-check">✓</span>
-                    <span>提醒：7 天后自动触发第一次上门回访跟踪</span>
-                  </div>
-                  <div class="boundary-pill">
-                    <span>授权范围内辅助 · 关键判断与责任由服务人员承担</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 标签页 2：五方数字协同网络 -->
-            <div class="ai-tab-panel" id="panel-network" role="tabpanel" aria-labelledby="tab-network" hidden>
-              <div class="network-showcase">
-                <div class="network-hub">
-                  <span class="hub-badge">长寿乐爱数字服务中枢</span>
-                  <p>让每一次服务安排、过程记录与反馈更好地衔接</p>
-                </div>
-                <div class="network-nodes">
-                  <div class="net-node">
-                    <strong>老人</strong>
-                    <span>真实意愿与习惯被记住</span>
-                  </div>
-                  <div class="net-node">
-                    <strong>家属</strong>
-                    <span>按约定及时了解照护进展</span>
-                  </div>
-                  <div class="net-node">
-                    <strong>养老顾问</strong>
-                    <span>减少事务整理，专心倾听与协调</span>
-                  </div>
-                  <div class="net-node">
-                    <strong>照护人员</strong>
-                    <span>清晰明确服务要求，把精力留给照顾</span>
-                  </div>
-                  <div class="net-node">
-                    <strong>管理团队</strong>
-                    <span>及时看见变化，更好支持一线</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 标签页 3：老人专属 AI 助手（未来探索） -->
-            <div class="ai-tab-panel" id="panel-elder" role="tabpanel" aria-labelledby="tab-elder" hidden>
-              <div class="console-split">
-                <div class="console-card">
-                  <div class="console-card-label">面向未来的温和入口预览（探索中）</div>
-                  <div class="chat-bubble chat-ai">
-                    “阿乐奶奶早上好，今天上海降温，出门散步记得加件开衫；下午 3 点小晴会来回访。”
-                  </div>
-                  <div class="chat-bubble chat-elder">
-                    “好呀，帮我跟小晴说下午茶准备好啦。”
-                  </div>
-                </div>
-                <div class="console-card console-card-accent">
-                  <div class="console-card-label">严格尊重老人意愿与隐私边界</div>
-                  <div class="consent-row">
-                    <span>是否启用专属 AI 助手</span>
-                    <span class="consent-status">由老人自主决定</span>
-                  </div>
-                  <div class="consent-row">
-                    <span>可记录与共享的信息范围</span>
-                    <span class="consent-status">与使用者明确约定</span>
-                  </div>
-                  <div class="consent-row">
-                    <span>日常交流与生活提醒入口</span>
-                    <span class="consent-status">随时可联系真人顾问</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 三大核心说明卡片 -->
-        <div class="ai-cards">
-          <div class="ai-card spotlight-card reveal">
-            <div class="ai-card-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <path d="M14 2v6h6M8 13h8M8 17h5"/>
-              </svg>
-            </div>
-            <h3>减少事务负担，专注服务本身</h3>
-            <p>
-              在获得授权的范围内，AI 帮助团队整理沟通和服务记录、提醒待办、汇总反馈，减少重复事务，让信息顺畅传递。顾问有更多时间倾听，照护人员有更多精力照顾，管理者能更及时地支持一线。
-            </p>
-          </div>
-
-          <div class="ai-card spotlight-card reveal">
-            <div class="ai-card-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="5" r="3"/>
-                <circle cx="5" cy="19" r="3"/>
-                <circle cx="19" cy="19" r="3"/>
-                <path d="M10.5 7.5L6.5 16.5M13.5 7.5l4 9M8 19h8"/>
-              </svg>
-            </div>
-            <h3>连接多方的数字服务系统</h3>
-            <p>
-              逐步建设连接老人、家属、养老顾问、照护人员与管理团队的数字服务系统，让每一次服务安排、过程记录与反馈更好地衔接，让远方的家人也能踏实了解进展。
-            </p>
-          </div>
-
-          <div class="ai-card spotlight-card reveal">
-            <div class="ai-card-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 6v3a1.7 1.7 0 0 1-1.7 1.7h-4A1.7 1.7 0 0 1 8.3 18v-3C6.3 13.7 5 11.5 5 9a7 7 0 0 1 7-7z"/>
-                <path d="M9.5 22h5"/>
-              </svg>
-            </div>
-            <h3>探索尊重意愿的老人专属助手</h3>
-            <p>
-              面向未来，探索适合老人的专属 AI 助手，为日常交流、生活提醒和联系服务提供更便捷的入口。是否使用、哪些信息可以记录和共享，完全尊重老人意愿，并与相关使用者明确约定。
-            </p>
-          </div>
-        </div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="stage reveal">
+          <small>第二步 · 赋能更多同行者</small>
+          <h3>支持社区中小团队与个体服务者</h3>
+          <p>
+            在此基础上，将经过实践验证的服务方法、数字工具、AI 辅助能力、培训与运营支持，逐步提供给更多扎根社区的中小服务团队和个体服务者，帮助他们提升服务质量与经营能力。
+          </p>
+        </article>
       </div>
-    </section>
 
-    <!-- 6. 价值观与成长路径 -->
-    <section class="section values-section" id="values">
-      <div class="container">
-        <div class="section-header center reveal">
-          <span class="section-tag">核心价值观</span>
-          <h2 class="section-title">尊重人、服务人、成就人</h2>
-          <p class="section-desc">这是长寿乐爱希望始终坚持的价值观。</p>
-        </div>
-
-        <div class="values-grid">
-          <div class="value-card spotlight-card reveal">
-            <span class="value-watermark tabular-num" aria-hidden="true">01</span>
-            <span class="value-badge tabular-num">01 · RESPECT</span>
-            <h3>尊重人</h3>
-            <p>尊重老人的意愿、习惯、隐私与选择，也理解家属的处境，尊重服务人员的劳动和付出。</p>
-          </div>
-          <div class="value-card spotlight-card reveal">
-            <span class="value-watermark tabular-num" aria-hidden="true">02</span>
-            <span class="value-badge tabular-num">02 · SERVE</span>
-            <h3>服务人</h3>
-            <p>从真实需要出发，认真对待每一次沟通，把约定的事情落实，在出现问题时主动回应、及时处理。</p>
-          </div>
-          <div class="value-card spotlight-card reveal">
-            <span class="value-watermark tabular-num" aria-hidden="true">03</span>
-            <span class="value-badge tabular-num">03 · EMPOWER</span>
-            <h3>成就人</h3>
-            <p>支持老人保有力所能及的自主生活，让家庭获得帮助，也让认真服务的人得到成长机会、职业尊重和合理回报。</p>
-          </div>
-        </div>
-
-        <!-- 发展路径：先亲自做好，再支持更多人一起做好 -->
-        <div class="roadmap-panel reveal">
-          <div class="roadmap-left">
-            <span class="section-tag">脚踏实地的起点</span>
-            <h3>先亲自做好，<br />再支持更多人一起做好</h3>
-            <p>
-              我们的起点，是亲自走进社区、走进家庭，把服务做扎实。从一户家庭开始，形成能够持续改进的服务方式，再与更多愿意认真做服务的人同行。
-            </p>
-          </div>
-          <div class="roadmap-right">
-            <div class="roadmap-phase">
-              <div class="phase-marker">第一阶段 · 自营深耕</div>
-              <div>
-                <h4>深入社区真实运营</h4>
-                <p>通过真实运营，逐步验证家庭需要什么、愿意为什么付费，怎样组织稳定的服务交付，以及怎样让服务者获得合理回报、让公司持续经营。</p>
-              </div>
-            </div>
-            <div class="roadmap-arrow" aria-hidden="true">↓ 能力沉淀与同行赋能</div>
-            <div class="roadmap-phase">
-              <div class="phase-marker marker-ai">长期生态 · 开放赋能</div>
-              <div>
-                <h4>赋能更多社区服务者</h4>
-                <p>将经过实践验证的能力逐步提供给更多扎根社区的中小服务团队和个体服务者，帮助他们提升服务质量与经营能力。</p>
-                <div class="capability-pills">
-                  <span>服务方法</span>
-                  <span>数字工具</span>
-                  <span>AI 辅助能力</span>
-                  <span>培训与运营支持</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. 使命与长期愿景 -->
-    <section class="section vision-section">
-      <div class="container">
-        <div class="vision-box reveal">
-          <div class="vision-columns">
-            <div class="vision-col">
-              <span class="vision-label">我们的使命</span>
-              <p class="vision-mission">
-                让更多老人和家庭获得<br /><strong>有温度、可信赖、可持续</strong>的养老服务。
-              </p>
-            </div>
-            <div class="vision-divider" aria-hidden="true"></div>
-            <div class="vision-col">
-              <span class="vision-label">我们的长期愿景</span>
-              <div class="vision-metric">
-                <span class="metric-prefix">在 <strong>10</strong> 年里服务</span>
-                <div class="metric-number tabular-num" data-count-target="1000000">1,000,000</div>
-                <span class="metric-suffix">位老人</span>
-              </div>
-              <p class="vision-note">
-                这个愿景，要从每一次认真倾听、每一次如约上门、每一个得到回应的需要开始。
-              </p>
-            </div>
-          </div>
-
-          <div class="vision-footer-quote">
-            <p>让老人被尊重，让家庭有支持，让服务者有成长。</p>
-            <h3>长寿乐爱 · 让每一份关心，都能走到家里。</h3>
-            <button type="button" class="btn btn-primary btn-lg open-consult-modal">联系长寿乐爱养老顾问，开始第一次沟通</button>
-          </div>
-        </div>
+      <!-- 使命与十年愿景豆沙浅绿卡片 -->
+      <div class="vision reveal">
+        <span class="eyebrow">长寿乐爱的使命与长期愿景</span>
+        <p class="vision-mission">
+          <strong>我们的使命：</strong>让更多老人和家庭获得有温度、可信赖、可持续的养老服务。
+        </p>
+        <h2 class="vision-heading">我们的长期愿景：在十年里服务</h2>
+        <strong class="vision-number">100 万位老人</strong>
+        <p class="vision-sub">
+          这个愿景，要从每一次认真倾听、每一次如约上门、每一个得到回应的需要开始。<br />
+          让老人被尊重，让家庭有支持，让服务者有成长。让每一份关心，都能走到家里。
+        </p>
+        <button type="button" class="btn vision-cta open-consult-modal">联系长寿乐爱养老顾问，开始第一次沟通</button>
       </div>
     </section>
   </main>
 
-  <!-- 页脚 -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-row">
-          <strong>长寿乐爱</strong>
-          <span class="brand-ai-pill">AI</span>
-        </div>
-        <p>扎根社区 · 服务居家老人与家庭（有温度的养老 · 有边界的 AI）</p>
-      </div>
-      <div class="footer-links">
-        <a href="#empathy">服务初心</a>
-        <a href="#services">四项服务</a>
-        <a href="#process">服务流程</a>
-        <a href="#ai-tech">数字与AI</a>
-        <a href="#values">价值观与愿景</a>
-      </div>
-      <div class="footer-meta">
-        <p>分时钟点工服务覆盖：上海中心城区中环内</p>
-        <p class="copyright">© 2026 长寿乐爱（筹建中） · 让每一份关心，都能走到家里</p>
-      </div>
-    </div>
+  <!-- 极简页脚 -->
+  <footer class="foot">
+    <p><strong>长寿乐爱（AI）</strong> · 扎根社区的居家养老服务 · 分时钟点工服务覆盖：上海中心城区中环内</p>
+    <p>© 2026 长寿乐爱（筹建中） · 尊重人 · 服务人 · 成就人 · 让每一份关心，都能走到家里</p>
   </footer>
 
   <!-- 预约沟通弹窗（Modal） -->
@@ -666,9 +381,9 @@
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="关闭弹窗">×</button>
       <div id="modal-form-view">
-        <span class="section-tag">长寿乐爱 · 前期沟通预约</span>
+        <span class="label">长寿乐爱 · 前期沟通预约</span>
         <h3 id="modal-title">让我们先听听您和家人的需要</h3>
-        <p class="modal-desc">提交后，长寿乐爱养老顾问会尽快与您联系，了解老人的基本情况与家庭安排，不作任何强行推销。</p>
+        <p class="modal-desc">提交后，长寿乐爱养老顾问会尽快与您联系，了解老人的基本情况与家庭安排，共同确认合适方案。</p>
 
         <form id="consult-form" class="consult-form">
           <div class="form-group">
@@ -700,18 +415,18 @@
 
           <div class="form-group">
             <label for="contact-notes">老人情况或您的具体诉求（选填）</label>
-            <textarea id="contact-notes" name="notes" rows="3" placeholder="例如：老人目前的生活自理情况、预计开始时间或特别关注的习惯"></textarea>
+            <textarea id="contact-notes" name="notes" rows="3" placeholder="例如：老人目前的生活习惯、自理情况或期待开始时间"></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block">提交预约沟通</button>
+          <button type="submit" class="btn btn-block">提交预约沟通</button>
         </form>
       </div>
 
       <div id="modal-success-view" class="modal-success" hidden>
         <div class="success-icon" aria-hidden="true">✓</div>
         <h3>已收到您的沟通预约</h3>
-        <p>感谢您对长寿乐爱的信任。养老顾问将根据您留下的联系方式与您取得联系，认真倾听您和老人的需要。</p>
-        <button type="button" class="btn btn-primary" id="modal-done-btn">返回页面</button>
+        <p>感谢您对长寿乐爱的信任。养老顾问将尽快与您联系，认真倾听您和老人的需要。</p>
+        <button type="button" class="btn" id="modal-done-btn">返回页面</button>
       </div>
     </div>
   </div>
