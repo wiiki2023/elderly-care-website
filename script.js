@@ -1,7 +1,7 @@
 /**
  * 长寿乐爱（AI）官网交互脚本
- * 包含：大字关怀模式、顶部滚动阴影与锚点高亮、移动端抽屉菜单、
- * 01-04 服务流程交互面板、柔和滚动显现及预约沟通弹窗
+ * 包含：大字关怀模式、移动端导航、滚动渐入动画、导航高亮、
+ * AI 与数字协同体验窗切换、桌面端卡片微光跟随、百万愿景计数动画及预约弹窗
  */
 document.addEventListener("DOMContentLoaded", () => {
   const htmlEl = document.documentElement;
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
 
-  // 1. 大字关怀模式初始化与切换
+  // 1. 大字关怀模式初始化与切换（兼容历史存储键）
   const savedFontMode =
     localStorage.getItem("changshouleai_large_text") === "true" ||
     (localStorage.getItem("changshouleai_large_text") === null &&
@@ -27,8 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("changshouleai_large_text", String(isLarge));
   });
 
-  // 2. 顶部导航栏滚动阴影与激活状态
-  const navLinks = document.querySelectorAll(".navlinks a");
+  // 2. 顶部导航栏滚动阴影与锚点激活状态
+  const navLinks = document.querySelectorAll(".main-nav a");
   const sections = Array.from(navLinks)
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
@@ -71,65 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", closeDrawer);
   });
 
-  // 4. 01-04 服务流程交互式 Tab 面板切换
-  const processSteps = [
-    {
-      title: "先认真了解老人，也听懂家人的处境",
-      body: "由养老顾问与老人及家属共同沟通，了解老人的生活习惯、身体状况、个人意愿以及家庭正在面对的实际困难。",
-      note: "从前期沟通开始建立彼此信任，让后续安排真正贴合老人原来的生活。"
-    },
-    {
-      title: "共同确认服务内容，匹配合适人员",
-      body: "沟通老人的情况、家庭需求与服务条件，明确具体服务内容、作息与替班约定，再由顾问协调合适的服务人员。",
-      note: "让老人、家属和服务人员都清楚：需要做什么、由谁负责、遇到变化怎样联系。"
-    },
-    {
-      title: "按约定用心交付，遇到变化及时处理",
-      body: "服务人员按约定开展居家照料、住院陪护、就医陪诊或分时家务支持，顾问在服务过程中持续跟进与协调。",
-      note: "关键判断与责任由相应的服务人员承担，让每一次照顾都有回应、有衔接。"
-    },
-    {
-      title: "服务后持续回访，让支持跟上生活变化",
-      body: "在获得授权的范围内记录服务情况与反馈，持续回访了解感受与变化，随着对老人更深入的认识不断改进后续支持。",
-      note: "让每一次沟通和服务都更有依据，成为老人和家庭身边长期、可信赖的伙伴。"
-    }
-  ];
-
-  const tabButtons = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
-  const stepNumEl = document.getElementById("stepnum");
-  const stepTitleEl = document.getElementById("steptitle");
-  const stepBodyEl = document.getElementById("stepbody");
-  const stepNoteEl = document.getElementById("stepnote");
-
-  const activateStep = (idx) => {
-    const data = processSteps[idx];
-    if (!data) return;
-
-    tabButtons.forEach((btn, i) => {
-      btn.setAttribute("aria-selected", String(i === idx));
-    });
-    if (stepNumEl) stepNumEl.textContent = String(idx + 1).padStart(2, "0");
-    if (stepTitleEl) stepTitleEl.textContent = data.title;
-    if (stepBodyEl) stepBodyEl.textContent = data.body;
-    if (stepNoteEl) stepNoteEl.textContent = data.note;
-  };
-
-  tabButtons.forEach((btn, idx) => {
-    btn.addEventListener("click", () => activateStep(idx));
-    btn.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        const nextIdx =
-          e.key === "ArrowRight"
-            ? (idx + 1) % tabButtons.length
-            : (idx - 1 + tabButtons.length) % tabButtons.length;
-        tabButtons[nextIdx].focus();
-        activateStep(nextIdx);
-      }
-    });
-  });
-
-  // 5. 柔和滚动显现动画
+  // 4. 滚动渐入动画（IntersectionObserver）
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -141,14 +83,98 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
     );
     revealElements.forEach((el) => observer.observe(el));
   } else {
     revealElements.forEach((el) => el.classList.add("visible"));
   }
 
-  // 6. 预约沟通弹窗逻辑
+  // 5. AI 与数字协同体验窗 Tab 切换（支持鼠标点击及键盘左右方向键）
+  const aiTabButtons = Array.from(document.querySelectorAll(".ai-tab-btn"));
+  const aiTabPanels = Array.from(document.querySelectorAll(".ai-tab-panel"));
+
+  const activateAiTab = (targetTabBtn) => {
+    const tabKey = targetTabBtn.getAttribute("data-ai-tab");
+    aiTabButtons.forEach((btn) => {
+      const isActive = btn === targetTabBtn;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+
+    aiTabPanels.forEach((panel) => {
+      const isMatch = panel.id === `panel-${tabKey}`;
+      panel.classList.toggle("active", isMatch);
+      panel.hidden = !isMatch;
+    });
+  };
+
+  aiTabButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => activateAiTab(btn));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nextIdx =
+          e.key === "ArrowRight"
+            ? (idx + 1) % aiTabButtons.length
+            : (idx - 1 + aiTabButtons.length) % aiTabButtons.length;
+        aiTabButtons[nextIdx].focus();
+        activateAiTab(aiTabButtons[nextIdx]);
+      }
+    });
+  });
+
+  // 6. 桌面端卡片微光跟随（仅精细指针设备启用，兼顾性能）
+  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  // 7. 愿景百万数字柔和递增动画（尊重系统减少动态偏好）
+  const counterEl = document.querySelector("[data-count-target]");
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (counterEl && "IntersectionObserver" in window && !prefersReducedMotion) {
+    const targetVal = Number(counterEl.getAttribute("data-count-target")) || 1000000;
+    const counterObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          obs.unobserve(entry.target);
+
+          const startVal = 100000;
+          const duration = 1200;
+          const startTime = performance.now();
+
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // 采用 easeOutCubic 缓动曲线
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(startVal + (targetVal - startVal) * eased);
+            counterEl.textContent = current.toLocaleString("en-US");
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              counterEl.textContent = targetVal.toLocaleString("en-US");
+            }
+          };
+
+          requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    counterObserver.observe(counterEl);
+  }
+
+  // 8. 预约沟通弹窗逻辑
   const modal = document.getElementById("consult-modal");
   const modalCloseBtn = document.getElementById("modal-close-btn");
   const modalDoneBtn = document.getElementById("modal-done-btn");
@@ -199,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 表单提交反馈
+  // 表单提交处理（演示本地反馈，后续可对接后端接口）
   consultForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     if (formView && successView) {
