@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>长寿乐爱（AI）｜让每一份关心，都能走到家里</title>
   <meta name="description" content="长寿乐爱（AI），扎根社区的居家养老与家庭支持服务。提供24小时住家保姆、住院一对一照护、4小时陪诊及上海中心城区中环内分时钟点工服务。" />
-  <!-- 引入圆润现代西文数字字体 Nunito 与开源寒蝉半圆体 -->
+  <!-- 引入圆润现代西文字体 Nunito 与免费商用开源寒蝉半圆体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 顶部极简导航栏：暂用纯文字定制字标（预留后续正式 Logo 扩展空间） -->
+  <!-- 顶部极简导航栏：纯文字定制品牌字标 + 老年友好“Aa 大字版”切换按钮 -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="返回长寿乐爱首页">
@@ -25,13 +25,16 @@
 
       <nav class="main-nav" aria-label="主导航">
         <a href="#services">四项服务</a>
-        <a href="#guarantee">服务保障</a>
+        <a href="#management">服务管理</a>
         <a href="#faq">常见疑问</a>
         <a href="#about">关于我们</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#contact" class="btn btn-primary btn-sm">直接联系顾问</a>
+        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" title="切换老年大字阅读模式">
+          Aa 大字版
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-contact-btn">直接联系顾问</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="打开菜单" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -41,7 +44,7 @@
     <!-- 移动端抽屉导航 -->
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <a href="#services" class="mobile-link">四项服务</a>
-      <a href="#guarantee" class="mobile-link">服务保障</a>
+      <a href="#management" class="mobile-link">服务管理</a>
       <a href="#faq" class="mobile-link">常见疑问</a>
       <a href="#about" class="mobile-link">关于我们</a>
       <a href="#contact" class="btn btn-primary mobile-cta mobile-link">直接联系顾问</a>
@@ -49,323 +52,308 @@
   </header>
 
   <main id="top">
-    <!-- 1. 首屏主视觉（严格复刻 S4 纪实摄影极简通透版面 + 底部 4 列服务速览条） -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <span class="section-pill">专业居家照护与家庭支持</span>
-            <h1>让每一份关心，<br /><em>都能走到家里。</em></h1>
+    <!-- 1. 首屏：四周留浅白边的宽幅大圆角高清实景大图画框（方案 A） -->
+    <section class="hero-frame-section">
+      <div class="hero-frame-outer">
+        <div class="hero-frame">
+          <img class="hero-frame-bg" src="assets/hero-photo.jpg" alt="午后自然光洒进上海居家客厅，银发老人与亲切养老顾问在茶几旁微笑交流" loading="eager" />
+          <div class="hero-frame-mask" aria-hidden="true"></div>
+          <div class="hero-overlay-copy">
+            <span class="hero-eyebrow">长寿乐爱 · AI 赋能社区居家养老</span>
+            <h1>让每一份关心，<br />都能走到家里。</h1>
             <p class="hero-lead">
-              扎根社区、服务居家老人与家庭。我们将有温度的真人服务、清晰透明的过程管理与克制的 AI 辅助能力结合起来，让老人在熟悉的生活中安稳居家，也让忙碌的子女多一份放心。
+              将有温度的真人照护、贯穿全程的数字化服务管理与 AI 辅助结合，让老人在熟悉的生活中安稳居家，也让家人多一份放心。
             </p>
             <div class="hero-actions">
-              <a href="#services" class="btn btn-primary btn-lg">了解四项服务</a>
-              <a href="#contact" class="btn btn-outline btn-lg">直接联系顾问</a>
+              <a href="#services" class="btn btn-primary btn-lg">了解四项服务 ↓</a>
+              <a href="#contact" class="btn btn-glass btn-lg">直接联系顾问</a>
             </div>
-            <p class="hero-note">
-              好的养老服务，从认识一个人开始。先了解习惯、身体状况与个人意愿，再安排合适的人上门。
-            </p>
           </div>
-
-          <div class="hero-media">
-            <img src="assets/hero-photo.jpg" alt="午后自然光洒进上海居家客厅，银发老人与亲切养老顾问在茶几旁微笑交流" loading="eager" />
-          </div>
-        </div>
-
-        <!-- 首屏底部 4 列服务速览条 -->
-        <div class="hero-service-strip" aria-label="四项核心服务速览">
-          <a href="#service-1" class="strip-item">
-            <span class="strip-num">01</span>
-            <div>
-              <strong>住家保姆服务</strong>
-              <span>24h 长期居家照料</span>
-            </div>
-          </a>
-          <a href="#service-2" class="strip-item">
-            <span class="strip-num">02</span>
-            <div>
-              <strong>住院一对一照护</strong>
-              <span>24h 专人生活陪护</span>
-            </div>
-          </a>
-          <a href="#service-3" class="strip-item">
-            <span class="strip-num">03</span>
-            <div>
-              <strong>医院陪诊服务</strong>
-              <span>每次 4 小时院内陪伴</span>
-            </div>
-          </a>
-          <a href="#service-4" class="strip-item">
-            <span class="strip-num">04</span>
-            <div>
-              <strong>分时钟点工服务</strong>
-              <span>上海中心城区中环内</span>
-            </div>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- 2. 首期四项服务与透明边界 -->
-    <section class="section section-sky" id="services">
+    <!-- 2. 首期四项服务：2×2 “上图下文 + 大字配小字”专属业务场景图卡 -->
+    <section class="section" id="services">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-pill">首期服务体系</span>
+          <span class="section-pill">首期四项服务</span>
           <h2>四项服务，回应老人和家庭的不同需要</h2>
           <p>
-            首期服务围绕日常居家、住院照护与外出就医展开。服务开展前，我们会先沟通老人的情况、家庭需求与服务条件，共同确认具体内容和安排。
+            围绕日常居家、住院照护与外出就医展开。服务开展前，我们会先沟通老人的情况、家庭需求与服务条件，共同确认具体安排。
           </p>
         </div>
 
-        <div class="services-grid">
+        <div class="service-photo-grid">
           <!-- 服务 01 -->
-          <article class="service-card reveal" id="service-1">
-            <div class="service-head">
-              <span class="service-num">01</span>
-              <span class="service-tag">长期居家照料</span>
+          <article class="service-photo-card reveal" id="service-1">
+            <div class="card-photo-wrap">
+              <img src="assets/srv-livein.svg" alt="24小时住家为老保姆服务场景：阳光餐厅与热汤日常陪伴" loading="lazy" />
+              <span class="photo-tag">01 · 长期居家照料</span>
             </div>
-            <h3>24小时住家为老保姆服务</h3>
-            <p>
-              面向需要长期居家照料的老人及家庭，安排住家服务人员，围绕双方约定提供生活照料与日常陪伴，让老人在熟悉的家中获得持续支持，也帮助家人分担照顾压力。
-            </p>
-            <div class="service-foot">
-              <span>作息与替班方式服务前明确约定</span>
-              <a href="#contact" class="text-link">咨询这项服务 →</a>
+            <div class="card-body">
+              <h3>24小时住家为老保姆服务</h3>
+              <p>
+                面向需要长期居家照料的老人及家庭，安排住家服务人员，围绕双方约定提供生活照料与日常陪伴，让老人在熟悉的家中获得持续支持。
+              </p>
+              <div class="card-foot">
+                <span>作息与替班方式服务前明确约定</span>
+                <a href="#contact" class="card-link">咨询这项服务 →</a>
+              </div>
             </div>
           </article>
 
           <!-- 服务 02 -->
-          <article class="service-card reveal" id="service-2">
-            <div class="service-head">
-              <span class="service-num">02</span>
-              <span class="service-tag">住院专人陪护</span>
+          <article class="service-photo-card reveal" id="service-2">
+            <div class="card-photo-wrap">
+              <img src="assets/srv-hospital.svg" alt="24小时住院一对一照护服务场景：整洁病房床旁生活陪护与家属反馈" loading="lazy" />
+              <span class="photo-tag">02 · 住院专人陪护</span>
             </div>
-            <h3>24小时住院一对一照护服务</h3>
-            <p>
-              面向住院期间需要专人照顾的老人，提供一对一生活照护，协助应对住院期间的日常生活需要，并按约定向家属反馈照护情况。
-            </p>
-            <p class="service-boundary">
-              <strong>服务边界：</strong>具体服务遵循医院管理要求，不替代医护人员开展诊疗及专业护理操作。
-            </p>
-            <div class="service-foot">
-              <span>按约定节奏向家属同步情况</span>
-              <a href="#contact" class="text-link">咨询这项服务 →</a>
+            <div class="card-body">
+              <h3>24小时住院一对一照护服务</h3>
+              <p>
+                面向住院期间需要专人照顾的老人，提供一对一日常生活照护，并按约定向家属反馈照护情况。
+              </p>
+              <p class="boundary-note">
+                <strong>服务边界：</strong>遵循医院管理要求，不替代医护人员开展诊疗及专业护理操作。
+              </p>
+              <div class="card-foot">
+                <span>按约定节奏向家属同步情况</span>
+                <a href="#contact" class="card-link">咨询这项服务 →</a>
+              </div>
             </div>
           </article>
 
           <!-- 服务 03 -->
-          <article class="service-card reveal" id="service-3">
-            <div class="service-head">
-              <span class="service-num">03</span>
-              <span class="service-tag">每次 4 小时</span>
+          <article class="service-photo-card reveal" id="service-3">
+            <div class="card-photo-wrap">
+              <img src="assets/srv-escort.svg" alt="陪诊服务每次4小时场景：门诊全程引导与就诊信息记录" loading="lazy" />
+              <span class="photo-tag">03 · 每次 4 小时</span>
             </div>
-            <h3>陪诊服务｜每次4小时</h3>
-            <p>
-              面向需要有人陪同就医的老人及家庭，提供每次4小时的陪诊服务，协助就诊流程、院内引导及信息记录，让老人就医有人陪伴，也帮助家属了解就诊过程中的相关安排。
-            </p>
-            <div class="service-foot">
-              <span>院内引导 · 流程协助 · 信息记录</span>
-              <a href="#contact" class="text-link">咨询这项服务 →</a>
+            <div class="card-body">
+              <h3>陪诊服务｜每次4小时</h3>
+              <p>
+                面向需要有人陪同就医的老人及家庭，提供每次4小时陪诊服务，协助就诊流程、院内引导及信息记录，让老人就医有人陪伴、家属清楚安排。
+              </p>
+              <div class="card-foot">
+                <span>流程协助 · 院内引导 · 信息记录</span>
+                <a href="#contact" class="card-link">咨询这项服务 →</a>
+              </div>
             </div>
           </article>
 
           <!-- 服务 04 -->
-          <article class="service-card reveal" id="service-4">
-            <div class="service-head">
-              <span class="service-num">04</span>
-              <span class="service-tag tag-warm">上海中心城区中环内</span>
+          <article class="service-photo-card reveal" id="service-4">
+            <div class="card-photo-wrap">
+              <img src="assets/srv-hourly.svg" alt="上海中心城区中环内分时钟点工为老服务场景：清爽整洁居家与按需时段" loading="lazy" />
+              <span class="photo-tag photo-tag-sky">04 · 上海中心城区中环内</span>
             </div>
-            <h3>分时钟点工为老服务｜上海中心城区中环内</h3>
-            <p>
-              面向暂不需要住家照料、但在部分时段需要帮助的居家老人，在上海中心城区中环内提供分时钟点工为老服务。根据约定时段与具体需求，安排生活协助及家务支持，让家庭可以按需选择适合的帮助。
-            </p>
-            <div class="service-foot">
-              <span>按需选择时段 · 灵活居家支持</span>
-              <a href="#contact" class="text-link">咨询这项服务 →</a>
+            <div class="card-body">
+              <h3>分时钟点工为老服务｜上海中心城区中环内</h3>
+              <p>
+                面向暂不需要住家照料、但在部分时段需要帮助的居家老人，在上海中心城区中环内按约定时段安排生活协助及家务支持，让家庭按需选择。
+              </p>
+              <div class="card-foot">
+                <span>按需约定时段 · 灵活居家支持</span>
+                <a href="#contact" class="card-link">咨询这项服务 →</a>
+              </div>
             </div>
           </article>
         </div>
 
-        <!-- 24小时透明约定说明 -->
+        <!-- 24小时服务安排透明说明条 -->
         <div class="clarity-banner reveal">
-          <div class="clarity-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 16v-4M12 8h.01"/>
-            </svg>
-          </div>
           <p>
-            <strong>关于服务安排的透明说明：</strong>住家与住院服务中的“24小时”，指相应的照护服务安排。具体作息、夜间照护需求、休息与替班方式，均会在服务开展前与老人及家属明确约定。
+            <strong>关于服务时长的透明说明：</strong>住家与住院服务中的“24小时”，指相应的照护服务安排。具体作息、夜间照护需求、休息与替班方式，均会在服务开展前与老人及家属明确约定。
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 3. 服务如何落实 & 克制的 AI 原则 -->
-    <section class="section" id="guarantee">
+    <!-- 3. 服务管理与 AI 协同：两组高留白“大字 + 小字 + 专属管理场景实景图” -->
+    <section class="section section-sky" id="management">
       <div class="container">
-        <div class="guarantee-grid reveal">
-          <div class="guarantee-media">
-            <img src="assets/care-walk-photo.jpg" alt="阳光明媚的上海社区梧桐林荫道上，照护人员温和陪伴银发奶奶散步交谈" loading="lazy" />
+        <!-- 管理场景 A：左图右文（前期沟通评估与全流程跟进） -->
+        <div class="feature-row reveal">
+          <div class="feature-media">
+            <img src="assets/mgmt-consult.jpg" alt="阳光客厅餐桌旁，养老顾问摊开笔记本面对面倾听并记录银发奶奶的生活习惯与需求" loading="lazy" />
+            <span class="media-caption">养老顾问一对一上门沟通与跟进</span>
           </div>
 
-          <div class="guarantee-content">
-            <span class="section-pill">全周期服务保障</span>
-            <h2>把需要听清楚，把服务落实好</h2>
-            <p class="guarantee-intro">
-              无论选择哪一项服务，都由养老顾问先与老人及家属认真沟通，让各方都清楚：需要做什么、由谁负责、遇到变化怎样联系和处理。
+          <div class="feature-copy">
+            <span class="section-pill">全流程服务管理</span>
+            <h2>把需要听清楚，<br />把服务落实好</h2>
+            <p class="feature-lead">
+              好的养老服务，从认识一个人开始。由养老顾问与老人及家属共同沟通，让各方都清楚需要做什么、由谁负责、遇到变化怎样联系和处理。
             </p>
-
-            <ol class="step-list">
+            <ul class="clean-points">
               <li>
-                <span class="step-num">01</span>
+                <span class="pt-num">01</span>
                 <div>
-                  <strong>前期沟通与了解</strong>
-                  <p>了解老人的生活习惯、身体状况、个人意愿以及家庭正在面对的实际困难。</p>
+                  <strong>前期深入了解</strong>
+                  <span>沟通老人的生活习惯、身体状况、个人意愿与家庭困难。</span>
                 </div>
               </li>
               <li>
-                <span class="step-num">02</span>
+                <span class="pt-num">02</span>
                 <div>
-                  <strong>共同确认与人员匹配</strong>
-                  <p>一起明确服务内容、作息和替班方式，由养老顾问协调合适、可靠的服务人员。</p>
+                  <strong>方案确认与匹配</strong>
+                  <span>明确服务内容、作息和替班约定，协调合适可靠的人员。</span>
                 </div>
               </li>
               <li>
-                <span class="step-num">03</span>
+                <span class="pt-num">03</span>
                 <div>
-                  <strong>过程跟进与及时回应</strong>
-                  <p>服务开展过程中持续跟进，权责明确，遇到变化或突发状况随时有人接手处理。</p>
+                  <strong>交付过程持续跟进</strong>
+                  <span>服务中保持衔接，遇到变化或需要磨合时主动及时处理。</span>
                 </div>
               </li>
               <li>
-                <span class="step-num">04</span>
+                <span class="pt-num">04</span>
                 <div>
-                  <strong>服务后回访与动态调整</strong>
-                  <p>随着服务持续开展更深入地认识老人，让后续支持能够跟上生活与需求的变化。</p>
+                  <strong>定期回访动态调整</strong>
+                  <span>更深入地认识每一位老人，让后续支持跟上生活变化。</span>
                 </div>
               </li>
-            </ol>
+            </ul>
           </div>
         </div>
 
-        <!-- 克制的 AI 理念（三张清爽白卡，去深色产品控制台） -->
-        <div class="ai-block reveal">
-          <div class="ai-block-head">
-            <span class="section-pill">长寿乐爱 · AI 协同理念</span>
-            <h3>AI 帮人省下时间，人把时间留给人</h3>
+        <!-- 管理场景 B：左文右图（数字化过程管理与克制的 AI 辅助） -->
+        <div class="feature-row feature-row-reverse reveal">
+          <div class="feature-copy">
+            <span class="section-pill">真人主导 · AI 协同</span>
+            <h2>AI 帮人省下时间，<br />人把时间留给人</h2>
+            <p class="feature-lead">
+              长寿乐爱的“爱”，也是 AI。我们把数字系统与 AI 融入后台服务管理，减少重复事务，让团队把更多精力放回倾听与照顾本身。
+            </p>
+            <ul class="clean-points">
+              <li>
+                <span class="pt-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>减轻一线与顾问事务负担</strong>
+                  <span>在获得授权的范围内，AI 协助整理沟通和服务记录、提醒待办、汇总反馈，让需要跟进的事及时被看见。</span>
+                </div>
+              </li>
+              <li>
+                <span class="pt-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>连接五方的数字服务系统</strong>
+                  <span>逐步衔接老人、家属、养老顾问、照护人员与管理团队，让服务安排、过程记录与反馈更加透明顺畅。</span>
+                </div>
+              </li>
+              <li>
+                <span class="pt-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>严守人本担当与隐私边界</strong>
+                  <span>需求确认、关键判断与责任由真人承担；未来探索的老人专属助手，是否使用及共享范围完全尊重老人意愿。</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="feature-media">
+            <img src="assets/mgmt-digital.svg" alt="长寿乐爱数字化服务管理与 AI 协同场景看板：沟通纪要、顾问待办与五方衔接" loading="lazy" />
+            <span class="media-caption">授权范围内辅助 · 关键判断由人负责</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 子女常见疑问 FAQ：杂志级高留白左右分栏 -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="faq-split">
+          <div class="faq-aside reveal">
+            <span class="section-pill">常见疑问</span>
+            <h2>为父母做决定前，<br />您可能关心的问题</h2>
             <p>
-              长寿乐爱的“爱”，也是 AI。我们把 AI 用于减轻团队的重复事务，而不是替代人与人之间的真心沟通与照顾。
+              我们把服务边界、作息约定与磨合方式提前说清楚，让您沟通时心里更有底。
             </p>
+            <a href="#contact" class="card-link faq-aside-link">还有其他疑问？直接问顾问 →</a>
           </div>
 
-          <div class="ai-pillars">
-            <article class="pillar-card">
-              <h4>减少事务负担</h4>
-              <p>在获得授权的范围内，AI 协助团队整理沟通与服务记录、提醒待办、汇总反馈，让顾问有更多时间倾听，照护人员有更多精力照顾。</p>
-            </article>
-            <article class="pillar-card">
-              <h4>过程顺畅衔接</h4>
-              <p>逐步建设连接老人、家属、养老顾问、照护人员与管理团队的数字服务系统，让每一次安排、过程记录与反馈清晰同步。</p>
-            </article>
-            <article class="pillar-card">
-              <h4>严守人本与隐私边界</h4>
-              <p>需求确认、关键判断与责任承担始终由服务人员负责；未来探索的老人专属助手，是否使用及共享哪些信息，完全尊重老人意愿并明确约定。</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 子女常见疑问 FAQ -->
-    <section class="section section-sky" id="faq">
-      <div class="container faq-container">
-        <div class="section-header reveal">
-          <span class="section-pill">常见疑问</span>
-          <h2>为父母做决定前，子女常问的几个问题</h2>
-          <p>我们把服务边界、作息约定和磨合方式提前说清楚，让您沟通时心里更有底。</p>
-        </div>
-
-        <div class="faq-list reveal">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-question" aria-expanded="true">
-              <span>24小时住家和住院照护，具体作息、夜间照护和替班怎么安排？</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                住家与住院服务中的“24小时”，是指相应的照护服务安排，并非要求服务人员全天无休连轴工作。在服务开始前，养老顾问会与您及老人沟通清楚老人的作息规律、夜间起夜或协助频次，并将合理的休息时段与替班方式明确约定在服务方案中，保证老人得到妥善照顾，也让服务人员保持稳定状态。
-              </p>
+          <div class="faq-list reveal">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span>24小时住家和住院照护，具体作息、夜间照护和替班怎么安排？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  住家与住院服务中的“24小时”，是指相应的照护服务安排，并非要求服务人员全天无休连轴工作。在服务开始前，养老顾问会与您及老人沟通清楚作息规律与夜间协助频次，并将合理的休息时段与替班方式明确约定在方案中。
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>住院一对一照护是否包含打针、换药等医疗护理操作？</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer" hidden>
-              <p>
-                不包含。住院一对一照护主要提供住院期间的日常生活照料（如协助进食、翻身清洁、陪伴安抚、按约定反馈情况等），严格遵循所在医院的管理要求，不替代医护人员开展任何诊疗及专业医疗护理操作。
-              </p>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>住院一对一照护是否包含打针、换药等医疗护理操作？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>
+                  不包含。住院一对一照护聚焦于住院期间的日常生活照料与陪伴安抚，并按约定向家属反馈情况，严格遵循所在医院的管理要求，不替代医护人员开展诊疗及专业医疗护理操作。
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>分时钟点工目前覆盖上海哪些区域？适合什么情况的家庭？</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer" hidden>
-              <p>
-                分时钟点工为老服务目前覆盖<strong>上海中心城区中环内</strong>。非常适合老人日常尚能自理、暂不需要 24 小时住家保姆，但在固定时段（如买菜做饭、居家清洁整理、生活搭把手或子女短期出差期间）需要稳定帮助的家庭。
-              </p>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>分时钟点工目前覆盖上海哪些区域？适合什么情况的家庭？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>
+                  分时钟点工为老服务目前覆盖<strong>上海中心城区中环内</strong>。非常适合老人日常尚能自理、暂不需要 24 小时住家照料，但在固定时段需要生活协助或家务支持的居家家庭。
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>如果老人一开始不习惯外人上门，或者相处不合拍怎么办？</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer" hidden>
-              <p>
-                很多长辈初期都会有顾虑。正因如此，我们在派人上门前会先由养老顾问细致了解老人的性格、生活习惯和禁忌，尽量做精准匹配；服务开始后也会持续回访跟进。如果确实出现不习惯或磨合问题，您可以随时联系顾问协调调整方案或更换更合适的人员。
-              </p>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>如果老人一开始不习惯外人上门，或者相处不合拍怎么办？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>
+                  派人上门前，养老顾问会先细致了解老人的性格、作息习惯和偏好，尽量做好前期匹配；服务开始后也会持续回访跟进。如确实出现磨合问题，可随时联系顾问调整方案或更换更合适的人员。
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>你们提到的 AI 会不会收集老人隐私，或者用机器替代真人沟通？</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer" hidden>
-              <p>
-                不会。AI 仅在获得明确授权的范围内辅助顾问与团队整理服务记录、提醒待办事项；所有需求确认、服务安排与关键判断均由真实的服务人员承担。未来即使推出面向老人的专属 AI 助手，是否启用以及哪些信息可被记录或共享给家属，也完全尊重老人本人意愿并事先约定清楚。
-              </p>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>你们提到的 AI 会不会收集老人隐私，或者用机器替代真人沟通？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>
+                  不会。AI 仅在获得明确授权的范围内帮助团队整理服务记录与待办提醒；需求确认、服务安排与关键判断始终由真人负责。未来探索的老人专属助手，是否使用及共享范围完全尊重老人本人意愿。
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 关于我们：真诚初心与价值观 -->
-    <section class="section" id="about">
+    <!-- 5. 关于长寿乐爱：温暖梧桐实拍 + 极简价值观 -->
+    <section class="section section-sky" id="about">
       <div class="container">
-        <div class="about-top reveal">
-          <div class="about-left">
+        <div class="about-banner reveal">
+          <div class="about-copy">
             <span class="section-pill">关于长寿乐爱</span>
             <h2>从老人的生活出发，<br />也看见家人的不容易</h2>
-          </div>
-          <div class="about-right">
             <p>
               照顾老人的伴侣也会疲惫，子女需要在工作、家庭与父母之间来回奔忙。我们的起点，是亲自走进社区、走进家庭，先把每一户家庭的服务做扎实。
             </p>
             <p class="about-mission">
               <strong>我们的使命：</strong>让更多老人和家庭获得有温度、可信赖、可持续的养老服务。
             </p>
+          </div>
+          <div class="about-photo">
+            <img src="assets/care-walk-photo.jpg" alt="阳光明媚的上海社区梧桐林荫道上，照护人员温和陪伴银发奶奶散步交谈" loading="lazy" />
           </div>
         </div>
 
@@ -390,7 +378,7 @@
     </section>
 
     <!-- 6. 底部「直接联系顾问」真实转化区 -->
-    <section class="section contact-section" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-info">
@@ -453,7 +441,7 @@
       </div>
       <div class="footer-links">
         <a href="#services">四项服务</a>
-        <a href="#guarantee">服务保障</a>
+        <a href="#management">服务管理</a>
         <a href="#faq">常见疑问</a>
         <a href="#about">关于我们</a>
         <a href="#contact">联系顾问</a>

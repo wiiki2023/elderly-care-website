@@ -1,14 +1,34 @@
 /**
  * 长寿乐爱（AI）官网轻量交互脚本
- * 包含：导航滚动阴影与锚点高亮、移动端汉堡抽屉菜单、FAQ 折叠问答、
- * 微信号与电话一键复制、柔和滚动显现动效
+ * 包含：老年友好“Aa 大字版”切换与持久化、导航滚动阴影与锚点高亮、
+ * 移动端汉堡抽屉菜单、FAQ 折叠问答、联系方式一键复制、柔和滚动显现动效
  */
 document.addEventListener("DOMContentLoaded", () => {
+  const htmlEl = document.documentElement;
   const header = document.getElementById("site-header");
+  const fontToggleBtn = document.getElementById("font-toggle-btn");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
 
-  // 1. 顶部导航栏滚动阴影与锚点高亮
+  // 1. 老年友好「Aa 大字版」切换与持久化记忆
+  const applyFontMode = (isLarge) => {
+    htmlEl.classList.toggle("large-text-mode", isLarge);
+    if (fontToggleBtn) {
+      fontToggleBtn.setAttribute("aria-pressed", String(isLarge));
+      fontToggleBtn.textContent = isLarge ? "✓ 标准字号" : "Aa 大字版";
+    }
+  };
+
+  const savedFontMode = localStorage.getItem("changshouleai_large_text") === "true";
+  applyFontMode(savedFontMode);
+
+  fontToggleBtn?.addEventListener("click", () => {
+    const nextLarge = !htmlEl.classList.contains("large-text-mode");
+    applyFontMode(nextLarge);
+    localStorage.setItem("changshouleai_large_text", String(nextLarge));
+  });
+
+  // 2. 顶部导航栏滚动阴影与当前板块锚点高亮
   const navLinks = document.querySelectorAll(".main-nav a");
   const sections = Array.from(navLinks)
     .map((link) => document.querySelector(link.getAttribute("href")))
@@ -21,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
       header?.classList.remove("scrolled");
     }
 
-    const scrollPos = window.scrollY + 140;
+    const scrollPos = window.scrollY + 150;
     sections.forEach((sec, idx) => {
       const top = sec.offsetTop;
       const bottom = top + sec.offsetHeight;
@@ -35,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
-  // 2. 移动端抽屉导航开关
+  // 3. 移动端抽屉导航开关
   const closeDrawer = () => {
     mobileDrawer?.classList.remove("open");
     mobileMenuBtn?.setAttribute("aria-expanded", "false");
@@ -52,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", closeDrawer);
   });
 
-  // 3. FAQ 折叠问答交互
+  // 4. FAQ 折叠问答交互
   document.querySelectorAll(".faq-item").forEach((item) => {
     const btn = item.querySelector(".faq-question");
     const answer = item.querySelector(".faq-answer");
@@ -66,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. 联系方式一键复制（微信号 / 电话）
+  // 5. 联系方式一键复制（微信号 / 电话）
   document.querySelectorAll(".copy-btn").forEach((btn) => {
     const defaultLabel = btn.textContent;
     btn.addEventListener("click", async () => {
@@ -79,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(text);
         } else {
-          // 旧版环境兼容降级方案
+          // 旧版浏览器兼容兜底
           const textarea = document.createElement("textarea");
           textarea.value = text;
           textarea.style.position = "fixed";
@@ -101,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. 柔和滚动显现动效
+  // 6. 柔和滚动显现动效
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(

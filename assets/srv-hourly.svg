@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="上海中心城区中环内分时钟点工为老服务场景：清爽整洁居家与按需时段">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7F3FC"/>
+      <stop offset="55%" stop-color="#F7FAFD"/>
+      <stop offset="100%" stop-color="#F4F0E9"/>
+    </linearGradient>
+    <filter id="shadow4" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1E4668" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg4)"/>
+
+  <!-- 上海中心城区晴空窗景剪影 -->
+  <rect x="430" y="38" width="310" height="222" rx="18" fill="#D3EBFA" stroke="#FFFFFF" stroke-width="8"/>
+  <!-- 柔和淡蓝上海天际线剪影 -->
+  <rect x="488" y="138" width="26" height="122" rx="4" fill="#B3D7EF"/>
+  <rect x="526" y="106" width="34" height="154" rx="4" fill="#A3CDE9"/>
+  <!-- 极简东方明珠轮廓 -->
+  <line x1="608" y1="74" x2="608" y2="260" stroke="#92C1E2" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="608" cy="126" r="14" fill="#92C1E2"/>
+  <circle cx="608" cy="186" r="20" fill="#92C1E2"/>
+  <rect x="656" y="120" width="38" height="140" rx="4" fill="#B3D7EF"/>
+  <line x1="585" y1="38" x2="585" y2="260" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- 整洁舒适的客厅沙发与茶几 -->
+  <g filter="url(#shadow4)">
+    <!-- 沙发靠背与扶手 -->
+    <rect x="92" y="216" width="308" height="132" rx="28" fill="#FFFFFF" stroke="#DCE7F0" stroke-width="2.5"/>
+    <rect x="114" y="276" width="264" height="72" rx="18" fill="#E4F2FC"/>
+    <!-- 温暖抱枕 -->
+    <rect x="128" y="236" width="66" height="52" rx="14" transform="rotate(-6 128 236)" fill="#F3DFCF"/>
+    <rect x="304" y="238" width="66" height="52" rx="14" transform="rotate(6 304 238)" fill="#C6E2F5"/>
+    <!-- 原木茶几 -->
+    <rect x="136" y="356" width="220" height="20" rx="10" fill="#D5AB84"/>
+    <rect x="164" y="376" width="14" height="46" rx="5" fill="#BD9168"/>
+    <rect x="314" y="376" width="14" height="46" rx="5" fill="#BD9168"/>
+    <!-- 叠好的整洁毛巾/衣物 -->
+    <rect x="176" y="330" width="72" height="14" rx="7" fill="#FFFFFF" stroke="#DCE7F0" stroke-width="2"/>
+    <rect x="182" y="316" width="64" height="14" rx="7" fill="#D9EEFA"/>
+    <!-- 闪亮洁净微星芒 -->
+    <path d="M292 310 L295 319 L304 322 L295 325 L292 334 L289 325 L280 322 L289 319 Z" fill="#3E8BC2"/>
+    <path d="M324 294 L326 300 L332 302 L326 304 L324 310 L322 304 L316 302 L322 300 Z" fill="#B47B56"/>
+  </g>
+
+  <!-- 右下：按需分时选择微卡片 -->
+  <g filter="url(#shadow4)">
+    <rect x="444" y="294" width="292" height="164" rx="20" fill="#FFFFFF" stroke="#DCE7F0" stroke-width="2"/>
+    <text x="472" y="330" font-family="Nunito, 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#1B3044">上海中心城区中环内</text>
+    <text x="472" y="354" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13" fill="#63788B">按需灵活选择服务时段</text>
+    <!-- 时段胶囊组 -->
+    <rect x="472" y="374" width="112" height="32" rx="16" fill="#3E8BC2"/>
+    <text x="528" y="395" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">上午 · 生活协助</text>
+    <rect x="596" y="374" width="114" height="32" rx="16" fill="#E4F2FC"/>
+    <text x="653" y="395" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#235C87">下午 · 家务整理</text>
+    <text x="472" y="436" font-family="Nunito, 'PingFang SC', sans-serif" font-size="12.5" fill="#768A9D">暂不需要住家照料时的轻松选择</text>
+  </g>
+</svg>
