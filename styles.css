@@ -1090,6 +1090,11 @@ button:focus-visible {
     border-radius: 20px;
   }
 
+  /* 移动端窄屏聚焦右侧对视人物主体，确保老人与天蓝衬衫顾问清晰入画 */
+  .hero-frame-bg {
+    object-position: 68% center;
+  }
+
   .hero-frame-mask {
     background: linear-gradient(
       0deg,
