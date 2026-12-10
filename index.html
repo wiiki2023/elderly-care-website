@@ -52,8 +52,16 @@
   </header>
 
   <main id="top">
-    <!-- 1. 首屏：四周留浅白边的宽幅大圆角高清实景大图画框（方案 A） -->
-    <section class="hero-frame-section">
+    <!-- 1. 首屏：JAFCO 破晓冰蓝弧形月晕光场 × 宽幅大圆角高清实景对视画框 -->
+    <section class="hero-frame-section" id="hero-section">
+      <!-- 纯装饰破晓月晕、胶片颗粒肌理与底部雾白消融过渡层 -->
+      <div class="hero-dawn-bg" aria-hidden="true">
+        <div class="hero-halo-bloom"></div>
+        <div class="hero-halo-arc"></div>
+        <div class="hero-grain"></div>
+        <div class="hero-bottom-melt"></div>
+      </div>
+
       <div class="hero-frame-outer">
         <div class="hero-frame">
           <img class="hero-frame-bg" src="assets/hero-photo.jpg" alt="午后自然光洒进上海居家客厅，银发奶奶与身穿晴空天蓝色棉麻衬衫的养老顾问面对面喝茶，温暖对视微笑交流" loading="eager" />
@@ -170,10 +178,10 @@
       </div>
     </section>
 
-    <!-- 3. 服务管理与 AI 协同：两组高留白“大字 + 小字 + 专属管理场景实景图” -->
-    <section class="section section-sky" id="management">
+    <!-- 3. 服务管理与 AI 协同：JAFCO 冷灰紫弥散光场 × 深海蓝磨砂毛玻璃主题舱 -->
+    <section class="section section-mist-glow" id="management">
       <div class="container">
-        <!-- 管理场景 A：上文右图 + 下方全宽四步横向连线时间轴（方案 A，无数字编号） -->
+        <!-- 管理场景 A：上文右图 + 下方全宽「从左向右有向箭头顺序时间轴」 -->
         <div class="mgmt-showcase reveal">
           <div class="mgmt-hero">
             <div class="mgmt-intro">
@@ -194,12 +202,15 @@
             </div>
           </div>
 
-          <!-- 全宽四步横向连线时间轴 -->
-          <div class="mgmt-timeline" role="list" aria-label="全流程服务管理阶段脉络">
+          <!-- 全宽四步从左向右有向顺序时间轴（桌面与分屏均保持单行从左向右连线推进） -->
+          <div class="mgmt-timeline" role="list" aria-label="全流程服务管理阶段脉络（由左向右依次推进）">
             <article class="timeline-step" role="listitem">
-              <div class="timeline-head">
-                <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-track" aria-hidden="true">
+                <span class="timeline-node node-1"></span>
                 <span class="timeline-phase">倾听认识</span>
+                <span class="timeline-connector">
+                  <svg class="connector-arrow" viewBox="0 0 12 12" fill="none"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
               </div>
               <div class="timeline-card">
                 <h3>前期深入了解</h3>
@@ -208,9 +219,12 @@
             </article>
 
             <article class="timeline-step" role="listitem">
-              <div class="timeline-head">
-                <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-track" aria-hidden="true">
+                <span class="timeline-node node-2"></span>
                 <span class="timeline-phase">方案匹配</span>
+                <span class="timeline-connector">
+                  <svg class="connector-arrow" viewBox="0 0 12 12" fill="none"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
               </div>
               <div class="timeline-card">
                 <h3>方案确认与匹配</h3>
@@ -219,9 +233,12 @@
             </article>
 
             <article class="timeline-step" role="listitem">
-              <div class="timeline-head">
-                <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-track" aria-hidden="true">
+                <span class="timeline-node node-3"></span>
                 <span class="timeline-phase">过程跟进</span>
+                <span class="timeline-connector">
+                  <svg class="connector-arrow" viewBox="0 0 12 12" fill="none"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
               </div>
               <div class="timeline-card">
                 <h3>交付过程持续跟进</h3>
@@ -230,9 +247,12 @@
             </article>
 
             <article class="timeline-step" role="listitem">
-              <div class="timeline-head">
-                <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-track" aria-hidden="true">
+                <span class="timeline-node node-4"></span>
                 <span class="timeline-phase">回访调优</span>
+                <span class="timeline-connector connector-end">
+                  <svg class="connector-arrow" viewBox="0 0 12 12" fill="none"><path d="M1.5 6h8.5M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
               </div>
               <div class="timeline-card">
                 <h3>定期回访动态调整</h3>
@@ -242,42 +262,44 @@
           </div>
         </div>
 
-        <!-- 管理场景 B：左文右图（数字化过程管理与克制的 AI 辅助） -->
-        <div class="feature-row feature-row-reverse reveal">
-          <div class="feature-copy">
-            <span class="section-pill">真人主导 · AI 协同</span>
-            <h2>AI 帮人省下时间，<br />人把时间留给人</h2>
-            <p class="feature-lead">
-              长寿乐爱的“爱”，也是 AI。我们把数字系统与 AI 融入后台服务管理，减少重复事务，让团队把更多精力放回倾听与照顾本身。
-            </p>
-            <ul class="clean-points">
-              <li>
-                <span class="pt-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>减轻一线与顾问事务负担</strong>
-                  <span>在获得授权的范围内，AI 协助整理沟通和服务记录、提醒待办、汇总反馈，让需要跟进的事及时被看见。</span>
-                </div>
-              </li>
-              <li>
-                <span class="pt-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>连接五方的数字服务系统</strong>
-                  <span>逐步衔接老人、家属、养老顾问、照护人员与管理团队，让服务安排、过程记录与反馈更加透明顺畅。</span>
-                </div>
-              </li>
-              <li>
-                <span class="pt-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>严守人本担当与隐私边界</strong>
-                  <span>需求确认、关键判断与责任由真人承担；未来探索的老人专属助手，是否使用及共享范围完全尊重老人意愿。</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+        <!-- 管理场景 B：JAFCO 深海蓝几何渐变与磨砂毛玻璃主题舱 -->
+        <div class="ai-navy-stage reveal">
+          <div class="feature-row feature-row-reverse">
+            <div class="feature-copy">
+              <span class="section-pill section-pill-dark">真人主导 · AI 协同</span>
+              <h2>AI 帮人省下时间，<br />人把时间留给人</h2>
+              <p class="feature-lead">
+                长寿乐爱的“爱”，也是 AI。我们把数字系统与 AI 融入后台服务管理，减少重复事务，让团队把更多精力放回倾听与照顾本身。
+              </p>
+              <ul class="clean-points clean-points-glass">
+                <li>
+                  <span class="pt-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>减轻一线与顾问事务负担</strong>
+                    <span>在获得授权的范围内，AI 协助整理沟通和服务记录、提醒待办、汇总反馈，让需要跟进的事及时被看见。</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="pt-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>连接五方的数字服务系统</strong>
+                    <span>逐步衔接老人、家属、养老顾问、照护人员与管理团队，让服务安排、过程记录与反馈更加透明顺畅。</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="pt-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>严守人本担当与隐私边界</strong>
+                    <span>需求确认、关键判断与责任由真人承担；未来探索的老人专属助手，是否使用及共享范围完全尊重老人意愿。</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
 
-          <div class="feature-media">
-            <img src="assets/mgmt-digital.svg" alt="长寿乐爱数字化服务管理与 AI 协同场景看板：沟通纪要、顾问待办与五方衔接" loading="lazy" />
-            <span class="media-caption">授权范围内辅助 · 关键判断由人负责</span>
+            <div class="feature-media">
+              <img src="assets/mgmt-digital.svg" alt="长寿乐爱数字化服务管理与 AI 协同场景看板：沟通纪要、顾问待办与五方衔接" loading="lazy" />
+              <span class="media-caption media-caption-dark">授权范围内辅助 · 关键判断由人负责</span>
+            </div>
           </div>
         </div>
       </div>
@@ -361,8 +383,8 @@
       </div>
     </section>
 
-    <!-- 5. 关于长寿乐爱：温暖梧桐实拍 + 极简价值观 -->
-    <section class="section section-sky" id="about">
+    <!-- 5. 关于长寿乐爱：冰蓝冷雾弥散浅场 + 梧桐实拍与三方共融价值观 -->
+    <section class="section section-soft-halo" id="about">
       <div class="container">
         <div class="about-banner reveal">
           <div class="about-copy">

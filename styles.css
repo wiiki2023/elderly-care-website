@@ -1,27 +1,50 @@
 /* ==========================================================================
    长寿乐爱（AI）官网样式表
-   设计方向：宽幅圆角高清首屏（Lottie）× 高留白呼吸感（芳梅会）× 专业管理图文（Wellthy）
-   主题色系：舒适放松的晴空天蓝色 × 云朵暖白基底
-   适老支持：全站“Aa 大字版”一键切换（20px 基准 + 深对比度 + 弹性无溢出）
+   设计方向：JAFCO 破晓月晕与深海蓝毛玻璃光影美学 × 温润居家圆角骨架
+   色彩体系：深炭墨 #2f3131 · 主墨黑 #1e1d21 · 破晓冰蓝 #f0fcff~#a7cce1
+            冷灰紫弥散底 #e4e6ee · 海蓝谱系 #5495be~#113a61 · 冷灰白页脚 #f0f3f5
+   适老支持：全站“Aa 大字版”一键切换（20px 基准 + 深浅全区超高对比度 + 弹性无溢出）
    ========================================================================== */
 :root {
-  --bg-page: #f7fafc;
-  --bg-sky: #edf4f9;
+  /* JAFCO 核心中性与空间色彩 */
+  --jafco-charcoal: #2f3131;
+  --jafco-ink: #1e1d21;
+  --jafco-slate: #424551;
+
+  --bg-page: #ffffff;
+  --bg-mist: #e4e6ee;
+  --bg-soft-halo: #eef1f7;
+  --bg-footer: #f0f3f5;
   --bg-card: #ffffff;
-  --bg-tint: #e4f2fc;
+  --bg-tint: #e6eff8;
 
-  --sky-primary: #3e8bc2;
-  --sky-hover: #2d73a6;
-  --sky-deep: #235c87;
+  /* 破晓光环与海蓝品牌谱系 */
+  --halo-ice: #f0fcff;
+  --halo-sky: #bbd6eb;
+  --halo-mist: #a7cce1;
+  --halo-lavender: #dbd8e1;
+  --halo-glow: #89c6ed;
 
-  --ink-main: #1b3044;
-  --ink-body: #526679;
-  --ink-muted: #768a9d;
+  --sea-bright: #5495be;
+  --sea-primary: #43709c;
+  --sea-glass: #165c89;
+  --sea-deep: #113a61;
+  --sea-midnight: #09345f;
 
-  --border-light: #dce7f0;
-  --shadow-sm: 0 4px 18px rgba(27, 48, 68, 0.045);
-  --shadow-md: 0 14px 36px rgba(27, 48, 68, 0.08);
-  --shadow-lg: 0 22px 54px rgba(20, 42, 62, 0.14);
+  /* 文字与建筑细线 */
+  --ink-main: #1e1d21;
+  --ink-body: #3e4552;
+  --ink-muted: #727b89;
+
+  --border-light: #dde4e7;
+  --border-divider: #cddbe2;
+  --shadow-nav: 0 4px 20px rgba(30, 29, 33, 0.09);
+  --shadow-sm: 0 4px 18px rgba(17, 58, 97, 0.045);
+  --shadow-md: 0 14px 36px rgba(17, 58, 97, 0.09);
+  --shadow-lg: 0 26px 64px rgba(10, 18, 28, 0.34);
+
+  /* 轻量化内联 SVG 胶片颗粒肌理（零外部请求，消除大面积光晕色带断层） */
+  --noise-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 
   --radius-sm: 10px;
   --radius-md: 18px;
@@ -29,14 +52,14 @@
 
   --font-main: "Nunito", "寒蝉半圆体", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --container-width: 1160px;
-  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 老年群体「大字阅读模式」：提升基准字号至 20px，同时增强文字对比度与行距 */
+/* 老年群体「大字阅读模式」：提升基准字号至 20px，同时增强浅底与深色毛玻璃舱内对比度 */
 html.large-text-mode {
   font-size: 20px;
-  --ink-body: #2c4154;
-  --ink-muted: #465b6e;
+  --ink-body: #1e1d21;
+  --ink-muted: #434c5c;
 }
 
 *,
@@ -88,7 +111,7 @@ p {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2.5px solid var(--sky-primary);
+  outline: 2.5px solid var(--sea-bright);
   outline-offset: 3px;
 }
 
@@ -97,6 +120,8 @@ button:focus-visible {
   max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 24px;
+  position: relative;
+  z-index: 2;
 }
 
 /* ==========================================================================
@@ -106,12 +131,21 @@ button:focus-visible {
   display: inline-block;
   padding: 5px 14px;
   border-radius: 999px;
-  background-color: var(--bg-tint);
-  color: var(--sky-deep);
+  background: linear-gradient(135deg, rgba(84, 149, 190, 0.14), rgba(67, 112, 156, 0.08));
+  border: 1px solid rgba(167, 204, 225, 0.55);
+  color: var(--sea-deep);
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   margin-bottom: 14px;
+}
+
+.section-pill-dark {
+  background: rgba(240, 252, 255, 0.12);
+  border: 1px solid rgba(187, 214, 235, 0.32);
+  color: var(--halo-ice);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .btn {
@@ -135,35 +169,91 @@ button:focus-visible {
   font-size: 0.98rem;
 }
 
+/* 浅底默认主按钮：采用 JAFCO 权威深墨黑，悬停过渡为海蓝深墨光影 */
 .btn-primary {
-  background-color: var(--sky-primary);
+  background-color: var(--jafco-ink);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(62, 139, 194, 0.25);
+  box-shadow: 0 8px 20px rgba(30, 29, 33, 0.16);
 }
 
 .btn-primary:hover {
-  background-color: var(--sky-hover);
+  background-color: var(--sea-glass);
+  box-shadow: 0 10px 24px rgba(22, 92, 137, 0.28);
   transform: translateY(-2px);
 }
 
 .btn-glass {
-  background-color: rgba(255, 255, 255, 0.92);
-  color: var(--ink-main);
-  border-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(240, 252, 255, 0.92);
+  color: var(--jafco-ink);
+  border-color: rgba(240, 252, 255, 0.96);
 }
 
 .btn-glass:hover {
   background-color: #ffffff;
-  color: var(--sky-deep);
+  color: var(--sea-deep);
   transform: translateY(-2px);
 }
 
 .section {
   padding: 104px 0;
+  position: relative;
 }
 
-.section-sky {
-  background-color: var(--bg-sky);
+/* JAFCO 冷灰紫银弥散柔光场（复刻 & JAFCO POST 氛围光场 + 胶片微噪点） */
+.section-mist-glow {
+  background-color: var(--bg-mist);
+  overflow: hidden;
+}
+
+.section-mist-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(66% 42% at 22% 8%, rgba(240, 252, 255, 0.88) 0%, rgba(187, 214, 235, 0.34) 48%, transparent 78%),
+    radial-gradient(58% 40% at 84% 26%, rgba(167, 204, 225, 0.48) 0%, rgba(219, 216, 225, 0.22) 55%, transparent 82%),
+    radial-gradient(60% 38% at 50% 96%, rgba(240, 252, 255, 0.62) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-mist-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-svg);
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 关于我们：轻盈冰蓝冷雾弥散浅场 */
+.section-soft-halo {
+  background-color: var(--bg-soft-halo);
+  overflow: hidden;
+}
+
+.section-soft-halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 52% at 82% 10%, rgba(240, 252, 255, 0.92) 0%, rgba(187, 214, 235, 0.28) 54%, transparent 80%),
+    radial-gradient(52% 48% at 14% 86%, rgba(167, 204, 225, 0.28) 0%, transparent 76%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-soft-halo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-svg);
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .section-header {
@@ -182,21 +272,24 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   顶部极简导航栏 + 老年友好“Aa 大字版”按钮
+   顶部双态导航栏（首屏透明反白态 → 滚动吸顶纯白悬浮态）+ 老年“Aa 大字版”
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(247, 250, 252, 0.92);
+  background-color: rgba(47, 49, 49, 0.34);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-light);
-  transition: box-shadow var(--transition);
+  border-bottom: 1px solid rgba(240, 252, 255, 0.12);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.site-header.scrolled {
-  box-shadow: var(--shadow-sm);
+.site-header.scrolled,
+.site-header.menu-open {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--border-light);
+  box-shadow: var(--shadow-nav);
 }
 
 .header-inner {
@@ -219,7 +312,13 @@ button:focus-visible {
   font-size: 1.24rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: var(--ink-main);
+  color: #ffffff;
+  transition: color var(--transition);
+}
+
+.site-header.scrolled .brand-name,
+.site-header.menu-open .brand-name {
+  color: var(--jafco-ink);
 }
 
 .brand-ai-pill {
@@ -228,22 +327,42 @@ button:focus-visible {
   justify-content: center;
   padding: 2px 8px;
   border-radius: 7px;
-  background-color: var(--bg-tint);
-  border: 1px solid #c5dff2;
-  color: var(--sky-deep);
+  background-color: rgba(137, 198, 237, 0.18);
+  border: 1px solid rgba(187, 214, 235, 0.42);
+  color: var(--halo-ice);
   font-size: 0.72rem;
   font-weight: 800;
+  transition: all var(--transition);
+}
+
+.site-header.scrolled .brand-ai-pill,
+.site-header.menu-open .brand-ai-pill {
+  background-color: var(--bg-tint);
+  border-color: var(--border-divider);
+  color: var(--sea-deep);
 }
 
 .brand-divider {
   width: 1px;
   height: 16px;
-  background-color: var(--border-light);
+  background-color: rgba(240, 252, 255, 0.25);
   margin: 0 4px;
+  transition: background-color var(--transition);
+}
+
+.site-header.scrolled .brand-divider,
+.site-header.menu-open .brand-divider {
+  background-color: var(--border-divider);
 }
 
 .brand-tagline {
   font-size: 0.82rem;
+  color: rgba(235, 243, 250, 0.8);
+  transition: color var(--transition);
+}
+
+.site-header.scrolled .brand-tagline,
+.site-header.menu-open .brand-tagline {
   color: var(--ink-muted);
 }
 
@@ -256,7 +375,7 @@ button:focus-visible {
 .main-nav a {
   font-size: 0.94rem;
   font-weight: 500;
-  color: var(--ink-body);
+  color: rgba(240, 247, 252, 0.88);
   position: relative;
   padding: 6px 0;
   transition: color var(--transition);
@@ -265,7 +384,7 @@ button:focus-visible {
 
 .main-nav a:hover,
 .main-nav a.active {
-  color: var(--sky-primary);
+  color: #ffffff;
 }
 
 .main-nav a::after {
@@ -275,13 +394,27 @@ button:focus-visible {
   bottom: 0;
   width: 0;
   height: 2px;
-  background-color: var(--sky-primary);
-  transition: width var(--transition);
+  background-color: var(--halo-glow);
+  transition: width var(--transition), background-color var(--transition);
 }
 
 .main-nav a:hover::after,
 .main-nav a.active::after {
   width: 100%;
+}
+
+.site-header.scrolled .main-nav a,
+.site-header.menu-open .main-nav a {
+  color: var(--ink-body);
+}
+
+.site-header.scrolled .main-nav a:hover,
+.site-header.scrolled .main-nav a.active {
+  color: var(--sea-glass);
+}
+
+.site-header.scrolled .main-nav a::after {
+  background-color: var(--sea-glass);
 }
 
 .header-actions {
@@ -291,13 +424,13 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
-/* 老年友好大字切换胶囊按钮（桌面与手机端均保持清晰文字） */
+/* 顶部深色态与浅色态均高对比清晰可见的老年大字切换按钮 */
 .font-toggle-btn {
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1.5px solid #b9d7ee;
-  background-color: var(--bg-card);
-  color: var(--sky-deep);
+  border: 1.5px solid rgba(187, 214, 235, 0.56);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--halo-ice);
   font-size: 0.86rem;
   font-weight: 700;
   white-space: nowrap;
@@ -305,14 +438,46 @@ button:focus-visible {
 }
 
 .font-toggle-btn:hover {
-  border-color: var(--sky-primary);
-  background-color: var(--bg-tint);
+  border-color: var(--halo-ice);
+  background-color: rgba(240, 252, 255, 0.22);
 }
 
 .font-toggle-btn[aria-pressed="true"] {
-  background-color: var(--sky-deep);
-  border-color: var(--sky-deep);
+  background-color: var(--halo-ice);
+  border-color: var(--halo-ice);
+  color: var(--sea-deep);
+}
+
+.site-header.scrolled .font-toggle-btn,
+.site-header.menu-open .font-toggle-btn {
+  border-color: #b7ccdf;
+  background-color: #ffffff;
+  color: var(--sea-deep);
+}
+
+.site-header.scrolled .font-toggle-btn:hover,
+.site-header.menu-open .font-toggle-btn:hover {
+  border-color: var(--sea-primary);
+  background-color: var(--bg-tint);
+}
+
+.site-header.scrolled .font-toggle-btn[aria-pressed="true"],
+.site-header.menu-open .font-toggle-btn[aria-pressed="true"] {
+  background-color: var(--jafco-ink);
+  border-color: var(--jafco-ink);
   color: #ffffff;
+}
+
+/* 顶部未滚动暗底下的联系按钮采用海蓝冰光质感，滚动后回归 JAFCO 深墨黑 */
+.site-header:not(.scrolled):not(.menu-open) .nav-contact-btn {
+  background: linear-gradient(135deg, var(--sea-bright), var(--sea-glass));
+  border-color: rgba(187, 214, 235, 0.38);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(9, 52, 95, 0.35);
+}
+
+.site-header:not(.scrolled):not(.menu-open) .nav-contact-btn:hover {
+  background: linear-gradient(135deg, #62a5ce, #1e6c9e);
 }
 
 .mobile-menu-btn {
@@ -331,8 +496,14 @@ button:focus-visible {
   display: block;
   width: 100%;
   height: 2px;
-  background-color: var(--ink-main);
+  background-color: #ffffff;
   border-radius: 2px;
+  transition: background-color var(--transition);
+}
+
+.site-header.scrolled .mobile-menu-btn span,
+.site-header.menu-open .mobile-menu-btn span {
+  background-color: var(--jafco-ink);
 }
 
 .mobile-drawer {
@@ -340,7 +511,7 @@ button:focus-visible {
   flex-direction: column;
   gap: 10px;
   padding: 14px 24px 22px;
-  background-color: var(--bg-page);
+  background-color: #ffffff;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -352,23 +523,130 @@ button:focus-visible {
   padding: 10px 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--ink-main);
+  color: var(--jafco-ink);
   border-bottom: 1px solid var(--border-light);
 }
 
-.mobile-cta {
+.mobile-cta,
+.mobile-cta:hover {
   margin-top: 8px;
   border-bottom: none;
+  color: #ffffff;
 }
 
 /* ==========================================================================
-   1. 首屏：四周留浅白边的宽幅大圆角高清实景大图画框（方案 A）
+   1. 首屏：JAFCO 深炭墨 × 破晓冰蓝弧形呼吸月晕 × 真人对视实拍画框
    ========================================================================== */
 .hero-frame-section {
-  padding: 18px 0 8px;
+  position: relative;
+  margin-top: -75px;
+  padding: 112px 0 92px;
+  background-color: var(--jafco-charcoal);
+  overflow: hidden;
+  --hero-scroll: 0;
+}
+
+.hero-dawn-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* 上方极光云雾柔焦层：随下滑柔和扩展与柔化 */
+.hero-halo-bloom {
+  position: absolute;
+  left: 50%;
+  top: -80px;
+  width: 136vw;
+  min-width: 1200px;
+  height: 540px;
+  transform: translateX(-50%) scale(calc(1 + var(--hero-scroll, 0) * 0.16));
+  background: radial-gradient(
+    ellipse 64% 56% at 50% 42%,
+    rgba(240, 252, 255, 0.56) 0%,
+    rgba(187, 214, 235, 0.38) 34%,
+    rgba(167, 204, 225, 0.18) 58%,
+    rgba(219, 216, 225, 0.08) 76%,
+    transparent 100%
+  );
+  filter: blur(calc(32px + var(--hero-scroll, 0) * 36px));
+  will-change: transform, filter;
+}
+
+/* JAFCO 标志性日食/破晓弧形天际月晕光环 */
+.hero-halo-arc {
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  width: 164vw;
+  min-width: 1520px;
+  height: 164vw;
+  min-height: 1520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(240, 252, 255, 0.2) 0%,
+    rgba(167, 204, 225, 0.08) 7%,
+    rgba(47, 49, 49, 0.96) 15%,
+    #2f3131 36%
+  );
+  box-shadow:
+    0 -26px 84px rgba(187, 214, 235, 0.44),
+    0 -6px 26px rgba(240, 252, 255, 0.68),
+    inset 0 2px 7px rgba(240, 252, 255, 0.86),
+    inset 0 20px 58px rgba(167, 204, 225, 0.34);
+  transform: translateX(-50%) scale(calc(1 + var(--hero-scroll, 0) * 0.08));
+  animation: haloPulse 8.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes haloPulse {
+  0% {
+    opacity: 0.92;
+    filter: blur(1.5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(2.6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-halo-arc {
+    animation: none;
+  }
+}
+
+/* 极细胶片颗粒噪点层（复刻 JAFCO TopHero-noise） */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-svg);
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+}
+
+/* 底部冷灰紫—冰雾白自然消融带，无缝衔接到下方纯白主舞台 */
+.hero-bottom-melt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 148px;
+  background: linear-gradient(
+    180deg,
+    rgba(47, 49, 49, 0) 0%,
+    rgba(219, 216, 225, 0.46) 44%,
+    rgba(241, 245, 250, 0.92) 78%,
+    #ffffff 100%
+  );
 }
 
 .hero-frame-outer {
+  position: relative;
+  z-index: 2;
   max-width: 1320px;
   margin: 0 auto;
   padding: 0 20px;
@@ -381,8 +659,12 @@ button:focus-visible {
   overflow: hidden;
   display: flex;
   align-items: center;
-  box-shadow: var(--shadow-lg);
-  background-color: #20374c;
+  border: 1px solid rgba(240, 252, 255, 0.28);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 1px rgba(167, 204, 225, 0.14),
+    0 -14px 46px rgba(187, 214, 235, 0.2);
+  background-color: #202833;
 }
 
 .hero-frame-bg {
@@ -394,15 +676,18 @@ button:focus-visible {
   object-position: center;
 }
 
+/* 深墨海蓝渐变文字遮罩，清晰承托白字同时充分保留右侧温暖眼神交流 */
 .hero-frame-mask {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(16, 36, 54, 0.8) 0%,
-    rgba(16, 36, 54, 0.56) 44%,
-    rgba(16, 36, 54, 0.14) 84%
-  );
+  background:
+    radial-gradient(62% 72% at 22% 16%, rgba(167, 204, 225, 0.16) 0%, transparent 66%),
+    linear-gradient(
+      90deg,
+      rgba(22, 26, 33, 0.84) 0%,
+      rgba(17, 58, 97, 0.56) 44%,
+      rgba(17, 58, 97, 0.12) 84%
+    );
 }
 
 .hero-overlay-copy {
@@ -417,10 +702,11 @@ button:focus-visible {
   display: inline-block;
   padding: 6px 14px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #f0f8ff;
+  background-color: rgba(240, 252, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(240, 252, 255, 0.34);
+  color: var(--halo-ice);
   font-size: 0.84rem;
   font-weight: 600;
   margin-bottom: 20px;
@@ -431,11 +717,11 @@ button:focus-visible {
   font-size: clamp(2.25rem, 4.4vw, 3.6rem);
   line-height: 1.22;
   margin-bottom: 18px;
-  text-shadow: 0 2px 14px rgba(10, 22, 34, 0.25);
+  text-shadow: 0 2px 18px rgba(10, 18, 28, 0.35);
 }
 
 .hero-lead {
-  color: rgba(244, 249, 253, 0.92);
+  color: rgba(240, 248, 255, 0.92);
   font-size: 1.06rem;
   line-height: 1.78;
   margin-bottom: 30px;
@@ -448,8 +734,18 @@ button:focus-visible {
   gap: 14px;
 }
 
+.hero-actions .btn-primary {
+  background: linear-gradient(135deg, var(--sea-bright) 0%, var(--sea-glass) 100%);
+  border-color: rgba(240, 252, 255, 0.3);
+  box-shadow: 0 10px 26px rgba(9, 52, 95, 0.38);
+}
+
+.hero-actions .btn-primary:hover {
+  background: linear-gradient(135deg, #64a7d1 0%, #1d6d9f 100%);
+}
+
 /* ==========================================================================
-   2. 四项服务：2×2 “上图下文 + 大字配小字”专属场景图卡
+   2. 四项服务：纯净留白主舞台 + 1px 冷灰蓝细边 + 悬停右上角斜射冰蓝微光
    ========================================================================== */
 .service-photo-grid {
   display: grid;
@@ -458,54 +754,71 @@ button:focus-visible {
 }
 
 .service-photo-card {
+  position: relative;
   background-color: var(--bg-card);
   border: 1px solid var(--border-light);
   border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* JAFCO 标志性悬停径向斜射冰蓝顶光 */
+.service-photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(96% 62% at 88% 0%, rgba(137, 198, 237, 0.22) 0%, rgba(187, 214, 235, 0.06) 44%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  z-index: 2;
 }
 
 .service-photo-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: #b7d7ef;
+  border-color: var(--halo-mist);
+  box-shadow: 0 16px 38px rgba(17, 58, 97, 0.08);
+}
+
+.service-photo-card:hover::after {
+  opacity: 1;
 }
 
 .card-photo-wrap {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background-color: var(--bg-sky);
+  background-color: var(--bg-soft-halo);
 }
 
 .card-photo-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .service-photo-card:hover .card-photo-wrap img {
-  transform: scale(1.035);
+  transform: scale(1.038);
 }
 
 .photo-tag {
   position: absolute;
   top: 16px;
   left: 16px;
+  z-index: 3;
   padding: 5px 14px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.93);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(190, 218, 240, 0.75);
-  color: var(--ink-main);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(205, 219, 226, 0.9);
+  color: var(--jafco-ink);
   font-size: 0.8rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(16, 36, 54, 0.12);
+  box-shadow: 0 4px 12px rgba(30, 29, 33, 0.08);
 }
 
 .card-body {
@@ -513,6 +826,8 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .card-body h3 {
@@ -530,7 +845,7 @@ button:focus-visible {
   margin-top: 14px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  background-color: var(--bg-page);
+  background-color: #f5f7fa;
   border: 1px solid var(--border-light);
   font-size: 0.84rem !important;
   color: var(--ink-muted) !important;
@@ -540,7 +855,7 @@ button:focus-visible {
 .card-foot {
   margin-top: 22px;
   padding-top: 16px;
-  border-top: 1px solid #edf3f8;
+  border-top: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -556,29 +871,31 @@ button:focus-visible {
 .card-link {
   font-size: 0.94rem;
   font-weight: 700;
-  color: var(--sky-primary);
+  color: var(--sea-primary);
   transition: color var(--transition);
 }
 
 .card-link:hover {
-  color: var(--sky-hover);
+  color: var(--sea-deep);
 }
 
 .clarity-banner {
   margin-top: 32px;
   padding: 18px 24px;
   border-radius: var(--radius-md);
-  background-color: var(--bg-sky);
-  border: 1px solid #cce0f0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #edf2f8 100%);
+  border: 1px solid var(--border-divider);
   color: var(--ink-body);
   font-size: 0.94rem;
 }
 
 /* ==========================================================================
-   3. 服务管理与 AI 协同：全宽横向连线时间轴 + 双栏图文模块
+   3. 服务管理与 AI 协同：
+      上半：冷灰紫弥散光场 + 从左向右有向箭头顺序时间轴（桌面与分屏全程单行）
+      下半：JAFCO 深海蓝几何渐变与磨砂毛玻璃主题舱
    ========================================================================== */
-.mgmt-showcase + .feature-row {
-  margin-top: 92px;
+.mgmt-showcase + .ai-navy-stage {
+  margin-top: 84px;
 }
 
 .mgmt-hero {
@@ -604,130 +921,233 @@ button:focus-visible {
   gap: 10px;
   padding: 10px 16px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.84);
-  border: 1px solid #cce0f0;
-  color: var(--sky-deep);
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--sea-deep);
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.5;
+  box-shadow: 0 4px 16px rgba(17, 58, 97, 0.05);
 }
 
 .promise-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--sky-primary);
-  box-shadow: 0 0 0 3px rgba(62, 139, 194, 0.18);
+  background-color: var(--sea-glass);
+  box-shadow: 0 0 0 3px rgba(22, 92, 137, 0.16);
   flex-shrink: 0;
 }
 
 .mgmt-hero .feature-media img {
   aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
-/* 全宽四步横向连线时间轴（桌面端四列通栏连线） */
+/* 全宽四步从左向右有向顺序时间轴（>680px 宽屏与分屏均保持单行 4 列从左向右推进） */
 .mgmt-timeline {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
   position: relative;
-}
-
-.mgmt-timeline::before {
-  content: "";
-  position: absolute;
-  top: 15px;
-  left: 16px;
-  right: 24px;
-  height: 2px;
-  background: linear-gradient(90deg, #8ec0e6 0%, var(--sky-primary) 50%, #9ac7e8 100%);
-  border-radius: 999px;
-  z-index: 0;
 }
 
 .timeline-step {
   display: flex;
   flex-direction: column;
   position: relative;
+  min-width: 0;
 }
 
-.timeline-head {
-  display: inline-flex;
+/* 顶部透明自适应有向轨道：发光节点 + 阶段胶囊 + 自动延展至下一节点的海蓝箭头线 */
+.timeline-track {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  align-self: flex-start;
-  background-color: var(--bg-sky);
-  padding-right: 12px;
-  margin-bottom: 16px;
-  position: relative;
-  z-index: 1;
+  gap: 8px;
+  margin-bottom: 14px;
+  min-height: 28px;
 }
 
 .timeline-node {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background-color: var(--sky-primary);
+  background-color: var(--sea-bright);
   border: 3px solid #ffffff;
-  box-shadow: 0 0 0 4px rgba(62, 139, 194, 0.16);
+  box-shadow: 0 0 0 4px rgba(67, 112, 156, 0.16);
   flex-shrink: 0;
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
+/* 四个节点自左向右由亮海蓝渐深凝聚至深海蓝，自然强化先后顺序韵律 */
+.timeline-node.node-1 { background-color: #5495be; }
+.timeline-node.node-2 { background-color: #3f81b1; }
+.timeline-node.node-3 { background-color: #276897; }
+.timeline-node.node-4 { background-color: #113a61; }
+
 .timeline-phase {
   display: inline-block;
-  padding: 3px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background-color: #dcecf8;
-  color: var(--sky-deep);
+  background-color: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(185, 200, 224, 0.8);
+  color: var(--sea-deep);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
+/* 从左向右的流光有向连接线 + 右端锐利矢量箭头 */
+.timeline-connector {
+  flex: 1;
+  min-width: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(84, 149, 190, 0.45) 0%, var(--sea-primary) 75%, var(--sea-glass) 100%);
+  border-radius: 999px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--sea-glass);
+  margin-right: calc(-1 * clamp(8px, 1.2vw, 14px));
+}
+
+.timeline-connector.connector-end {
+  margin-right: 0;
+  background: linear-gradient(90deg, rgba(22, 92, 137, 0.55) 0%, rgba(17, 58, 97, 0.18) 100%);
+  color: rgba(17, 58, 97, 0.55);
+}
+
+.connector-arrow {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  transform: translateX(4px);
+}
+
+/* 半透明磨砂白玻璃卡片，悬浮于冷灰紫弥散光场之上 */
 .timeline-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: var(--radius-md);
-  padding: 22px 22px 20px;
-  box-shadow: var(--shadow-sm);
+  padding: clamp(16px, 1.9vw, 22px);
+  box-shadow: 0 8px 24px rgba(17, 58, 97, 0.055);
   flex-grow: 1;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(95% 65% at 85% 0%, rgba(137, 198, 237, 0.24) 0%, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 
 .timeline-step:hover .timeline-card {
   transform: translateY(-3px);
-  border-color: #aacfed;
-  box-shadow: var(--shadow-md);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: var(--halo-mist);
+  box-shadow: 0 14px 32px rgba(17, 58, 97, 0.1);
+}
+
+.timeline-step:hover .timeline-card::after {
+  opacity: 1;
 }
 
 .timeline-step:hover .timeline-node {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 6px rgba(62, 139, 194, 0.22);
+  transform: scale(1.14);
+  box-shadow: 0 0 0 6px rgba(22, 92, 137, 0.22);
 }
 
 .timeline-card h3 {
-  font-size: 1.08rem;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
   margin-bottom: 8px;
-  color: var(--ink-main);
+  color: var(--jafco-ink);
+  position: relative;
+  z-index: 1;
 }
 
 .timeline-card p {
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--ink-body);
   line-height: 1.68;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   JAFCO 深海蓝几何渐变与磨砂毛玻璃主题舱（管理场景 B：AI 协同）
+   ========================================================================== */
+.ai-navy-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 58px 54px;
+  overflow: hidden;
+  background:
+    radial-gradient(66% 52% at 50% 0%, rgba(137, 198, 237, 0.34) 0%, rgba(84, 149, 190, 0.08) 48%, transparent 76%),
+    linear-gradient(135deg, #165c89 0%, #113a61 52%, #09345f 100%);
+  border: 1px solid rgba(187, 214, 235, 0.22);
+  box-shadow: 0 24px 60px rgba(9, 36, 66, 0.24);
+  color: #ffffff;
+}
+
+/* 复刻 JAFCO Our Investments 的抽象几何斜光色块层 + 胶片噪点 */
+.ai-navy-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(122deg, rgba(137, 198, 237, 0.14) 0%, rgba(137, 198, 237, 0.14) 36%, transparent 36.2%),
+    linear-gradient(302deg, rgba(9, 52, 95, 0.34) 0%, rgba(9, 52, 95, 0.34) 40%, transparent 40.2%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ai-navy-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-svg);
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ai-navy-stage .feature-row {
+  position: relative;
+  z-index: 2;
+}
+
+.ai-navy-stage h2 {
+  color: #ffffff;
+}
+
+.ai-navy-stage .feature-lead {
+  color: rgba(235, 245, 253, 0.88);
+}
+
+html.large-text-mode .ai-navy-stage .feature-lead,
+html.large-text-mode .clean-points-glass span {
+  color: #f4faff;
 }
 
 .feature-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: 54px;
   align-items: center;
-}
-
-.feature-row + .feature-row {
-  margin-top: 88px;
 }
 
 .feature-media {
@@ -742,12 +1162,21 @@ button:focus-visible {
   box-shadow: var(--shadow-md);
 }
 
+.ai-navy-stage .feature-media img {
+  box-shadow: 0 22px 48px rgba(4, 20, 38, 0.38);
+  border: 1px solid rgba(240, 252, 255, 0.22);
+}
+
 .media-caption {
   display: inline-block;
   margin-top: 12px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--sky-deep);
+  color: var(--sea-deep);
+}
+
+.media-caption-dark {
+  color: var(--halo-sky);
 }
 
 .feature-copy h2 {
@@ -767,59 +1196,76 @@ button:focus-visible {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-.clean-points li {
+.clean-points-glass li {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 15px 18px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
+  padding: 16px 18px;
+  background-color: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(187, 214, 235, 0.24);
   border-radius: var(--radius-md);
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
-.pt-num {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background-color: var(--bg-tint);
-  color: var(--sky-deep);
-  font-size: 0.84rem;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
+.clean-points-glass li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85% 90% at 50% 0%, rgba(137, 198, 237, 0.26) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.clean-points-glass li:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(240, 252, 255, 0.42);
+  transform: translateY(-2px);
+}
+
+.clean-points-glass li:hover::before {
+  opacity: 1;
 }
 
 .pt-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background-color: var(--sky-primary);
+  background-color: var(--halo-glow);
+  box-shadow: 0 0 0 4px rgba(137, 198, 237, 0.22);
   margin-top: 9px;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
 }
 
-.clean-points strong {
+.clean-points-glass strong {
   display: block;
   font-size: 1rem;
-  color: var(--ink-main);
-  margin-bottom: 2px;
+  color: #ffffff;
+  margin-bottom: 3px;
+  position: relative;
+  z-index: 1;
 }
 
-.clean-points span {
+.clean-points-glass span {
   display: block;
   font-size: 0.9rem;
-  color: var(--ink-body);
-  line-height: 1.65;
+  color: rgba(232, 243, 252, 0.88);
+  line-height: 1.68;
+  position: relative;
+  z-index: 1;
 }
 
 /* ==========================================================================
-   4. 子女常见疑问 FAQ（高留白左右分栏）
+   4. 子女常见疑问 FAQ（纯净白底高留白 + 1px 极细建筑边框）
    ========================================================================== */
 .faq-split {
   display: grid;
@@ -853,12 +1299,13 @@ button:focus-visible {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
 }
 
 .faq-item.is-open {
-  border-color: #b7d6ee;
-  box-shadow: var(--shadow-sm);
+  border-color: #b9c8e0;
+  background: linear-gradient(180deg, rgba(240, 252, 255, 0.36) 0%, #ffffff 34%);
+  box-shadow: 0 10px 26px rgba(17, 58, 97, 0.055);
 }
 
 .faq-question {
@@ -873,14 +1320,14 @@ button:focus-visible {
   text-align: left;
   font-size: 1.03rem;
   font-weight: 600;
-  color: var(--ink-main);
+  color: var(--jafco-ink);
 }
 
 .faq-icon {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background-color: var(--bg-tint);
+  background-color: #f0f4f9;
   position: relative;
   flex-shrink: 0;
 }
@@ -893,7 +1340,7 @@ button:focus-visible {
   left: 50%;
   width: 11px;
   height: 2px;
-  background-color: var(--sky-deep);
+  background-color: var(--sea-deep);
   transform: translate(-50%, -50%);
   transition: transform 0.2s ease;
 }
@@ -910,11 +1357,11 @@ button:focus-visible {
   padding: 14px 24px 20px;
   color: var(--ink-body);
   font-size: 0.96rem;
-  border-top: 1px solid #f0f5f9;
+  border-top: 1px solid #eef2f6;
 }
 
 /* ==========================================================================
-   5. 关于我们：温暖梧桐图 + 价值观
+   5. 关于我们：冰蓝冷雾光场 + 梧桐实拍 + 三方共融价值观磨砂卡
    ========================================================================== */
 .about-banner {
   display: grid;
@@ -937,9 +1384,12 @@ button:focus-visible {
 .about-mission {
   padding: 14px 18px;
   border-radius: var(--radius-sm);
-  background-color: var(--bg-card);
-  border-left: 3.5px solid var(--sky-primary);
-  color: var(--ink-main) !important;
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-left: 3.5px solid var(--sea-glass);
+  color: var(--jafco-ink) !important;
   margin-bottom: 0 !important;
 }
 
@@ -948,6 +1398,7 @@ button:focus-visible {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-md);
 }
 
@@ -958,15 +1409,18 @@ button:focus-visible {
 .values-intro {
   font-size: 1rem;
   color: var(--ink-body);
-  padding: 14px 22px;
-  background-color: rgba(255, 255, 255, 0.76);
-  border: 1px solid #d5e4f0;
+  padding: 15px 22px;
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: var(--radius-md);
   line-height: 1.7;
+  box-shadow: 0 4px 18px rgba(17, 58, 97, 0.04);
 }
 
 .values-intro strong {
-  color: var(--sky-deep);
+  color: var(--sea-deep);
   font-weight: 700;
 }
 
@@ -977,70 +1431,130 @@ button:focus-visible {
 }
 
 .value-card {
-  background-color: var(--bg-card);
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   padding: 28px;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.value-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(95% 65% at 88% 0%, rgba(137, 198, 237, 0.22) 0%, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 
 .value-card:hover {
   transform: translateY(-3px);
-  border-color: #b7d7ef;
-  box-shadow: var(--shadow-md);
+  background-color: #ffffff;
+  border-color: var(--halo-mist);
+  box-shadow: 0 14px 34px rgba(17, 58, 97, 0.08);
+}
+
+.value-card:hover::after {
+  opacity: 1;
 }
 
 .value-bar {
   display: block;
-  width: 32px;
+  width: 34px;
   height: 3.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--sky-primary), #87bee8);
+  background: linear-gradient(90deg, var(--sea-bright), var(--sea-deep));
   margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
 }
 
 .value-card h3 {
   font-size: 1.32rem;
   margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
 }
 
 .value-subtitle {
   font-size: 0.92rem !important;
   font-weight: 700;
-  color: var(--sky-deep) !important;
+  color: var(--sea-glass) !important;
   margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
 }
 
 .value-card p {
   color: var(--ink-body);
   font-size: 0.94rem;
   line-height: 1.75;
+  position: relative;
+  z-index: 1;
 }
 
 /* ==========================================================================
-   6. 底部「直接联系顾问」真实转化区 & 极简页脚
+   6. 底部「直接联系顾问」深海蓝破晓射光主卡 & JAFCO 冷灰白极简页脚
    ========================================================================== */
 .contact-card {
-  background: linear-gradient(135deg, #e7f2fa 0%, #f5f9fc 60%, #faf5f0 100%);
-  border: 1px solid #cfe2f1;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(64% 62% at 88% 4%, rgba(137, 198, 237, 0.34) 0%, rgba(84, 149, 190, 0.1) 46%, transparent 74%),
+    linear-gradient(135deg, #09345f 0%, #113a61 45%, #165c89 100%);
+  border: 1px solid rgba(187, 214, 235, 0.24);
   border-radius: var(--radius-lg);
-  padding: 46px 44px;
+  padding: 50px 48px;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 42px;
   align-items: center;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 24px 58px rgba(9, 36, 66, 0.22);
+  color: #ffffff;
+}
+
+.contact-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-svg);
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact-info,
+.qr-panel {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-info .section-pill {
+  background: rgba(240, 252, 255, 0.14);
+  border-color: rgba(187, 214, 235, 0.34);
+  color: var(--halo-ice);
 }
 
 .contact-info h2 {
   font-size: clamp(1.65rem, 2.8vw, 2.15rem);
   margin-bottom: 12px;
+  color: #ffffff;
 }
 
 .contact-desc {
-  color: var(--ink-body);
+  color: rgba(235, 245, 253, 0.88);
   margin-bottom: 24px;
+}
+
+html.large-text-mode .contact-desc,
+html.large-text-mode .contact-meta {
+  color: #f4faff;
 }
 
 .contact-methods {
@@ -1051,8 +1565,8 @@ button:focus-visible {
 }
 
 .method-item {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(240, 252, 255, 0.9);
   border-radius: var(--radius-md);
   padding: 14px 18px;
   display: flex;
@@ -1070,16 +1584,16 @@ button:focus-visible {
 
 .method-value {
   font-size: 1.06rem;
-  color: var(--ink-main);
+  color: var(--jafco-ink);
   word-break: break-all;
 }
 
 .copy-btn {
-  padding: 7px 15px;
+  padding: 7px 16px;
   border-radius: 999px;
-  border: 1px solid #c3dcf0;
-  background-color: var(--bg-tint);
-  color: var(--sky-deep);
+  border: 1px solid var(--jafco-ink);
+  background-color: var(--jafco-ink);
+  color: #ffffff;
   font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
@@ -1087,14 +1601,13 @@ button:focus-visible {
 }
 
 .copy-btn:hover {
-  background-color: var(--sky-primary);
-  border-color: var(--sky-primary);
-  color: #ffffff;
+  background-color: var(--sea-glass);
+  border-color: var(--sea-glass);
 }
 
 .copy-btn.copied {
-  background-color: #2f8f6b;
-  border-color: #2f8f6b;
+  background-color: #227a5b;
+  border-color: #227a5b;
   color: #ffffff;
 }
 
@@ -1103,16 +1616,18 @@ button:focus-visible {
   flex-wrap: wrap;
   gap: 8px 22px;
   font-size: 0.85rem;
-  color: var(--ink-muted);
+  color: rgba(220, 236, 248, 0.88);
 }
 
 .qr-panel {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(240, 252, 255, 0.9);
   border-radius: var(--radius-md);
   padding: 28px 24px;
   text-align: center;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 18px 42px rgba(5, 22, 42, 0.24);
 }
 
 .qr-placeholder {
@@ -1121,9 +1636,9 @@ button:focus-visible {
   height: 196px;
   margin: 0 auto 14px;
   border-radius: 16px;
-  border: 1.5px dashed #a8cbe6;
-  background-color: #f4f9fd;
-  color: var(--sky-deep);
+  border: 1.5px dashed #a8c2d8;
+  background: linear-gradient(180deg, #f5f9fd 0%, #edf2f8 100%);
+  color: var(--sea-deep);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1149,10 +1664,11 @@ button:focus-visible {
   color: var(--ink-body);
 }
 
+/* JAFCO 原生冷灰白极简页脚 #f0f3f5 + #cddbe2 细线 */
 .site-footer {
-  border-top: 1px solid var(--border-light);
-  padding: 36px 0 42px;
-  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-divider);
+  padding: 40px 0 46px;
+  background-color: var(--bg-footer);
 }
 
 .footer-inner {
@@ -1169,6 +1685,16 @@ button:focus-visible {
   gap: 8px;
 }
 
+.footer-brand .brand-name {
+  color: var(--jafco-ink);
+}
+
+.footer-brand .brand-ai-pill {
+  background-color: #ffffff;
+  border-color: var(--border-divider);
+  color: var(--sea-deep);
+}
+
 .footer-slogan {
   font-size: 0.86rem;
   color: var(--ink-muted);
@@ -1180,15 +1706,17 @@ button:focus-visible {
   flex-wrap: wrap;
   gap: 20px;
   font-size: 0.88rem;
-  color: var(--ink-body);
+  color: var(--jafco-ink);
 }
 
 .footer-links a:hover {
-  color: var(--sky-primary);
+  color: var(--sea-primary);
 }
 
 .footer-copy {
   width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-divider);
   font-size: 0.82rem;
   color: var(--ink-muted);
 }
@@ -1208,7 +1736,9 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   响应式适配（平板 / 手机 + 老年大字态零溢出）
+   响应式适配：
+   - > 680px（含 720–980px 侧边栏分屏）全程保持「从左向右单行四步有向时间轴」
+   - ≤ 680px 手机竖屏切换为「从上向下单列左侧有向连线时间轴」，彻底杜绝无序 2×2
    ========================================================================== */
 @media (max-width: 980px) {
   .main-nav,
@@ -1230,17 +1760,21 @@ button:focus-visible {
     gap: 34px;
   }
 
-  /* 平板端四步横向时间轴优雅转为 2×2 卡片网格 */
-  .mgmt-timeline {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+  .ai-navy-stage {
+    padding: 36px 28px;
   }
 
-  .mgmt-timeline::before {
-    display: none;
+  /* 分屏与平板下保持单行四列从左向右推进，仅适度收紧轨道间距保证舒展 */
+  .timeline-track {
+    gap: 6px;
   }
 
-  /* 移动端与平板让第二组管理图文的图片排在上方保持阅读连贯 */
+  .timeline-phase {
+    padding: 3px 8px;
+    font-size: 0.74rem;
+  }
+
+  /* 移动端与平板让 AI 协同看板排在上方保持阅读连贯 */
   .feature-row-reverse .feature-media {
     order: -1;
   }
@@ -1250,7 +1784,40 @@ button:focus-visible {
   }
 }
 
-@media (max-width: 720px) {
+/* 大字版在较窄分屏（≤880px）下自动转为单列从上向下有向连线轴，避免大字挤占 4 列 */
+@media (max-width: 880px) {
+  html.large-text-mode .mgmt-timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-left: 28px;
+  }
+
+  html.large-text-mode .mgmt-timeline::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 24px;
+    left: 7px;
+    width: 2px;
+    background: linear-gradient(180deg, #5495be 0%, #113a61 100%);
+  }
+
+  html.large-text-mode .timeline-track {
+    margin-bottom: 10px;
+  }
+
+  html.large-text-mode .timeline-node {
+    position: absolute;
+    left: -28px;
+    top: 6px;
+  }
+
+  html.large-text-mode .timeline-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
   .section {
     padding: 68px 0;
   }
@@ -1262,6 +1829,20 @@ button:focus-visible {
   .font-toggle-btn {
     padding: 6px 12px;
     font-size: 0.8rem;
+  }
+
+  .hero-frame-section {
+    padding: 96px 0 60px;
+  }
+
+  .hero-halo-arc {
+    top: 44px;
+    min-width: 980px;
+    min-height: 980px;
+  }
+
+  .hero-bottom-melt {
+    height: 92px;
   }
 
   .hero-frame-outer {
@@ -1282,9 +1863,9 @@ button:focus-visible {
   .hero-frame-mask {
     background: linear-gradient(
       0deg,
-      rgba(16, 36, 54, 0.86) 0%,
-      rgba(16, 36, 54, 0.54) 55%,
-      rgba(16, 36, 54, 0.14) 100%
+      rgba(18, 24, 32, 0.88) 0%,
+      rgba(17, 58, 97, 0.56) 56%,
+      rgba(17, 58, 97, 0.14) 100%
     );
   }
 
@@ -1310,9 +1891,8 @@ button:focus-visible {
     gap: 24px;
   }
 
-  /* 手机端自动切换为左侧竖向连线时间轴 */
-  .mgmt-showcase + .feature-row {
-    margin-top: 64px;
+  .mgmt-showcase + .ai-navy-stage {
+    margin-top: 56px;
   }
 
   .mgmt-hero {
@@ -1323,33 +1903,58 @@ button:focus-visible {
     border-radius: var(--radius-md);
   }
 
+  /* 手机窄竖屏：自动切换为从上向下的左侧有向顺序竖轴 */
   .mgmt-timeline {
     grid-template-columns: 1fr;
     gap: 20px;
-    padding-left: 26px;
+    padding-left: 28px;
   }
 
   .mgmt-timeline::before {
-    display: block;
+    content: "";
+    position: absolute;
     top: 12px;
     bottom: 24px;
     left: 7px;
-    right: auto;
     width: 2px;
-    height: auto;
-    background: linear-gradient(180deg, var(--sky-primary) 0%, #9ac7e8 100%);
+    background: linear-gradient(180deg, #5495be 0%, #113a61 100%);
   }
 
-  .timeline-head {
-    padding-right: 0;
+  .timeline-track {
     margin-bottom: 10px;
-    background-color: transparent;
   }
 
   .timeline-node {
     position: absolute;
-    left: -26px;
-    top: 4px;
+    left: -28px;
+    top: 5px;
+  }
+
+  /* 手机竖屏将箭头转为向下引导微标，放在每张卡片左侧竖线中段 */
+  .timeline-connector {
+    position: absolute;
+    left: -28px;
+    bottom: -17px;
+    width: 15px;
+    min-width: 0;
+    height: 14px;
+    margin-right: 0;
+    background: transparent;
+    justify-content: center;
+    color: var(--sea-glass);
+  }
+
+  .timeline-connector .connector-arrow {
+    transform: rotate(90deg);
+  }
+
+  .timeline-connector.connector-end {
+    display: none;
+  }
+
+  .ai-navy-stage {
+    padding: 30px 20px;
+    border-radius: 20px;
   }
 
   .card-body {
@@ -1357,7 +1962,8 @@ button:focus-visible {
   }
 
   .contact-card {
-    padding: 28px 20px;
+    padding: 30px 20px;
+    border-radius: 20px;
   }
 
   .footer-slogan {

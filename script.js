@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const htmlEl = document.documentElement;
   const header = document.getElementById("site-header");
   const fontToggleBtn = document.getElementById("font-toggle-btn");
+  const heroSection = document.getElementById("hero-section");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
 
@@ -28,20 +29,31 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("changshouleai_large_text", String(nextLarge));
   });
 
-  // 2. 顶部导航栏滚动阴影与当前板块锚点高亮
+  // 2. 顶部双态导航栏（首屏透明反白 ↔ 滚动吸顶纯白）、首屏破晓月晕滚动视差与锚点高亮
   const navLinks = document.querySelectorAll(".main-nav a");
   const sections = Array.from(navLinks)
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
 
-  const handleScroll = () => {
-    if (window.scrollY > 12) {
+  let scrollRafId = null;
+
+  const updateOnScroll = () => {
+    scrollRafId = null;
+    const y = window.scrollY;
+
+    if (y > 24) {
       header?.classList.add("scrolled");
     } else {
       header?.classList.remove("scrolled");
     }
 
-    const scrollPos = window.scrollY + 150;
+    // 轻量驱动首屏破晓冰蓝月晕随下滑柔和扩散
+    if (heroSection) {
+      const progress = Math.min(1, Math.max(0, y / 520));
+      heroSection.style.setProperty("--hero-scroll", progress.toFixed(3));
+    }
+
+    const scrollPos = y + 150;
     sections.forEach((sec, idx) => {
       const top = sec.offsetTop;
       const bottom = top + sec.offsetHeight;
@@ -52,18 +64,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
+  const handleScroll = () => {
+    if (scrollRafId === null) {
+      scrollRafId = window.requestAnimationFrame(updateOnScroll);
+    }
+  };
 
-  // 3. 移动端抽屉导航开关
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  updateOnScroll();
+
+  // 3. 移动端抽屉导航开关（展开时同步切白底保证首屏可读性）
   const closeDrawer = () => {
     mobileDrawer?.classList.remove("open");
+    header?.classList.remove("menu-open");
     mobileMenuBtn?.setAttribute("aria-expanded", "false");
     mobileDrawer?.setAttribute("aria-hidden", "true");
   };
 
   mobileMenuBtn?.addEventListener("click", () => {
     const isOpen = mobileDrawer?.classList.toggle("open");
+    header?.classList.toggle("menu-open", Boolean(isOpen));
     mobileMenuBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
     mobileDrawer?.setAttribute("aria-hidden", String(!isOpen));
   });
