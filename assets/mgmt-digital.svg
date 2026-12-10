@@ -1,98 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="长寿乐爱数字化服务管理与 AI 协同场景看板">
-  <!-- 同步 JAFCO 冰蓝银灰与深海蓝谱系：清透磨砂质感底框 + 高对比深墨中文信息卡 -->
+  <!-- 晴空天蓝光影版：清透晴空冰蓝渐变底框 + 柔光高光晕 + 温润天蓝与深海蓝层次 -->
   <defs>
     <linearGradient id="mgmtBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#EEF5FB"/>
-      <stop offset="52%" stop-color="#E6ECF5"/>
-      <stop offset="100%" stop-color="#DDE3EF"/>
+      <stop offset="0%" stop-color="#E3F2FD"/>
+      <stop offset="52%" stop-color="#EEF7FE"/>
+      <stop offset="100%" stop-color="#F5FAFF"/>
     </linearGradient>
-    <radialGradient id="topHalo" cx="84%" cy="10%" r="55%">
-      <stop offset="0%" stop-color="#F0FCFF" stop-opacity="0.95"/>
-      <stop offset="55%" stop-color="#BBD6EB" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#DDE3EF" stop-opacity="0"/>
+    <radialGradient id="topHalo" cx="84%" cy="10%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="52%" stop-color="#BDE0FA" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#EEF7FE" stop-opacity="0"/>
     </radialGradient>
     <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#09345F" flood-opacity="0.12"/>
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1E5B88" flood-opacity="0.11"/>
     </filter>
   </defs>
 
   <rect width="800" height="600" rx="28" fill="url(#mgmtBg)"/>
   <rect width="800" height="600" rx="28" fill="url(#topHalo)"/>
 
-  <!-- 柔和弥散光晕 -->
-  <circle cx="705" cy="88" r="118" fill="#FFFFFF" opacity="0.52"/>
-  <circle cx="96" cy="512" r="126" fill="#A7CCE1" opacity="0.34"/>
+  <!-- 柔和晴空弥散光晕 -->
+  <circle cx="705" cy="88" r="118" fill="#FFFFFF" opacity="0.56"/>
+  <circle cx="96" cy="512" r="126" fill="#B5DDF9" opacity="0.42"/>
 
   <!-- 顶部状态条 -->
   <g filter="url(#cardShadow)">
-    <rect x="52" y="42" width="696" height="58" rx="16" fill="#FFFFFF" stroke="#CFDCE8" stroke-width="1.4"/>
-    <circle cx="88" cy="71" r="8" fill="#165C89"/>
-    <text x="110" y="77" font-family="Nunito, 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#1E1D21">长寿乐爱 · 数字化服务管理与 AI 协同</text>
-    <rect x="562" y="55" width="164" height="32" rx="16" fill="#E3EDF7"/>
-    <text x="644" y="76" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#113A61">已获得授权辅助</text>
+    <rect x="52" y="42" width="696" height="58" rx="16" fill="#FFFFFF" stroke="#CCE1F2" stroke-width="1.4"/>
+    <circle cx="88" cy="71" r="8" fill="#3888C2"/>
+    <text x="110" y="77" font-family="Nunito, 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#18324A">长寿乐爱 · 数字化服务管理与 AI 协同</text>
+    <rect x="562" y="55" width="164" height="32" rx="16" fill="#E1F0FC"/>
+    <text x="644" y="76" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E5B88">已获得授权辅助</text>
   </g>
 
   <!-- 卡片一（左中）：老人生活习惯与沟通纪要卡片 -->
   <g filter="url(#cardShadow)">
-    <rect x="52" y="126" width="356" height="278" rx="22" fill="#FFFFFF" stroke="#CFDCE8" stroke-width="1.4"/>
-    <rect x="78" y="152" width="142" height="28" rx="14" fill="#E3EDF7"/>
-    <text x="149" y="171" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#113A61">AI 整理沟通纪要</text>
+    <rect x="52" y="126" width="356" height="278" rx="22" fill="#FFFFFF" stroke="#CCE1F2" stroke-width="1.4"/>
+    <rect x="78" y="152" width="142" height="28" rx="14" fill="#E1F0FC"/>
+    <text x="149" y="171" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1E5B88">AI 整理沟通纪要</text>
 
-    <text x="78" y="214" font-family="Nunito, 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#1E1D21">陈奶奶 · 居家偏好档案</text>
+    <text x="78" y="214" font-family="Nunito, 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#18324A">陈奶奶 · 居家偏好档案</text>
 
     <!-- 3条清爽纪要 -->
-    <rect x="78" y="236" width="304" height="44" rx="11" fill="#F4F7FB"/>
-    <text x="96" y="263" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" fill="#363E4C">• 饮食习惯：清淡软烂，午间喜喝温汤</text>
+    <rect x="78" y="236" width="304" height="44" rx="11" fill="#F3F9FE"/>
+    <text x="96" y="263" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" fill="#3B556D">• 饮食习惯：清淡软烂，午间喜喝温汤</text>
 
-    <rect x="78" y="290" width="304" height="44" rx="11" fill="#F4F7FB"/>
-    <text x="96" y="317" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" fill="#363E4C">• 作息提醒：午休 13:00，傍晚小区散步</text>
+    <rect x="78" y="290" width="304" height="44" rx="11" fill="#F3F9FE"/>
+    <text x="96" y="317" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" fill="#3B556D">• 作息提醒：午休 13:00，傍晚小区散步</text>
 
-    <rect x="78" y="344" width="304" height="44" rx="11" fill="#E7EEF8"/>
-    <text x="96" y="371" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#113A61">• 反馈约定：每晚 19:30 同步子女简报</text>
+    <rect x="78" y="344" width="304" height="44" rx="11" fill="#E3F2FD"/>
+    <text x="96" y="371" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#1E5B88">• 反馈约定：每晚 19:30 同步子女简报</text>
   </g>
 
   <!-- 卡片二（右中）：养老顾问待办与跟进进度卡片 -->
   <g filter="url(#cardShadow)">
-    <rect x="432" y="126" width="316" height="278" rx="22" fill="#FFFFFF" stroke="#CFDCE8" stroke-width="1.4"/>
-    <rect x="458" y="152" width="134" height="28" rx="14" fill="#E3EDF7"/>
-    <text x="525" y="171" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#165C89">顾问真人确认跟进</text>
+    <rect x="432" y="126" width="316" height="278" rx="22" fill="#FFFFFF" stroke="#CCE1F2" stroke-width="1.4"/>
+    <rect x="458" y="152" width="134" height="28" rx="14" fill="#E1F0FC"/>
+    <text x="525" y="171" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#2773AA">顾问真人确认跟进</text>
 
-    <text x="458" y="214" font-family="Nunito, 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#1E1D21">本期服务管理待办</text>
+    <text x="458" y="214" font-family="Nunito, 'PingFang SC', sans-serif" font-size="20" font-weight="700" fill="#18324A">本期服务管理待办</text>
 
     <!-- 待办 1 -->
-    <circle cx="472" cy="256" r="11" fill="#165C89"/>
+    <circle cx="472" cy="256" r="11" fill="#3888C2"/>
     <path d="M467 256 L471 260 L478 252" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="494" y="261" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#1E1D21">顾问已核对夜间作息与替班</text>
+    <text x="494" y="261" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#18324A">顾问已核对夜间作息与替班</text>
 
     <!-- 待办 2 -->
-    <circle cx="472" cy="306" r="11" fill="#43709C"/>
+    <circle cx="472" cy="306" r="11" fill="#53A2DB"/>
     <path d="M467 306 L471 310 L478 302" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="494" y="311" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#1E1D21">照护人员已清晰接收注意事项</text>
+    <text x="494" y="311" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" font-weight="600" fill="#18324A">照护人员已清晰接收注意事项</text>
 
     <!-- 待办 3 -->
-    <circle cx="472" cy="356" r="11" fill="#E3EDF7" stroke="#43709C" stroke-width="2"/>
-    <text x="494" y="361" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" fill="#4C5565">待办：第 7 天上门回访体验</text>
+    <circle cx="472" cy="356" r="11" fill="#E1F0FC" stroke="#3888C2" stroke-width="2"/>
+    <text x="494" y="361" font-family="Nunito, 'PingFang SC', sans-serif" font-size="14.5" fill="#4C657D">待办：第 7 天上门回访体验</text>
   </g>
 
   <!-- 底部通栏卡片：五方数字协同网络 -->
   <g filter="url(#cardShadow)">
-    <rect x="52" y="428" width="696" height="130" rx="22" fill="#FFFFFF" stroke="#CFDCE8" stroke-width="1.4"/>
-    <text x="78" y="466" font-family="Nunito, 'PingFang SC', sans-serif" font-size="16.5" font-weight="700" fill="#1E1D21">连接五方的数字服务协同（安排 · 记录 · 反馈顺畅衔接）</text>
+    <rect x="52" y="428" width="696" height="130" rx="22" fill="#FFFFFF" stroke="#CCE1F2" stroke-width="1.4"/>
+    <text x="78" y="466" font-family="Nunito, 'PingFang SC', sans-serif" font-size="16.5" font-weight="700" fill="#18324A">连接五方的数字服务协同（安排 · 记录 · 反馈顺畅衔接）</text>
 
-    <!-- 五个角色胶囊 -->
-    <rect x="78" y="486" width="114" height="48" rx="14" fill="#E6EEF7"/>
-    <text x="135" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#113A61">老人</text>
+    <!-- 五个晴空天蓝角色胶囊 -->
+    <rect x="78" y="486" width="114" height="48" rx="14" fill="#E3F2FD"/>
+    <text x="135" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#1E5B88">老人</text>
 
-    <rect x="208" y="486" width="114" height="48" rx="14" fill="#E6EEF7"/>
-    <text x="265" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#113A61">家属</text>
+    <rect x="208" y="486" width="114" height="48" rx="14" fill="#E3F2FD"/>
+    <text x="265" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#1E5B88">家属</text>
 
-    <rect x="338" y="486" width="124" height="48" rx="14" fill="#165C89"/>
+    <rect x="338" y="486" width="124" height="48" rx="14" fill="#3888C2"/>
     <text x="400" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">养老顾问</text>
 
-    <rect x="478" y="486" width="120" height="48" rx="14" fill="#E6EEF7"/>
-    <text x="538" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#113A61">照护人员</text>
+    <rect x="478" y="486" width="120" height="48" rx="14" fill="#E3F2FD"/>
+    <text x="538" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#1E5B88">照护人员</text>
 
-    <rect x="614" y="486" width="108" height="48" rx="14" fill="#1E1D21"/>
-    <text x="668" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">管理团队</text>
+    <rect x="614" y="486" width="108" height="48" rx="14" fill="#D3E9FA"/>
+    <text x="668" y="516" text-anchor="middle" font-family="Nunito, 'PingFang SC', sans-serif" font-size="15.5" font-weight="700" fill="#1E5B88">管理团队</text>
   </g>
 </svg>

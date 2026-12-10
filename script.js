@@ -159,4 +159,107 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     revealElements.forEach((el) => el.classList.add("visible"));
   }
+
+  // 7. 首屏晴空悬浮微光粒子 Canvas（克制柔和、可见光尘呼吸，离开视口自动暂停节省性能）
+  const particleCanvas = document.getElementById("hero-particles");
+  if (particleCanvas && particleCanvas.getContext && heroSection) {
+    const ctx = particleCanvas.getContext("2d");
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animId = null;
+    let isHeroVisible = true;
+
+    const createParticles = () => {
+      const count = width < 720 ? 22 : 36;
+      particles = Array.from({ length: count }, (_, idx) => {
+        // 让一部分粒子自然聚集在上方破晓弧光带附近，营造清晨阳光空气感
+        const inUpperBand = idx % 3 !== 0;
+        return {
+          x: Math.random() * width,
+          y: inUpperBand ? Math.random() * height * 0.62 : Math.random() * height * 0.92,
+          r: 1.1 + Math.random() * 2.1,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: -(0.08 + Math.random() * 0.18),
+          baseAlpha: 0.24 + Math.random() * 0.42,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.008 + Math.random() * 0.012
+        };
+      });
+    };
+
+    const resizeCanvas = () => {
+      const rect = heroSection.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      particleCanvas.width = Math.floor(width * dpr);
+      particleCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createParticles();
+    };
+
+    const drawFrame = (animate) => {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        if (animate) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += p.speed;
+          if (p.y < -12) {
+            p.y = height * 0.88 + Math.random() * 16;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+        }
+
+        const alpha = p.baseAlpha * (0.68 + 0.32 * Math.sin(p.phase));
+        const glowRadius = p.r * 3.2;
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowRadius);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(202, 236, 255, ${(alpha * 0.55).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(202, 236, 255, 0)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const loop = () => {
+      if (!isHeroVisible) {
+        animId = null;
+        return;
+      }
+      drawFrame(true);
+      animId = window.requestAnimationFrame(loop);
+    };
+
+    resizeCanvas();
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      if (reducedMotion) drawFrame(false);
+    });
+
+    if (reducedMotion) {
+      drawFrame(false);
+    } else {
+      if ("IntersectionObserver" in window) {
+        const heroObserver = new IntersectionObserver(
+          (entries) => {
+            isHeroVisible = Boolean(entries[0]?.isIntersecting);
+            if (isHeroVisible && animId === null) {
+              animId = window.requestAnimationFrame(loop);
+            }
+          },
+          { threshold: 0.02 }
+        );
+        heroObserver.observe(heroSection);
+      }
+      animId = window.requestAnimationFrame(loop);
+    }
+  }
 });

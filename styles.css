@@ -1,49 +1,46 @@
 /* ==========================================================================
    长寿乐爱（AI）官网样式表
-   设计方向：JAFCO 破晓月晕与深海蓝毛玻璃光影美学 × 温润居家圆角骨架
-   色彩体系：深炭墨 #2f3131 · 主墨黑 #1e1d21 · 破晓冰蓝 #f0fcff~#a7cce1
-            冷灰紫弥散底 #e4e6ee · 海蓝谱系 #5495be~#113a61 · 冷灰白页脚 #f0f3f5
+   设计方向：舒适放松的晴空天蓝色调 × 破晓弧光、弥散柔光、毛玻璃与微光粒子美学
+   色彩体系：晴空天幕 #1f6ca4~#55a2d9 · 晴空主蓝 #3888c2 · 冰天蓝高光 #9ad4fb~#f0f9ff
+            云朵浅白 #f8fbfe · 晴空云雾弥散底 #eaf3fb · 温润深海天蓝墨 #18324a
    适老支持：全站“Aa 大字版”一键切换（20px 基准 + 深浅全区超高对比度 + 弹性无溢出）
    ========================================================================== */
 :root {
-  /* JAFCO 核心中性与空间色彩 */
-  --jafco-charcoal: #2f3131;
-  --jafco-ink: #1e1d21;
-  --jafco-slate: #424551;
-
-  --bg-page: #ffffff;
-  --bg-mist: #e4e6ee;
-  --bg-soft-halo: #eef1f7;
-  --bg-footer: #f0f3f5;
+  /* 舒适放松的晴空天蓝基础底色 */
+  --bg-page: #f8fbfe;
+  --bg-mist: #eaf3fb;
+  --bg-soft-halo: #eef6fd;
+  --bg-footer: #ecf4fb;
   --bg-card: #ffffff;
-  --bg-tint: #e6eff8;
+  --bg-tint: #e1f0fc;
 
-  /* 破晓光环与海蓝品牌谱系 */
-  --halo-ice: #f0fcff;
-  --halo-sky: #bbd6eb;
-  --halo-mist: #a7cce1;
-  --halo-lavender: #dbd8e1;
-  --halo-glow: #89c6ed;
+  /* 晴空天蓝破晓光环与品牌谱系 */
+  --halo-ice: #f2faff;
+  --halo-sky: #c4e4fc;
+  --halo-mist: #9fd0f5;
+  --halo-glow: #88ccf8;
 
-  --sea-bright: #5495be;
-  --sea-primary: #43709c;
-  --sea-glass: #165c89;
-  --sea-deep: #113a61;
-  --sea-midnight: #09345f;
+  --sky-bright: #53a2db;
+  --sky-primary: #3888c2;
+  --sky-hover: #2974ab;
+  --sky-deep: #1e5b88;
+  --sky-stage-top: #1d659c;
+  --sky-stage-mid: #3183bf;
+  --sky-stage-light: #5ca6dc;
 
-  /* 文字与建筑细线 */
-  --ink-main: #1e1d21;
-  --ink-body: #3e4552;
-  --ink-muted: #727b89;
+  /* 温润深海天蓝墨色文字与清透细线 */
+  --ink-main: #18324a;
+  --ink-body: #476077;
+  --ink-muted: #6c849b;
 
-  --border-light: #dde4e7;
-  --border-divider: #cddbe2;
-  --shadow-nav: 0 4px 20px rgba(30, 29, 33, 0.09);
-  --shadow-sm: 0 4px 18px rgba(17, 58, 97, 0.045);
-  --shadow-md: 0 14px 36px rgba(17, 58, 97, 0.09);
-  --shadow-lg: 0 26px 64px rgba(10, 18, 28, 0.34);
+  --border-light: #d5e6f3;
+  --border-divider: #c3dbf0;
+  --shadow-nav: 0 4px 20px rgba(24, 50, 74, 0.08);
+  --shadow-sm: 0 4px 18px rgba(30, 91, 136, 0.05);
+  --shadow-md: 0 14px 36px rgba(30, 91, 136, 0.09);
+  --shadow-lg: 0 26px 64px rgba(18, 62, 98, 0.24);
 
-  /* 轻量化内联 SVG 胶片颗粒肌理（零外部请求，消除大面积光晕色带断层） */
+  /* 轻量化内联 SVG 胶片微颗粒肌理（零外部请求，消除大面积光晕色带断层） */
   --noise-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 
   --radius-sm: 10px;
@@ -55,11 +52,11 @@
   --transition: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 老年群体「大字阅读模式」：提升基准字号至 20px，同时增强浅底与深色毛玻璃舱内对比度 */
+/* 老年群体「大字阅读模式」：提升基准字号至 20px，增强浅底与蔚蓝毛玻璃舱内对比度 */
 html.large-text-mode {
   font-size: 20px;
-  --ink-body: #1e1d21;
-  --ink-muted: #434c5c;
+  --ink-body: #1a354e;
+  --ink-muted: #3b546b;
 }
 
 *,
@@ -111,7 +108,7 @@ p {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2.5px solid var(--sea-bright);
+  outline: 2.5px solid var(--sky-primary);
   outline-offset: 3px;
 }
 
@@ -131,9 +128,9 @@ button:focus-visible {
   display: inline-block;
   padding: 5px 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(84, 149, 190, 0.14), rgba(67, 112, 156, 0.08));
-  border: 1px solid rgba(167, 204, 225, 0.55);
-  color: var(--sea-deep);
+  background: linear-gradient(135deg, rgba(83, 162, 219, 0.16), rgba(56, 136, 194, 0.08));
+  border: 1px solid rgba(159, 208, 245, 0.65);
+  color: var(--sky-deep);
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -141,9 +138,9 @@ button:focus-visible {
 }
 
 .section-pill-dark {
-  background: rgba(240, 252, 255, 0.12);
-  border: 1px solid rgba(187, 214, 235, 0.32);
-  color: var(--halo-ice);
+  background: rgba(242, 250, 255, 0.16);
+  border: 1px solid rgba(224, 244, 255, 0.42);
+  color: #ffffff;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -169,28 +166,28 @@ button:focus-visible {
   font-size: 0.98rem;
 }
 
-/* 浅底默认主按钮：采用 JAFCO 权威深墨黑，悬停过渡为海蓝深墨光影 */
+/* 舒适放松的晴空天蓝渐变主按钮（替代生硬纯黑按钮） */
 .btn-primary {
-  background-color: var(--jafco-ink);
+  background: linear-gradient(135deg, #4798d1 0%, #2e7cb5 100%);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(30, 29, 33, 0.16);
+  box-shadow: 0 8px 22px rgba(46, 124, 181, 0.28);
 }
 
 .btn-primary:hover {
-  background-color: var(--sea-glass);
-  box-shadow: 0 10px 24px rgba(22, 92, 137, 0.28);
+  background: linear-gradient(135deg, #56a5dc 0%, #3787c1 100%);
+  box-shadow: 0 12px 26px rgba(46, 124, 181, 0.34);
   transform: translateY(-2px);
 }
 
 .btn-glass {
-  background-color: rgba(240, 252, 255, 0.92);
-  color: var(--jafco-ink);
-  border-color: rgba(240, 252, 255, 0.96);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--sky-deep);
+  border-color: rgba(255, 255, 255, 0.98);
 }
 
 .btn-glass:hover {
   background-color: #ffffff;
-  color: var(--sea-deep);
+  color: var(--ink-main);
   transform: translateY(-2px);
 }
 
@@ -199,7 +196,7 @@ button:focus-visible {
   position: relative;
 }
 
-/* JAFCO 冷灰紫银弥散柔光场（复刻 & JAFCO POST 氛围光场 + 胶片微噪点） */
+/* 晴空浅云蓝弥散柔光场 + 细腻胶片微颗粒肌理 */
 .section-mist-glow {
   background-color: var(--bg-mist);
   overflow: hidden;
@@ -210,9 +207,9 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(66% 42% at 22% 8%, rgba(240, 252, 255, 0.88) 0%, rgba(187, 214, 235, 0.34) 48%, transparent 78%),
-    radial-gradient(58% 40% at 84% 26%, rgba(167, 204, 225, 0.48) 0%, rgba(219, 216, 225, 0.22) 55%, transparent 82%),
-    radial-gradient(60% 38% at 50% 96%, rgba(240, 252, 255, 0.62) 0%, transparent 72%);
+    radial-gradient(66% 42% at 20% 8%, rgba(255, 255, 255, 0.92) 0%, rgba(196, 228, 252, 0.42) 48%, transparent 78%),
+    radial-gradient(58% 42% at 84% 24%, rgba(154, 212, 251, 0.44) 0%, rgba(212, 236, 253, 0.24) 55%, transparent 82%),
+    radial-gradient(62% 38% at 50% 96%, rgba(255, 255, 255, 0.72) 0%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -222,13 +219,13 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background-image: var(--noise-svg);
-  opacity: 0.04;
+  opacity: 0.036;
   mix-blend-mode: multiply;
   pointer-events: none;
   z-index: 1;
 }
 
-/* 关于我们：轻盈冰蓝冷雾弥散浅场 */
+/* 关于我们：轻盈晴空冰天蓝弥散浅场 */
 .section-soft-halo {
   background-color: var(--bg-soft-halo);
   overflow: hidden;
@@ -239,8 +236,8 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(62% 52% at 82% 10%, rgba(240, 252, 255, 0.92) 0%, rgba(187, 214, 235, 0.28) 54%, transparent 80%),
-    radial-gradient(52% 48% at 14% 86%, rgba(167, 204, 225, 0.28) 0%, transparent 76%);
+    radial-gradient(64% 52% at 82% 10%, rgba(255, 255, 255, 0.95) 0%, rgba(196, 228, 252, 0.36) 54%, transparent 80%),
+    radial-gradient(54% 48% at 14% 86%, rgba(159, 208, 245, 0.32) 0%, transparent 76%);
   pointer-events: none;
   z-index: 0;
 }
@@ -250,7 +247,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background-image: var(--noise-svg);
-  opacity: 0.035;
+  opacity: 0.032;
   mix-blend-mode: multiply;
   pointer-events: none;
   z-index: 1;
@@ -272,16 +269,16 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   顶部双态导航栏（首屏透明反白态 → 滚动吸顶纯白悬浮态）+ 老年“Aa 大字版”
+   顶部双态导航栏（首屏晴空半透反白态 → 滚动吸顶纯白悬浮态）+ 老年“Aa 大字版”
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(47, 49, 49, 0.34);
+  background-color: rgba(25, 92, 142, 0.28);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(240, 252, 255, 0.12);
+  border-bottom: 1px solid rgba(242, 250, 255, 0.2);
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -318,7 +315,7 @@ button:focus-visible {
 
 .site-header.scrolled .brand-name,
 .site-header.menu-open .brand-name {
-  color: var(--jafco-ink);
+  color: var(--ink-main);
 }
 
 .brand-ai-pill {
@@ -327,9 +324,9 @@ button:focus-visible {
   justify-content: center;
   padding: 2px 8px;
   border-radius: 7px;
-  background-color: rgba(137, 198, 237, 0.18);
-  border: 1px solid rgba(187, 214, 235, 0.42);
-  color: var(--halo-ice);
+  background-color: rgba(242, 250, 255, 0.2);
+  border: 1px solid rgba(242, 250, 255, 0.45);
+  color: #ffffff;
   font-size: 0.72rem;
   font-weight: 800;
   transition: all var(--transition);
@@ -339,13 +336,13 @@ button:focus-visible {
 .site-header.menu-open .brand-ai-pill {
   background-color: var(--bg-tint);
   border-color: var(--border-divider);
-  color: var(--sea-deep);
+  color: var(--sky-deep);
 }
 
 .brand-divider {
   width: 1px;
   height: 16px;
-  background-color: rgba(240, 252, 255, 0.25);
+  background-color: rgba(242, 250, 255, 0.32);
   margin: 0 4px;
   transition: background-color var(--transition);
 }
@@ -357,7 +354,7 @@ button:focus-visible {
 
 .brand-tagline {
   font-size: 0.82rem;
-  color: rgba(235, 243, 250, 0.8);
+  color: rgba(242, 250, 255, 0.88);
   transition: color var(--transition);
 }
 
@@ -375,7 +372,7 @@ button:focus-visible {
 .main-nav a {
   font-size: 0.94rem;
   font-weight: 500;
-  color: rgba(240, 247, 252, 0.88);
+  color: rgba(245, 251, 255, 0.92);
   position: relative;
   padding: 6px 0;
   transition: color var(--transition);
@@ -394,7 +391,7 @@ button:focus-visible {
   bottom: 0;
   width: 0;
   height: 2px;
-  background-color: var(--halo-glow);
+  background-color: #ffffff;
   transition: width var(--transition), background-color var(--transition);
 }
 
@@ -410,11 +407,11 @@ button:focus-visible {
 
 .site-header.scrolled .main-nav a:hover,
 .site-header.scrolled .main-nav a.active {
-  color: var(--sea-glass);
+  color: var(--sky-primary);
 }
 
 .site-header.scrolled .main-nav a::after {
-  background-color: var(--sea-glass);
+  background-color: var(--sky-primary);
 }
 
 .header-actions {
@@ -424,13 +421,13 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
-/* 顶部深色态与浅色态均高对比清晰可见的老年大字切换按钮 */
+/* 晴空顶栏与白底吸顶栏均清晰好点的老年大字切换按钮 */
 .font-toggle-btn {
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1.5px solid rgba(187, 214, 235, 0.56);
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--halo-ice);
+  border: 1.5px solid rgba(242, 250, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
   font-size: 0.86rem;
   font-weight: 700;
   white-space: nowrap;
@@ -438,46 +435,47 @@ button:focus-visible {
 }
 
 .font-toggle-btn:hover {
-  border-color: var(--halo-ice);
-  background-color: rgba(240, 252, 255, 0.22);
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
 .font-toggle-btn[aria-pressed="true"] {
-  background-color: var(--halo-ice);
-  border-color: var(--halo-ice);
-  color: var(--sea-deep);
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--sky-deep);
 }
 
 .site-header.scrolled .font-toggle-btn,
 .site-header.menu-open .font-toggle-btn {
-  border-color: #b7ccdf;
+  border-color: #b5d5ee;
   background-color: #ffffff;
-  color: var(--sea-deep);
+  color: var(--sky-deep);
 }
 
 .site-header.scrolled .font-toggle-btn:hover,
 .site-header.menu-open .font-toggle-btn:hover {
-  border-color: var(--sea-primary);
+  border-color: var(--sky-primary);
   background-color: var(--bg-tint);
 }
 
 .site-header.scrolled .font-toggle-btn[aria-pressed="true"],
 .site-header.menu-open .font-toggle-btn[aria-pressed="true"] {
-  background-color: var(--jafco-ink);
-  border-color: var(--jafco-ink);
+  background-color: var(--sky-deep);
+  border-color: var(--sky-deep);
   color: #ffffff;
 }
 
-/* 顶部未滚动暗底下的联系按钮采用海蓝冰光质感，滚动后回归 JAFCO 深墨黑 */
+/* 首屏晴空顶栏下的联系按钮采用清透冰白胶囊，滚动吸顶后切为晴空天蓝胶囊 */
 .site-header:not(.scrolled):not(.menu-open) .nav-contact-btn {
-  background: linear-gradient(135deg, var(--sea-bright), var(--sea-glass));
-  border-color: rgba(187, 214, 235, 0.38);
-  color: #ffffff;
-  box-shadow: 0 6px 20px rgba(9, 52, 95, 0.35);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.98);
+  color: var(--sky-deep);
+  box-shadow: 0 6px 20px rgba(17, 62, 98, 0.2);
 }
 
 .site-header:not(.scrolled):not(.menu-open) .nav-contact-btn:hover {
-  background: linear-gradient(135deg, #62a5ce, #1e6c9e);
+  background: #ffffff;
+  color: var(--ink-main);
 }
 
 .mobile-menu-btn {
@@ -503,7 +501,7 @@ button:focus-visible {
 
 .site-header.scrolled .mobile-menu-btn span,
 .site-header.menu-open .mobile-menu-btn span {
-  background-color: var(--jafco-ink);
+  background-color: var(--ink-main);
 }
 
 .mobile-drawer {
@@ -523,7 +521,7 @@ button:focus-visible {
   padding: 10px 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--jafco-ink);
+  color: var(--ink-main);
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -535,13 +533,13 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   1. 首屏：JAFCO 深炭墨 × 破晓冰蓝弧形呼吸月晕 × 真人对视实拍画框
+   1. 首屏：晴空天蓝破晓天幕 × 弧形云白月晕 × 悬浮微光粒子 × 真人对视画框
    ========================================================================== */
 .hero-frame-section {
   position: relative;
   margin-top: -75px;
   padding: 112px 0 92px;
-  background-color: var(--jafco-charcoal);
+  background: linear-gradient(180deg, #1d659c 0%, #3183bf 52%, #5ca6dc 86%, var(--bg-page) 100%);
   overflow: hidden;
   --hero-scroll: 0;
 }
@@ -554,32 +552,32 @@ button:focus-visible {
   overflow: hidden;
 }
 
-/* 上方极光云雾柔焦层：随下滑柔和扩展与柔化 */
+/* 上方晴空云雾柔焦极光层：随页面下滑柔和扩散 */
 .hero-halo-bloom {
   position: absolute;
   left: 50%;
-  top: -80px;
-  width: 136vw;
-  min-width: 1200px;
-  height: 540px;
+  top: -86px;
+  width: 138vw;
+  min-width: 1220px;
+  height: 560px;
   transform: translateX(-50%) scale(calc(1 + var(--hero-scroll, 0) * 0.16));
   background: radial-gradient(
     ellipse 64% 56% at 50% 42%,
-    rgba(240, 252, 255, 0.56) 0%,
-    rgba(187, 214, 235, 0.38) 34%,
-    rgba(167, 204, 225, 0.18) 58%,
-    rgba(219, 216, 225, 0.08) 76%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(202, 234, 255, 0.48) 34%,
+    rgba(136, 204, 248, 0.24) 58%,
+    rgba(92, 166, 220, 0.08) 78%,
     transparent 100%
   );
-  filter: blur(calc(32px + var(--hero-scroll, 0) * 36px));
+  filter: blur(calc(30px + var(--hero-scroll, 0) * 34px));
   will-change: transform, filter;
 }
 
-/* JAFCO 标志性日食/破晓弧形天际月晕光环 */
+/* 保留 JAFCO 经典日食/破晓弧形天际光环，以澄澈晴空天蓝与云白高光演绎 */
 .hero-halo-arc {
   position: absolute;
   left: 50%;
-  top: 66px;
+  top: 64px;
   width: 164vw;
   min-width: 1520px;
   height: 164vw;
@@ -587,16 +585,16 @@ button:focus-visible {
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 0%,
-    rgba(240, 252, 255, 0.2) 0%,
-    rgba(167, 204, 225, 0.08) 7%,
-    rgba(47, 49, 49, 0.96) 15%,
-    #2f3131 36%
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(182, 226, 255, 0.2) 8%,
+    rgba(43, 121, 178, 0.92) 20%,
+    #2d7eb9 46%
   );
   box-shadow:
-    0 -26px 84px rgba(187, 214, 235, 0.44),
-    0 -6px 26px rgba(240, 252, 255, 0.68),
-    inset 0 2px 7px rgba(240, 252, 255, 0.86),
-    inset 0 20px 58px rgba(167, 204, 225, 0.34);
+    0 -28px 84px rgba(214, 240, 255, 0.56),
+    0 -6px 26px rgba(255, 255, 255, 0.78),
+    inset 0 2px 8px rgba(255, 255, 255, 0.92),
+    inset 0 20px 58px rgba(176, 224, 255, 0.42);
   transform: translateX(-50%) scale(calc(1 + var(--hero-scroll, 0) * 0.08));
   animation: haloPulse 8.5s ease-in-out infinite alternate;
   will-change: transform;
@@ -604,12 +602,12 @@ button:focus-visible {
 
 @keyframes haloPulse {
   0% {
-    opacity: 0.92;
-    filter: blur(1.5px);
+    opacity: 0.93;
+    filter: blur(1.4px);
   }
   100% {
     opacity: 1;
-    filter: blur(2.6px);
+    filter: blur(2.5px);
   }
 }
 
@@ -619,34 +617,46 @@ button:focus-visible {
   }
 }
 
-/* 极细胶片颗粒噪点层（复刻 JAFCO TopHero-noise） */
+/* 清晨晴空悬浮柔焦微光粒子 Canvas 层 */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* 极细胶片颗粒噪点肌理层（与悬浮微光粒子形成双层粒子质感） */
 .hero-grain {
   position: absolute;
   inset: 0;
   background-image: var(--noise-svg);
-  opacity: 0.055;
+  opacity: 0.048;
   mix-blend-mode: overlay;
+  z-index: 2;
 }
 
-/* 底部冷灰紫—冰雾白自然消融带，无缝衔接到下方纯白主舞台 */
+/* 底部晴空冰蓝—云朵白无缝消融带，温和衔接到下方主舞台 */
 .hero-bottom-melt {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 148px;
+  height: 156px;
+  z-index: 3;
   background: linear-gradient(
     180deg,
-    rgba(47, 49, 49, 0) 0%,
-    rgba(219, 216, 225, 0.46) 44%,
-    rgba(241, 245, 250, 0.92) 78%,
-    #ffffff 100%
+    rgba(62, 139, 194, 0) 0%,
+    rgba(212, 235, 251, 0.62) 46%,
+    rgba(241, 248, 254, 0.94) 78%,
+    var(--bg-page) 100%
   );
 }
 
 .hero-frame-outer {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   max-width: 1320px;
   margin: 0 auto;
   padding: 0 20px;
@@ -659,12 +669,12 @@ button:focus-visible {
   overflow: hidden;
   display: flex;
   align-items: center;
-  border: 1px solid rgba(240, 252, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow:
     var(--shadow-lg),
-    0 0 0 1px rgba(167, 204, 225, 0.14),
-    0 -14px 46px rgba(187, 214, 235, 0.2);
-  background-color: #202833;
+    0 0 0 1px rgba(196, 228, 252, 0.25),
+    0 -14px 48px rgba(214, 240, 255, 0.28);
+  background-color: #215780;
 }
 
 .hero-frame-bg {
@@ -676,17 +686,17 @@ button:focus-visible {
   object-position: center;
 }
 
-/* 深墨海蓝渐变文字遮罩，清晰承托白字同时充分保留右侧温暖眼神交流 */
+/* 晴空深海蓝渐变文字遮罩：无灰暗脏感，白字清晰，右侧眼神交流温暖透亮 */
 .hero-frame-mask {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(62% 72% at 22% 16%, rgba(167, 204, 225, 0.16) 0%, transparent 66%),
+    radial-gradient(62% 72% at 22% 16%, rgba(196, 228, 252, 0.18) 0%, transparent 66%),
     linear-gradient(
       90deg,
-      rgba(22, 26, 33, 0.84) 0%,
-      rgba(17, 58, 97, 0.56) 44%,
-      rgba(17, 58, 97, 0.12) 84%
+      rgba(16, 54, 84, 0.8) 0%,
+      rgba(26, 82, 124, 0.48) 44%,
+      rgba(26, 82, 124, 0.08) 84%
     );
 }
 
@@ -702,11 +712,11 @@ button:focus-visible {
   display: inline-block;
   padding: 6px 14px;
   border-radius: 999px;
-  background-color: rgba(240, 252, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(240, 252, 255, 0.34);
-  color: var(--halo-ice);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #f4fbff;
   font-size: 0.84rem;
   font-weight: 600;
   margin-bottom: 20px;
@@ -717,11 +727,11 @@ button:focus-visible {
   font-size: clamp(2.25rem, 4.4vw, 3.6rem);
   line-height: 1.22;
   margin-bottom: 18px;
-  text-shadow: 0 2px 18px rgba(10, 18, 28, 0.35);
+  text-shadow: 0 2px 18px rgba(12, 44, 70, 0.3);
 }
 
 .hero-lead {
-  color: rgba(240, 248, 255, 0.92);
+  color: rgba(244, 250, 255, 0.94);
   font-size: 1.06rem;
   line-height: 1.78;
   margin-bottom: 30px;
@@ -735,17 +745,17 @@ button:focus-visible {
 }
 
 .hero-actions .btn-primary {
-  background: linear-gradient(135deg, var(--sea-bright) 0%, var(--sea-glass) 100%);
-  border-color: rgba(240, 252, 255, 0.3);
-  box-shadow: 0 10px 26px rgba(9, 52, 95, 0.38);
+  background: linear-gradient(135deg, #52a4dd 0%, #2f7fb8 100%);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 10px 26px rgba(17, 66, 104, 0.32);
 }
 
 .hero-actions .btn-primary:hover {
-  background: linear-gradient(135deg, #64a7d1 0%, #1d6d9f 100%);
+  background: linear-gradient(135deg, #62b1e7 0%, #3a8cc7 100%);
 }
 
 /* ==========================================================================
-   2. 四项服务：纯净留白主舞台 + 1px 冷灰蓝细边 + 悬停右上角斜射冰蓝微光
+   2. 四项服务：云朵白高留白舞台 + 1px 晴空细边 + 悬停右上角冰天蓝斜射微光
    ========================================================================== */
 .service-photo-grid {
   display: grid;
@@ -764,12 +774,12 @@ button:focus-visible {
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-/* JAFCO 标志性悬停径向斜射冰蓝顶光 */
+/* 保留悬停右上角晴空冰天蓝径向斜射微光 */
 .service-photo-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(96% 62% at 88% 0%, rgba(137, 198, 237, 0.22) 0%, rgba(187, 214, 235, 0.06) 44%, transparent 72%);
+  background: radial-gradient(96% 62% at 88% 0%, rgba(136, 204, 248, 0.28) 0%, rgba(196, 228, 252, 0.08) 44%, transparent 72%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s ease;
@@ -779,7 +789,7 @@ button:focus-visible {
 .service-photo-card:hover {
   transform: translateY(-4px);
   border-color: var(--halo-mist);
-  box-shadow: 0 16px 38px rgba(17, 58, 97, 0.08);
+  box-shadow: 0 16px 38px rgba(46, 124, 181, 0.1);
 }
 
 .service-photo-card:hover::after {
@@ -790,7 +800,7 @@ button:focus-visible {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background-color: var(--bg-soft-halo);
+  background-color: var(--bg-mist);
 }
 
 .card-photo-wrap img {
@@ -811,14 +821,14 @@ button:focus-visible {
   z-index: 3;
   padding: 5px 14px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.93);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(205, 219, 226, 0.9);
-  color: var(--jafco-ink);
+  border: 1px solid rgba(195, 219, 240, 0.9);
+  color: var(--ink-main);
   font-size: 0.8rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(30, 29, 33, 0.08);
+  box-shadow: 0 4px 12px rgba(24, 50, 74, 0.08);
 }
 
 .card-body {
@@ -845,7 +855,7 @@ button:focus-visible {
   margin-top: 14px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  background-color: #f5f7fa;
+  background-color: #f3f9fe;
   border: 1px solid var(--border-light);
   font-size: 0.84rem !important;
   color: var(--ink-muted) !important;
@@ -855,7 +865,7 @@ button:focus-visible {
 .card-foot {
   margin-top: 22px;
   padding-top: 16px;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid #e6f1fa;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -871,19 +881,19 @@ button:focus-visible {
 .card-link {
   font-size: 0.94rem;
   font-weight: 700;
-  color: var(--sea-primary);
+  color: var(--sky-primary);
   transition: color var(--transition);
 }
 
 .card-link:hover {
-  color: var(--sea-deep);
+  color: var(--sky-deep);
 }
 
 .clarity-banner {
   margin-top: 32px;
   padding: 18px 24px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #f5f7fa 0%, #edf2f8 100%);
+  background: linear-gradient(135deg, #eef6fd 0%, #e4f1fc 100%);
   border: 1px solid var(--border-divider);
   color: var(--ink-body);
   font-size: 0.94rem;
@@ -891,8 +901,8 @@ button:focus-visible {
 
 /* ==========================================================================
    3. 服务管理与 AI 协同：
-      上半：冷灰紫弥散光场 + 从左向右有向箭头顺序时间轴（桌面与分屏全程单行）
-      下半：JAFCO 深海蓝几何渐变与磨砂毛玻璃主题舱
+      上半：晴空浅云蓝弥散光场 + 从左向右有向箭头顺序时间轴（宽屏与分屏全程单行）
+      下半：晴空蔚蓝流光毛玻璃主题舱（斜光折射 + 微光星尘粒子 + 胶片噪点）
    ========================================================================== */
 .mgmt-showcase + .ai-navy-stage {
   margin-top: 84px;
@@ -921,29 +931,29 @@ button:focus-visible {
   gap: 10px;
   padding: 10px 16px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  color: var(--sea-deep);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: var(--sky-deep);
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.5;
-  box-shadow: 0 4px 16px rgba(17, 58, 97, 0.05);
+  box-shadow: 0 4px 16px rgba(30, 91, 136, 0.055);
 }
 
 .promise-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--sea-glass);
-  box-shadow: 0 0 0 3px rgba(22, 92, 137, 0.16);
+  background-color: var(--sky-primary);
+  box-shadow: 0 0 0 3px rgba(56, 136, 194, 0.18);
   flex-shrink: 0;
 }
 
 .mgmt-hero .feature-media img {
   aspect-ratio: 16 / 10;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
 /* 全宽四步从左向右有向顺序时间轴（>680px 宽屏与分屏均保持单行 4 列从左向右推进） */
@@ -961,7 +971,6 @@ button:focus-visible {
   min-width: 0;
 }
 
-/* 顶部透明自适应有向轨道：发光节点 + 阶段胶囊 + 自动延展至下一节点的海蓝箭头线 */
 .timeline-track {
   display: flex;
   align-items: center;
@@ -974,26 +983,26 @@ button:focus-visible {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background-color: var(--sea-bright);
+  background-color: var(--sky-primary);
   border: 3px solid #ffffff;
-  box-shadow: 0 0 0 4px rgba(67, 112, 156, 0.16);
+  box-shadow: 0 0 0 4px rgba(56, 136, 194, 0.18);
   flex-shrink: 0;
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
-/* 四个节点自左向右由亮海蓝渐深凝聚至深海蓝，自然强化先后顺序韵律 */
-.timeline-node.node-1 { background-color: #5495be; }
-.timeline-node.node-2 { background-color: #3f81b1; }
-.timeline-node.node-3 { background-color: #276897; }
-.timeline-node.node-4 { background-color: #113a61; }
+/* 四个节点自左向右由清亮晴空蓝渐深至澄澈蔚蓝，强化先后顺序层次 */
+.timeline-node.node-1 { background-color: #62aee3; }
+.timeline-node.node-2 { background-color: #4998d0; }
+.timeline-node.node-3 { background-color: #3483bc; }
+.timeline-node.node-4 { background-color: #216ba2; }
 
 .timeline-phase {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(185, 200, 224, 0.8);
-  color: var(--sea-deep);
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(183, 215, 240, 0.9);
+  color: var(--sky-deep);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -1001,25 +1010,25 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
-/* 从左向右的流光有向连接线 + 右端锐利矢量箭头 */
+/* 从左向右的晴空天蓝有向连接线 + 锐利矢量向右箭头 */
 .timeline-connector {
   flex: 1;
   min-width: 16px;
   height: 2px;
-  background: linear-gradient(90deg, rgba(84, 149, 190, 0.45) 0%, var(--sea-primary) 75%, var(--sea-glass) 100%);
+  background: linear-gradient(90deg, rgba(98, 174, 227, 0.45) 0%, var(--sky-primary) 75%, var(--sky-hover) 100%);
   border-radius: 999px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  color: var(--sea-glass);
+  color: var(--sky-hover);
   margin-right: calc(-1 * clamp(8px, 1.2vw, 14px));
 }
 
 .timeline-connector.connector-end {
   margin-right: 0;
-  background: linear-gradient(90deg, rgba(22, 92, 137, 0.55) 0%, rgba(17, 58, 97, 0.18) 100%);
-  color: rgba(17, 58, 97, 0.55);
+  background: linear-gradient(90deg, rgba(56, 136, 194, 0.55) 0%, rgba(56, 136, 194, 0.16) 100%);
+  color: rgba(33, 107, 162, 0.58);
 }
 
 .connector-arrow {
@@ -1029,17 +1038,17 @@ button:focus-visible {
   transform: translateX(4px);
 }
 
-/* 半透明磨砂白玻璃卡片，悬浮于冷灰紫弥散光场之上 */
+/* 悬浮于晴空云雾弥散光场之上的磨砂白玻璃卡 */
 .timeline-card {
   position: relative;
   overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.84);
+  background-color: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.94);
   border-radius: var(--radius-md);
   padding: clamp(16px, 1.9vw, 22px);
-  box-shadow: 0 8px 24px rgba(17, 58, 97, 0.055);
+  box-shadow: 0 8px 24px rgba(30, 91, 136, 0.055);
   flex-grow: 1;
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
 }
@@ -1048,7 +1057,7 @@ button:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(95% 65% at 85% 0%, rgba(137, 198, 237, 0.24) 0%, transparent 68%);
+  background: radial-gradient(95% 65% at 85% 0%, rgba(136, 204, 248, 0.28) 0%, transparent 68%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
@@ -1056,9 +1065,9 @@ button:focus-visible {
 
 .timeline-step:hover .timeline-card {
   transform: translateY(-3px);
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(255, 255, 255, 0.98);
   border-color: var(--halo-mist);
-  box-shadow: 0 14px 32px rgba(17, 58, 97, 0.1);
+  box-shadow: 0 14px 32px rgba(30, 91, 136, 0.11);
 }
 
 .timeline-step:hover .timeline-card::after {
@@ -1067,13 +1076,13 @@ button:focus-visible {
 
 .timeline-step:hover .timeline-node {
   transform: scale(1.14);
-  box-shadow: 0 0 0 6px rgba(22, 92, 137, 0.22);
+  box-shadow: 0 0 0 6px rgba(56, 136, 194, 0.24);
 }
 
 .timeline-card h3 {
   font-size: clamp(0.98rem, 1.2vw, 1.08rem);
   margin-bottom: 8px;
-  color: var(--jafco-ink);
+  color: var(--ink-main);
   position: relative;
   z-index: 1;
 }
@@ -1087,7 +1096,7 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   JAFCO 深海蓝几何渐变与磨砂毛玻璃主题舱（管理场景 B：AI 协同）
+   晴空蔚蓝流光毛玻璃主题舱（管理场景 B：AI 协同，保留光影折射 + 微光粒子）
    ========================================================================== */
 .ai-navy-stage {
   position: relative;
@@ -1095,31 +1104,39 @@ button:focus-visible {
   padding: 58px 54px;
   overflow: hidden;
   background:
-    radial-gradient(66% 52% at 50% 0%, rgba(137, 198, 237, 0.34) 0%, rgba(84, 149, 190, 0.08) 48%, transparent 76%),
-    linear-gradient(135deg, #165c89 0%, #113a61 52%, #09345f 100%);
-  border: 1px solid rgba(187, 214, 235, 0.22);
-  box-shadow: 0 24px 60px rgba(9, 36, 66, 0.24);
+    radial-gradient(68% 54% at 50% 0%, rgba(204, 236, 255, 0.48) 0%, rgba(136, 204, 248, 0.14) 48%, transparent 76%),
+    linear-gradient(135deg, #2777b2 0%, #3589c6 48%, #1e6499 100%);
+  border: 1px solid rgba(214, 240, 255, 0.34);
+  box-shadow: 0 24px 58px rgba(24, 84, 132, 0.2);
   color: #ffffff;
 }
 
-/* 复刻 JAFCO Our Investments 的抽象几何斜光色块层 + 胶片噪点 */
+/* 斜向几何高光折射层 + 晴空星尘微光粒子点阵 */
 .ai-navy-stage::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(122deg, rgba(137, 198, 237, 0.14) 0%, rgba(137, 198, 237, 0.14) 36%, transparent 36.2%),
-    linear-gradient(302deg, rgba(9, 52, 95, 0.34) 0%, rgba(9, 52, 95, 0.34) 40%, transparent 40.2%);
+    radial-gradient(2.5px 2.5px at 14% 22%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(2px 2px at 32% 14%, rgba(230, 247, 255, 0.62), transparent),
+    radial-gradient(3px 3px at 46% 32%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(2px 2px at 64% 12%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(2.5px 2.5px at 82% 20%, rgba(230, 247, 255, 0.58), transparent),
+    radial-gradient(2px 2px at 24% 84%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(2.5px 2.5px at 74% 88%, rgba(230, 247, 255, 0.55), transparent),
+    linear-gradient(122deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.14) 36%, transparent 36.2%),
+    linear-gradient(302deg, rgba(16, 66, 106, 0.22) 0%, rgba(16, 66, 106, 0.22) 40%, transparent 40.2%);
   pointer-events: none;
   z-index: 0;
 }
 
+/* 细腻胶片颗粒噪点肌理 */
 .ai-navy-stage::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image: var(--noise-svg);
-  opacity: 0.055;
+  opacity: 0.048;
   mix-blend-mode: overlay;
   pointer-events: none;
   z-index: 0;
@@ -1132,15 +1149,16 @@ button:focus-visible {
 
 .ai-navy-stage h2 {
   color: #ffffff;
+  text-shadow: 0 2px 14px rgba(15, 58, 92, 0.18);
 }
 
 .ai-navy-stage .feature-lead {
-  color: rgba(235, 245, 253, 0.88);
+  color: rgba(242, 250, 255, 0.93);
 }
 
 html.large-text-mode .ai-navy-stage .feature-lead,
 html.large-text-mode .clean-points-glass span {
-  color: #f4faff;
+  color: #ffffff;
 }
 
 .feature-row {
@@ -1163,8 +1181,8 @@ html.large-text-mode .clean-points-glass span {
 }
 
 .ai-navy-stage .feature-media img {
-  box-shadow: 0 22px 48px rgba(4, 20, 38, 0.38);
-  border: 1px solid rgba(240, 252, 255, 0.22);
+  box-shadow: 0 20px 44px rgba(14, 58, 94, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.36);
 }
 
 .media-caption {
@@ -1172,11 +1190,11 @@ html.large-text-mode .clean-points-glass span {
   margin-top: 12px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--sea-deep);
+  color: var(--sky-deep);
 }
 
 .media-caption-dark {
-  color: var(--halo-sky);
+  color: #eaf6ff;
 }
 
 .feature-copy h2 {
@@ -1206,10 +1224,10 @@ html.large-text-mode .clean-points-glass span {
   align-items: flex-start;
   gap: 14px;
   padding: 16px 18px;
-  background-color: rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(187, 214, 235, 0.24);
+  background-color: rgba(16, 62, 98, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: var(--radius-md);
   transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
@@ -1218,15 +1236,15 @@ html.large-text-mode .clean-points-glass span {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(85% 90% at 50% 0%, rgba(137, 198, 237, 0.26) 0%, transparent 70%);
+  background: radial-gradient(85% 90% at 50% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 70%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
 
 .clean-points-glass li:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(240, 252, 255, 0.42);
+  background-color: rgba(16, 62, 98, 0.28);
+  border-color: rgba(255, 255, 255, 0.56);
   transform: translateY(-2px);
 }
 
@@ -1238,8 +1256,8 @@ html.large-text-mode .clean-points-glass span {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background-color: var(--halo-glow);
-  box-shadow: 0 0 0 4px rgba(137, 198, 237, 0.22);
+  background-color: #d6f0ff;
+  box-shadow: 0 0 0 4px rgba(214, 240, 255, 0.28);
   margin-top: 9px;
   flex-shrink: 0;
   position: relative;
@@ -1258,14 +1276,14 @@ html.large-text-mode .clean-points-glass span {
 .clean-points-glass span {
   display: block;
   font-size: 0.9rem;
-  color: rgba(232, 243, 252, 0.88);
+  color: rgba(242, 250, 255, 0.92);
   line-height: 1.68;
   position: relative;
   z-index: 1;
 }
 
 /* ==========================================================================
-   4. 子女常见疑问 FAQ（纯净白底高留白 + 1px 极细建筑边框）
+   4. 子女常见疑问 FAQ（云朵白高留白 + 1px 晴空细边框）
    ========================================================================== */
 .faq-split {
   display: grid;
@@ -1303,9 +1321,9 @@ html.large-text-mode .clean-points-glass span {
 }
 
 .faq-item.is-open {
-  border-color: #b9c8e0;
-  background: linear-gradient(180deg, rgba(240, 252, 255, 0.36) 0%, #ffffff 34%);
-  box-shadow: 0 10px 26px rgba(17, 58, 97, 0.055);
+  border-color: #a9d1ee;
+  background: linear-gradient(180deg, rgba(225, 240, 252, 0.42) 0%, #ffffff 34%);
+  box-shadow: 0 10px 26px rgba(30, 91, 136, 0.06);
 }
 
 .faq-question {
@@ -1320,14 +1338,14 @@ html.large-text-mode .clean-points-glass span {
   text-align: left;
   font-size: 1.03rem;
   font-weight: 600;
-  color: var(--jafco-ink);
+  color: var(--ink-main);
 }
 
 .faq-icon {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background-color: #f0f4f9;
+  background-color: var(--bg-tint);
   position: relative;
   flex-shrink: 0;
 }
@@ -1340,7 +1358,7 @@ html.large-text-mode .clean-points-glass span {
   left: 50%;
   width: 11px;
   height: 2px;
-  background-color: var(--sea-deep);
+  background-color: var(--sky-deep);
   transform: translate(-50%, -50%);
   transition: transform 0.2s ease;
 }
@@ -1357,11 +1375,11 @@ html.large-text-mode .clean-points-glass span {
   padding: 14px 24px 20px;
   color: var(--ink-body);
   font-size: 0.96rem;
-  border-top: 1px solid #eef2f6;
+  border-top: 1px solid #ebf4fb;
 }
 
 /* ==========================================================================
-   5. 关于我们：冰蓝冷雾光场 + 梧桐实拍 + 三方共融价值观磨砂卡
+   5. 关于我们：晴空冰天蓝弥散光场 + 梧桐实拍 + 三方共融价值观磨砂卡
    ========================================================================== */
 .about-banner {
   display: grid;
@@ -1384,12 +1402,12 @@ html.large-text-mode .clean-points-glass span {
 .about-mission {
   padding: 14px 18px;
   border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.86);
+  background-color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  border-left: 3.5px solid var(--sea-glass);
-  color: var(--jafco-ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-left: 3.5px solid var(--sky-primary);
+  color: var(--ink-main) !important;
   margin-bottom: 0 !important;
 }
 
@@ -1398,7 +1416,7 @@ html.large-text-mode .clean-points-glass span {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: var(--shadow-md);
 }
 
@@ -1410,17 +1428,17 @@ html.large-text-mode .clean-points-glass span {
   font-size: 1rem;
   color: var(--ink-body);
   padding: 15px 22px;
-  background-color: rgba(255, 255, 255, 0.82);
+  background-color: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: var(--radius-md);
   line-height: 1.7;
-  box-shadow: 0 4px 18px rgba(17, 58, 97, 0.04);
+  box-shadow: 0 4px 18px rgba(30, 91, 136, 0.045);
 }
 
 .values-intro strong {
-  color: var(--sea-deep);
+  color: var(--sky-deep);
   font-weight: 700;
 }
 
@@ -1433,7 +1451,7 @@ html.large-text-mode .clean-points-glass span {
 .value-card {
   position: relative;
   overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-light);
@@ -1446,7 +1464,7 @@ html.large-text-mode .clean-points-glass span {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(95% 65% at 88% 0%, rgba(137, 198, 237, 0.22) 0%, transparent 68%);
+  background: radial-gradient(95% 65% at 88% 0%, rgba(136, 204, 248, 0.26) 0%, transparent 68%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
@@ -1456,7 +1474,7 @@ html.large-text-mode .clean-points-glass span {
   transform: translateY(-3px);
   background-color: #ffffff;
   border-color: var(--halo-mist);
-  box-shadow: 0 14px 34px rgba(17, 58, 97, 0.08);
+  box-shadow: 0 14px 34px rgba(30, 91, 136, 0.09);
 }
 
 .value-card:hover::after {
@@ -1468,7 +1486,7 @@ html.large-text-mode .clean-points-glass span {
   width: 34px;
   height: 3.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--sea-bright), var(--sea-deep));
+  background: linear-gradient(90deg, var(--sky-bright), var(--sky-deep));
   margin-bottom: 16px;
   position: relative;
   z-index: 1;
@@ -1484,7 +1502,7 @@ html.large-text-mode .clean-points-glass span {
 .value-subtitle {
   font-size: 0.92rem !important;
   font-weight: 700;
-  color: var(--sea-glass) !important;
+  color: var(--sky-primary) !important;
   margin-bottom: 12px;
   position: relative;
   z-index: 1;
@@ -1499,23 +1517,37 @@ html.large-text-mode .clean-points-glass span {
 }
 
 /* ==========================================================================
-   6. 底部「直接联系顾问」深海蓝破晓射光主卡 & JAFCO 冷灰白极简页脚
+   6. 底部「直接联系顾问」晴空蔚蓝破晓射光主卡 & 清爽晴空浅蓝页脚
    ========================================================================== */
 .contact-card {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(64% 62% at 88% 4%, rgba(137, 198, 237, 0.34) 0%, rgba(84, 149, 190, 0.1) 46%, transparent 74%),
-    linear-gradient(135deg, #09345f 0%, #113a61 45%, #165c89 100%);
-  border: 1px solid rgba(187, 214, 235, 0.24);
+    radial-gradient(66% 62% at 88% 4%, rgba(214, 240, 255, 0.5) 0%, rgba(136, 204, 248, 0.16) 46%, transparent 74%),
+    linear-gradient(135deg, #216ba2 0%, #2f80bb 46%, #4596d0 100%);
+  border: 1px solid rgba(214, 240, 255, 0.36);
   border-radius: var(--radius-lg);
   padding: 50px 48px;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 42px;
   align-items: center;
-  box-shadow: 0 24px 58px rgba(9, 36, 66, 0.22);
+  box-shadow: 0 24px 58px rgba(24, 84, 132, 0.18);
   color: #ffffff;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(2.5px 2.5px at 18% 18%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 42% 12%, rgba(235, 248, 255, 0.55), transparent),
+    radial-gradient(3px 3px at 78% 16%, rgba(255, 255, 255, 0.58), transparent),
+    radial-gradient(2px 2px at 66% 86%, rgba(235, 248, 255, 0.5), transparent),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.12) 34%, transparent 34.2%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .contact-card::after {
@@ -1523,7 +1555,7 @@ html.large-text-mode .clean-points-glass span {
   position: absolute;
   inset: 0;
   background-image: var(--noise-svg);
-  opacity: 0.05;
+  opacity: 0.045;
   mix-blend-mode: overlay;
   pointer-events: none;
   z-index: 0;
@@ -1536,25 +1568,26 @@ html.large-text-mode .clean-points-glass span {
 }
 
 .contact-info .section-pill {
-  background: rgba(240, 252, 255, 0.14);
-  border-color: rgba(187, 214, 235, 0.34);
-  color: var(--halo-ice);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
 }
 
 .contact-info h2 {
   font-size: clamp(1.65rem, 2.8vw, 2.15rem);
   margin-bottom: 12px;
   color: #ffffff;
+  text-shadow: 0 2px 12px rgba(15, 58, 92, 0.18);
 }
 
 .contact-desc {
-  color: rgba(235, 245, 253, 0.88);
+  color: rgba(242, 250, 255, 0.93);
   margin-bottom: 24px;
 }
 
 html.large-text-mode .contact-desc,
 html.large-text-mode .contact-meta {
-  color: #f4faff;
+  color: #ffffff;
 }
 
 .contact-methods {
@@ -1566,7 +1599,7 @@ html.large-text-mode .contact-meta {
 
 .method-item {
   background-color: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(240, 252, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   border-radius: var(--radius-md);
   padding: 14px 18px;
   display: flex;
@@ -1584,15 +1617,15 @@ html.large-text-mode .contact-meta {
 
 .method-value {
   font-size: 1.06rem;
-  color: var(--jafco-ink);
+  color: var(--ink-main);
   word-break: break-all;
 }
 
 .copy-btn {
   padding: 7px 16px;
   border-radius: 999px;
-  border: 1px solid var(--jafco-ink);
-  background-color: var(--jafco-ink);
+  border: 1px solid var(--sky-primary);
+  background: linear-gradient(135deg, #4798d1 0%, #2e7cb5 100%);
   color: #ffffff;
   font-size: 0.84rem;
   font-weight: 600;
@@ -1601,13 +1634,13 @@ html.large-text-mode .contact-meta {
 }
 
 .copy-btn:hover {
-  background-color: var(--sea-glass);
-  border-color: var(--sea-glass);
+  background: linear-gradient(135deg, #56a5dc 0%, #3787c1 100%);
+  border-color: var(--sky-hover);
 }
 
 .copy-btn.copied {
-  background-color: #227a5b;
-  border-color: #227a5b;
+  background: #238361;
+  border-color: #238361;
   color: #ffffff;
 }
 
@@ -1616,18 +1649,18 @@ html.large-text-mode .contact-meta {
   flex-wrap: wrap;
   gap: 8px 22px;
   font-size: 0.85rem;
-  color: rgba(220, 236, 248, 0.88);
+  color: rgba(236, 247, 255, 0.92);
 }
 
 .qr-panel {
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(240, 252, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   border-radius: var(--radius-md);
   padding: 28px 24px;
   text-align: center;
-  box-shadow: 0 18px 42px rgba(5, 22, 42, 0.24);
+  box-shadow: 0 18px 40px rgba(17, 66, 104, 0.2);
 }
 
 .qr-placeholder {
@@ -1636,9 +1669,9 @@ html.large-text-mode .contact-meta {
   height: 196px;
   margin: 0 auto 14px;
   border-radius: 16px;
-  border: 1.5px dashed #a8c2d8;
-  background: linear-gradient(180deg, #f5f9fd 0%, #edf2f8 100%);
-  color: var(--sea-deep);
+  border: 1.5px dashed #9fc9e8;
+  background: linear-gradient(180deg, #f4fafe 0%, #e9f4fc 100%);
+  color: var(--sky-deep);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1664,7 +1697,7 @@ html.large-text-mode .contact-meta {
   color: var(--ink-body);
 }
 
-/* JAFCO 原生冷灰白极简页脚 #f0f3f5 + #cddbe2 细线 */
+/* 清爽晴空浅蓝页脚 */
 .site-footer {
   border-top: 1px solid var(--border-divider);
   padding: 40px 0 46px;
@@ -1686,13 +1719,13 @@ html.large-text-mode .contact-meta {
 }
 
 .footer-brand .brand-name {
-  color: var(--jafco-ink);
+  color: var(--ink-main);
 }
 
 .footer-brand .brand-ai-pill {
   background-color: #ffffff;
   border-color: var(--border-divider);
-  color: var(--sea-deep);
+  color: var(--sky-deep);
 }
 
 .footer-slogan {
@@ -1706,11 +1739,11 @@ html.large-text-mode .contact-meta {
   flex-wrap: wrap;
   gap: 20px;
   font-size: 0.88rem;
-  color: var(--jafco-ink);
+  color: var(--ink-main);
 }
 
 .footer-links a:hover {
-  color: var(--sea-primary);
+  color: var(--sky-primary);
 }
 
 .footer-copy {
@@ -1764,7 +1797,6 @@ html.large-text-mode .contact-meta {
     padding: 36px 28px;
   }
 
-  /* 分屏与平板下保持单行四列从左向右推进，仅适度收紧轨道间距保证舒展 */
   .timeline-track {
     gap: 6px;
   }
@@ -1774,7 +1806,6 @@ html.large-text-mode .contact-meta {
     font-size: 0.74rem;
   }
 
-  /* 移动端与平板让 AI 协同看板排在上方保持阅读连贯 */
   .feature-row-reverse .feature-media {
     order: -1;
   }
@@ -1784,7 +1815,6 @@ html.large-text-mode .contact-meta {
   }
 }
 
-/* 大字版在较窄分屏（≤880px）下自动转为单列从上向下有向连线轴，避免大字挤占 4 列 */
 @media (max-width: 880px) {
   html.large-text-mode .mgmt-timeline {
     grid-template-columns: 1fr;
@@ -1799,7 +1829,7 @@ html.large-text-mode .contact-meta {
     bottom: 24px;
     left: 7px;
     width: 2px;
-    background: linear-gradient(180deg, #5495be 0%, #113a61 100%);
+    background: linear-gradient(180deg, #62aee3 0%, #216ba2 100%);
   }
 
   html.large-text-mode .timeline-track {
@@ -1855,7 +1885,6 @@ html.large-text-mode .contact-meta {
     border-radius: 20px;
   }
 
-  /* 移动端窄屏聚焦右侧对视人物主体，确保老人与天蓝衬衫顾问清晰入画 */
   .hero-frame-bg {
     object-position: 68% center;
   }
@@ -1863,9 +1892,9 @@ html.large-text-mode .contact-meta {
   .hero-frame-mask {
     background: linear-gradient(
       0deg,
-      rgba(18, 24, 32, 0.88) 0%,
-      rgba(17, 58, 97, 0.56) 56%,
-      rgba(17, 58, 97, 0.14) 100%
+      rgba(16, 54, 84, 0.86) 0%,
+      rgba(26, 82, 124, 0.52) 56%,
+      rgba(26, 82, 124, 0.12) 100%
     );
   }
 
@@ -1874,7 +1903,6 @@ html.large-text-mode .contact-meta {
     max-width: 100%;
   }
 
-  /* 移动端开启大字版时适度约束首屏主标题字号，避免短句被拆成单字孤行 */
   html.large-text-mode .hero-overlay-copy h1 {
     font-size: clamp(1.65rem, 6.8vw, 2.05rem);
     line-height: 1.3;
@@ -1903,7 +1931,6 @@ html.large-text-mode .contact-meta {
     border-radius: var(--radius-md);
   }
 
-  /* 手机窄竖屏：自动切换为从上向下的左侧有向顺序竖轴 */
   .mgmt-timeline {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1917,7 +1944,7 @@ html.large-text-mode .contact-meta {
     bottom: 24px;
     left: 7px;
     width: 2px;
-    background: linear-gradient(180deg, #5495be 0%, #113a61 100%);
+    background: linear-gradient(180deg, #62aee3 0%, #216ba2 100%);
   }
 
   .timeline-track {
@@ -1930,7 +1957,6 @@ html.large-text-mode .contact-meta {
     top: 5px;
   }
 
-  /* 手机竖屏将箭头转为向下引导微标，放在每张卡片左侧竖线中段 */
   .timeline-connector {
     position: absolute;
     left: -28px;
@@ -1941,7 +1967,7 @@ html.large-text-mode .contact-meta {
     margin-right: 0;
     background: transparent;
     justify-content: center;
-    color: var(--sea-glass);
+    color: var(--sky-primary);
   }
 
   .timeline-connector .connector-arrow {
