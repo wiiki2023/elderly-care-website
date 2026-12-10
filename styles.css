@@ -539,7 +539,7 @@ button:focus-visible {
   position: relative;
   margin-top: -75px;
   padding: 112px 0 92px;
-  background: linear-gradient(180deg, #1d659c 0%, #3183bf 52%, #5ca6dc 86%, var(--bg-page) 100%);
+  background: linear-gradient(180deg, #2b7ebc 0%, #489ad6 52%, #78beed 86%, var(--bg-page) 100%);
   overflow: hidden;
   --hero-scroll: 0;
 }
@@ -684,19 +684,21 @@ button:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: brightness(1.02) saturate(1.03);
 }
 
-/* 晴空深海蓝渐变文字遮罩：无灰暗脏感，白字清晰，右侧眼神交流温暖透亮 */
+/* 清透晴空文字衬底（52% 向右彻底零暗色遮罩，彻底解放老人与顾问的明亮笑脸）+ 右上暖金希望晨光 */
 .hero-frame-mask {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(62% 72% at 22% 16%, rgba(196, 228, 252, 0.18) 0%, transparent 66%),
+    radial-gradient(58% 68% at 88% 14%, rgba(255, 249, 230, 0.34) 0%, rgba(255, 238, 198, 0.14) 44%, transparent 74%),
     linear-gradient(
       90deg,
-      rgba(16, 54, 84, 0.8) 0%,
-      rgba(26, 82, 124, 0.48) 44%,
-      rgba(26, 82, 124, 0.08) 84%
+      rgba(24, 78, 118, 0.58) 0%,
+      rgba(34, 98, 145, 0.34) 30%,
+      rgba(48, 120, 172, 0.08) 46%,
+      rgba(48, 120, 172, 0) 56%
     );
 }
 
@@ -727,15 +729,16 @@ button:focus-visible {
   font-size: clamp(2.25rem, 4.4vw, 3.6rem);
   line-height: 1.22;
   margin-bottom: 18px;
-  text-shadow: 0 2px 18px rgba(12, 44, 70, 0.3);
+  text-shadow: 0 2px 20px rgba(14, 52, 84, 0.42), 0 1px 4px rgba(14, 52, 84, 0.25);
 }
 
 .hero-lead {
-  color: rgba(244, 250, 255, 0.94);
+  color: #ffffff;
   font-size: 1.06rem;
   line-height: 1.78;
   margin-bottom: 30px;
   max-width: 520px;
+  text-shadow: 0 1px 12px rgba(14, 52, 84, 0.36);
 }
 
 .hero-actions {
@@ -1784,6 +1787,12 @@ html.large-text-mode .contact-meta {
     display: flex;
   }
 
+  /* 分屏宽度下适度收紧首屏左侧文字区，避免遮挡老奶奶笑脸 */
+  .hero-overlay-copy {
+    max-width: 450px;
+    padding: 48px 40px;
+  }
+
   .mgmt-hero,
   .feature-row,
   .faq-split,
@@ -1890,12 +1899,14 @@ html.large-text-mode .contact-meta {
   }
 
   .hero-frame-mask {
-    background: linear-gradient(
-      0deg,
-      rgba(16, 54, 84, 0.86) 0%,
-      rgba(26, 82, 124, 0.52) 56%,
-      rgba(26, 82, 124, 0.12) 100%
-    );
+    background:
+      radial-gradient(70% 56% at 86% 12%, rgba(255, 249, 230, 0.32) 0%, transparent 66%),
+      linear-gradient(
+        0deg,
+        rgba(22, 74, 114, 0.72) 0%,
+        rgba(34, 98, 145, 0.36) 44%,
+        rgba(34, 98, 145, 0) 68%
+      );
   }
 
   .hero-overlay-copy {
