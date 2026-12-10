@@ -179,12 +179,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
           x: Math.random() * width,
           y: inUpperBand ? Math.random() * height * 0.62 : Math.random() * height * 0.92,
-          r: 1.1 + Math.random() * 2.1,
+          r: 1.2 + Math.random() * 2.2,
           vx: (Math.random() - 0.5) * 0.16,
           vy: -(0.08 + Math.random() * 0.18),
-          baseAlpha: 0.24 + Math.random() * 0.42,
+          baseAlpha: 0.32 + Math.random() * 0.44,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.008 + Math.random() * 0.012
+          speed: 0.008 + Math.random() * 0.012,
+          // 浅云雾天蓝底色下交替使用晴空浅蓝光点与晶莹纯白晨光微粒，确保层次清晰柔和
+          isSkyTint: idx % 2 === 0
         };
       });
     };
@@ -218,9 +220,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const alpha = p.baseAlpha * (0.68 + 0.32 * Math.sin(p.phase));
         const glowRadius = p.r * 3.2;
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowRadius);
-        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
-        grad.addColorStop(0.45, `rgba(202, 236, 255, ${(alpha * 0.55).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(202, 236, 255, 0)");
+        if (p.isSkyTint) {
+          grad.addColorStop(0, `rgba(88, 166, 224, ${(alpha * 0.52).toFixed(3)})`);
+          grad.addColorStop(0.48, `rgba(148, 206, 248, ${(alpha * 0.26).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(148, 206, 248, 0)");
+        } else {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.96, alpha * 1.25).toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(255, 255, 255, ${(alpha * 0.62).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        }
 
         ctx.fillStyle = grad;
         ctx.beginPath();
