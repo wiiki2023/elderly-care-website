@@ -8,8 +8,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const header = document.getElementById("site-header");
   const fontToggleBtn = document.getElementById("font-toggle-btn");
   const heroSection = document.getElementById("hero-section");
+  const heroMediaLayer = document.getElementById("hero-media-layer");
+  const heroOverlayCopy = document.getElementById("hero-overlay-copy");
+  const heroScrollCue = document.getElementById("hero-scroll-cue");
+  const heroExitVeil = document.getElementById("hero-exit-veil");
+  const heroStickyStage = heroSection?.querySelector(".hero-sticky-stage");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 
   // 1. 老年友好「Aa 大字版」切换与持久化记忆
   const applyFontMode = (isLarge) => {
@@ -47,10 +53,38 @@ document.addEventListener("DOMContentLoaded", () => {
       header?.classList.remove("scrolled");
     }
 
-    // 轻量驱动首屏破晓冰蓝月晕随下滑柔和扩散
-    if (heroSection) {
-      const progress = Math.min(1, Math.max(0, y / 520));
-      heroSection.style.setProperty("--hero-scroll", progress.toFixed(3));
+    // 驱动首屏全屏图片随向下滑动平滑放大（Zoom In），并柔滑淡出文案、融入浅云雾天蓝切入下方内容
+    if (heroSection && heroMediaLayer && !reducedMotion) {
+      const rect = heroSection.getBoundingClientRect();
+      const scrollSpan = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollSpan));
+      const isMobile = window.innerWidth <= 680;
+      const easedZoom = 1 - Math.pow(1 - progress, 2.2);
+      const scale = 1 + easedZoom * (isMobile ? 0.22 : 0.34);
+      heroMediaLayer.style.transform = `scale(${scale.toFixed(4)})`;
+
+      // 前 45% 滚动行程中，首屏文案轻盈上浮淡出，让放大后的温暖笑脸画面完整展现
+      if (heroOverlayCopy) {
+        const copyFade = Math.min(1, progress / 0.45);
+        const copyOpacity = Math.max(0, 1 - copyFade);
+        heroOverlayCopy.style.opacity = copyOpacity.toFixed(3);
+        heroOverlayCopy.style.transform = `translate3d(0, ${(-copyFade * 42).toFixed(1)}px, 0)`;
+        heroOverlayCopy.style.pointerEvents = copyOpacity < 0.08 ? "none" : "auto";
+      }
+
+      // 滑动提示在开始滚动后迅速隐去
+      if (heroScrollCue) {
+        const cueOpacity = Math.max(0, 1 - progress / 0.22);
+        heroScrollCue.style.opacity = cueOpacity.toFixed(3);
+        heroScrollCue.style.transform = `translate3d(0, ${(progress * 28).toFixed(1)}px, 0)`;
+        heroScrollCue.style.pointerEvents = cueOpacity < 0.1 ? "none" : "auto";
+      }
+
+      // 后段行程（58%~100%）浅云雾天蓝柔光幕布轻柔渐显，无痕切换到下方「四项服务」
+      if (heroExitVeil) {
+        const veilProgress = Math.min(1, Math.max(0, (progress - 0.58) / 0.42));
+        heroExitVeil.style.opacity = (veilProgress * 0.94).toFixed(3);
+      }
     }
 
     const scrollPos = y + 150;
@@ -164,7 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const particleCanvas = document.getElementById("hero-particles");
   if (particleCanvas && particleCanvas.getContext && heroSection) {
     const ctx = particleCanvas.getContext("2d");
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     let width = 0;
     let height = 0;
     let particles = [];
@@ -192,7 +225,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const resizeCanvas = () => {
-      const rect = heroSection.getBoundingClientRect();
+      const targetEl = heroStickyStage || heroSection;
+      const rect = targetEl.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, Math.floor(rect.width));
       height = Math.max(1, Math.floor(rect.height));

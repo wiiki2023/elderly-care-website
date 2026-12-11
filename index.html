@@ -52,33 +52,45 @@
   </header>
 
   <main id="top">
-    <!-- 1. 首屏：JAFCO 破晓冰蓝弧形月晕光场 × 宽幅大圆角高清实景对视画框 -->
+    <!-- 1. 首屏：全屏沉浸铺满版面 × 向下滑动平滑放大 × 浅云雾天蓝柔滑切换至下方内容 -->
     <section class="hero-frame-section" id="hero-section">
-      <!-- 纯装饰晴空破晓弧光、悬浮微光粒子、胶片颗粒肌理与底部云白消融过渡层 -->
-      <div class="hero-dawn-bg" aria-hidden="true">
-        <div class="hero-halo-bloom"></div>
-        <div class="hero-halo-arc"></div>
-        <canvas class="hero-particles" id="hero-particles"></canvas>
-        <div class="hero-grain"></div>
-        <div class="hero-bottom-melt"></div>
-      </div>
-
-      <div class="hero-frame-outer">
-        <div class="hero-frame">
+      <div class="hero-sticky-stage">
+        <div class="hero-media-layer" id="hero-media-layer">
           <img class="hero-frame-bg" src="assets/hero-photo.jpg" alt="午后自然光洒进上海居家客厅，银发奶奶与身穿晴空天蓝色棉麻衬衫的养老顾问面对面喝茶，温暖对视微笑交流" loading="eager" />
           <div class="hero-frame-mask" aria-hidden="true"></div>
-          <div class="hero-overlay-copy">
-            <span class="hero-eyebrow">长寿乐爱 · AI 赋能社区居家养老</span>
-            <h1>让每一份关心，<br />都能走到家里。</h1>
-            <p class="hero-lead">
-              将有温度的真人照护、贯穿全程的数字化服务管理与 AI 辅助结合，让老人在熟悉的生活中安稳居家，也让家人多一份放心。
-            </p>
-            <div class="hero-actions">
-              <a href="#services" class="btn btn-primary btn-lg">了解四项服务 ↓</a>
-              <a href="#contact" class="btn btn-glass btn-lg">直接联系顾问</a>
+        </div>
+
+        <!-- 轻盈晨曦微光粒子与细腻胶片颗粒肌理 -->
+        <div class="hero-atmosphere" aria-hidden="true">
+          <canvas class="hero-particles" id="hero-particles"></canvas>
+          <div class="hero-grain"></div>
+        </div>
+
+        <!-- 首屏核心文案与双按钮（随向下滑动优雅微移淡出，凸显放大画面） -->
+        <div class="hero-overlay-wrap">
+          <div class="container hero-overlay-container">
+            <div class="hero-overlay-copy" id="hero-overlay-copy">
+              <span class="hero-eyebrow">长寿乐爱 · AI 赋能社区居家养老</span>
+              <h1>让每一份关心，<br />都能走到家里。</h1>
+              <p class="hero-lead">
+                将有温度的真人照护、贯穿全程的数字化服务管理与 AI 辅助结合，让老人在熟悉的生活中安稳居家，也让家人多一份放心。
+              </p>
+              <div class="hero-actions">
+                <a href="#services" class="btn btn-primary btn-lg">了解四项服务 ↓</a>
+                <a href="#contact" class="btn btn-glass btn-lg">直接联系顾问</a>
+              </div>
             </div>
+
+            <!-- 右下角轻量滑动探索提示 -->
+            <a href="#services" class="hero-scroll-cue" id="hero-scroll-cue" aria-label="向下滑动了解四项服务">
+              <span>向下滑动探索</span>
+              <span class="scroll-arrow" aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
+
+        <!-- 滚动后段浅云雾天蓝柔光转场幕布，平滑衔接下方「四项服务」 -->
+        <div class="hero-exit-veil" id="hero-exit-veil" aria-hidden="true"></div>
       </div>
     </section>
 

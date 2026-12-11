@@ -77,7 +77,7 @@ body {
   color: var(--ink-main);
   background-color: var(--bg-page);
   line-height: 1.8;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -269,16 +269,18 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   顶部双态导航栏（首屏清透浅冰蓝毛玻璃态 → 滚动吸顶纯白悬浮态）+ 老年“Aa 大字版”
+   顶部双态导航栏（首屏全屏图上方清透冰白毛玻璃态 → 滚动吸顶纯白悬浮态）+ 老年“Aa 大字版”
    ========================================================================== */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  background-color: rgba(242, 249, 255, 0.62);
+  background-color: rgba(245, 250, 255, 0.74);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(195, 219, 240, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -486,152 +488,33 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   1. 首屏：浅云雾天蓝弥散底色 × 破晓云白弧光 × 悬浮微光粒子 × 真人对视画框
+   1. 首屏：全屏铺满沉浸版面 × 向下滑动平滑放大 × 浅云雾天蓝柔滑切换下方内容
    ========================================================================== */
 .hero-frame-section {
   position: relative;
-  margin-top: -75px;
-  padding: 112px 0 92px;
-  background:
-    radial-gradient(62% 48% at 14% 10%, rgba(255, 255, 255, 0.86) 0%, rgba(226, 241, 252, 0.44) 50%, transparent 78%),
-    radial-gradient(56% 52% at 88% 28%, rgba(178, 219, 249, 0.62) 0%, rgba(208, 233, 251, 0.36) 56%, transparent 84%),
-    linear-gradient(180deg, #d6ebfa 0%, #dfeefb 48%, #eaf4fc 84%, var(--bg-page) 100%);
+  height: 210vh;
+  background-color: var(--bg-page);
+}
+
+.hero-sticky-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
   overflow: hidden;
-  --hero-scroll: 0;
+  background-color: #d6ebfa;
 }
 
-.hero-dawn-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-/* 上方晴空云雾柔焦极光层：随页面下滑柔和扩散 */
-.hero-halo-bloom {
-  position: absolute;
-  left: 50%;
-  top: -86px;
-  width: 138vw;
-  min-width: 1220px;
-  height: 560px;
-  transform: translateX(-50%) scale(calc(1 + var(--hero-scroll, 0) * 0.16));
-  background: radial-gradient(
-    ellipse 64% 56% at 50% 42%,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(232, 246, 255, 0.7) 36%,
-    rgba(182, 221, 250, 0.34) 64%,
-    transparent 100%
-  );
-  filter: blur(calc(30px + var(--hero-scroll, 0) * 34px));
-  will-change: transform, filter;
-}
-
-/* 保留弧形破晓天际光环，以清透浅云雾天蓝与纯白高光弧边演绎 */
-.hero-halo-arc {
-  position: absolute;
-  left: 50%;
-  top: 64px;
-  width: 164vw;
-  min-width: 1520px;
-  height: 164vw;
-  min-height: 1520px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 0%,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(225, 241, 253, 0.68) 11%,
-    rgba(204, 231, 250, 0.56) 28%,
-    rgba(221, 238, 251, 0.42) 54%,
-    transparent 78%
-  );
-  box-shadow:
-    0 -22px 64px rgba(255, 255, 255, 0.94),
-    0 -4px 18px rgba(255, 255, 255, 0.98),
-    0 -2px 10px rgba(138, 198, 242, 0.34),
-    inset 0 2px 10px rgba(255, 255, 255, 0.98),
-    inset 0 24px 58px rgba(176, 218, 249, 0.36);
-  transform: translateX(-50%) scale(calc(1 + var(--hero-scroll, 0) * 0.08));
-  animation: haloPulse 8.5s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes haloPulse {
-  0% {
-    opacity: 0.93;
-    filter: blur(1.4px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(2.5px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-halo-arc {
-    animation: none;
-  }
-}
-
-/* 清晨晴空悬浮柔焦微光粒子 Canvas 层 */
-.hero-particles {
+.hero-media-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  transform-origin: 65% 42%;
+  will-change: transform;
   z-index: 1;
-}
-
-/* 极细胶片颗粒噪点肌理层（与全站浅天蓝弥散光场保持一致的纸感微颗粒肌理） */
-.hero-grain {
-  position: absolute;
-  inset: 0;
-  background-image: var(--noise-svg);
-  opacity: 0.034;
-  mix-blend-mode: multiply;
-  z-index: 2;
-}
-
-/* 底部浅云雾天蓝—云朵白无缝消融带，温和衔接到下方主舞台 */
-.hero-bottom-melt {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 156px;
-  z-index: 3;
-  background: linear-gradient(
-    180deg,
-    rgba(223, 238, 251, 0) 0%,
-    rgba(236, 245, 253, 0.72) 48%,
-    rgba(245, 250, 254, 0.95) 80%,
-    var(--bg-page) 100%
-  );
-}
-
-.hero-frame-outer {
-  position: relative;
-  z-index: 4;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.hero-frame {
-  position: relative;
-  min-height: 580px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
-  box-shadow:
-    0 24px 56px rgba(30, 91, 136, 0.14),
-    0 4px 16px rgba(30, 91, 136, 0.06),
-    0 -10px 34px rgba(255, 255, 255, 0.72);
-  background-color: #d6ebfa;
 }
 
 .hero-frame-bg {
@@ -640,53 +523,98 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  filter: brightness(1.02) saturate(1.03);
+  object-position: 64% 38%;
+  filter: brightness(1.01) saturate(1.02);
 }
 
-/* 清透晴空文字衬底（52% 向右彻底零暗色遮罩，彻底解放老人与顾问的明亮笑脸）+ 右上暖金希望晨光 */
+/* 清透晴空文字衬底（54% 往右彻底无暗色遮罩，保留老人与顾问明亮笑脸）+ 右上暖金晨光 */
 .hero-frame-mask {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(58% 68% at 88% 14%, rgba(255, 249, 230, 0.34) 0%, rgba(255, 238, 198, 0.14) 44%, transparent 74%),
+    radial-gradient(56% 64% at 88% 14%, rgba(255, 249, 232, 0.24) 0%, rgba(255, 240, 206, 0.1) 44%, transparent 72%),
     linear-gradient(
       90deg,
-      rgba(24, 78, 118, 0.58) 0%,
-      rgba(34, 98, 145, 0.34) 30%,
-      rgba(48, 120, 172, 0.08) 46%,
-      rgba(48, 120, 172, 0) 56%
+      rgba(20, 66, 102, 0.62) 0%,
+      rgba(28, 86, 130, 0.38) 30%,
+      rgba(44, 110, 160, 0.1) 46%,
+      rgba(44, 110, 160, 0) 56%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(18, 56, 88, 0.36) 0%,
+      rgba(18, 56, 88, 0.08) 28%,
+      transparent 52%
     );
 }
 
-.hero-overlay-copy {
-  position: relative;
+/* 晨曦悬浮柔焦微光粒子与细腻胶片颗粒肌理层 */
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: 2;
-  max-width: 640px;
-  padding: 68px 72px;
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-svg);
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+}
+
+/* 首屏前景内容层：左下大字主标题与双按钮 + 右下向下滑动探索提示 */
+.hero-overlay-wrap {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 112px 0 68px;
+}
+
+.hero-overlay-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero-overlay-copy {
+  max-width: 600px;
   color: #ffffff;
+  will-change: transform, opacity;
 }
 
 .hero-eyebrow {
   display: inline-block;
   padding: 6px 14px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   color: #f4fbff;
   font-size: 0.84rem;
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .hero-overlay-copy h1 {
   color: #ffffff;
-  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
-  line-height: 1.22;
+  font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+  line-height: 1.2;
   margin-bottom: 18px;
-  text-shadow: 0 2px 20px rgba(14, 52, 84, 0.42), 0 1px 4px rgba(14, 52, 84, 0.25);
+  text-shadow: 0 3px 22px rgba(14, 52, 84, 0.44), 0 1px 4px rgba(14, 52, 84, 0.28);
 }
 
 .hero-lead {
@@ -695,7 +623,7 @@ button:focus-visible {
   line-height: 1.78;
   margin-bottom: 30px;
   max-width: 520px;
-  text-shadow: 0 1px 12px rgba(14, 52, 84, 0.36);
+  text-shadow: 0 1px 14px rgba(14, 52, 84, 0.4);
 }
 
 .hero-actions {
@@ -712,6 +640,71 @@ button:focus-visible {
 
 .hero-actions .btn-primary:hover {
   background: linear-gradient(135deg, #62b1e7 0%, #3a8cc7 100%);
+}
+
+/* 右下角轻量滑动探索引导（对齐 SANU 首屏 Scroll ↓ 仪式感） */
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 8px rgba(14, 52, 84, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition), transform var(--transition);
+  will-change: transform, opacity;
+}
+
+.hero-scroll-cue:hover {
+  background-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-2px);
+}
+
+.hero-scroll-cue .scroll-arrow {
+  display: inline-block;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* 滚动后段浅云雾天蓝柔光转场幕布：随放大渐显并无缝切入下方「四项服务」 */
+.hero-exit-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(64% 48% at 22% 16%, rgba(255, 255, 255, 0.85) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(218, 237, 251, 0.92) 0%, rgba(235, 245, 253, 0.96) 54%, var(--bg-page) 100%);
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame-section {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .hero-scroll-cue .scroll-arrow {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
@@ -1745,9 +1738,12 @@ html.large-text-mode .contact-meta {
   }
 
   /* 分屏宽度下适度收紧首屏左侧文字区，避免遮挡老奶奶笑脸 */
+  .hero-overlay-wrap {
+    padding: 108px 0 54px;
+  }
+
   .hero-overlay-copy {
-    max-width: 450px;
-    padding: 48px 40px;
+    max-width: 430px;
   }
 
   .mgmt-hero,
@@ -1828,27 +1824,11 @@ html.large-text-mode .contact-meta {
   }
 
   .hero-frame-section {
-    padding: 96px 0 60px;
+    height: 162vh;
   }
 
-  .hero-halo-arc {
-    top: 44px;
-    min-width: 980px;
-    min-height: 980px;
-  }
-
-  .hero-bottom-melt {
-    height: 92px;
-  }
-
-  .hero-frame-outer {
-    padding: 0 12px;
-  }
-
-  .hero-frame {
-    min-height: 480px;
-    align-items: flex-end;
-    border-radius: 20px;
+  .hero-sticky-stage {
+    min-height: 540px;
   }
 
   .hero-frame-bg {
@@ -1860,15 +1840,28 @@ html.large-text-mode .contact-meta {
       radial-gradient(70% 56% at 86% 12%, rgba(255, 249, 230, 0.32) 0%, transparent 66%),
       linear-gradient(
         0deg,
-        rgba(22, 74, 114, 0.72) 0%,
-        rgba(34, 98, 145, 0.36) 44%,
+        rgba(22, 74, 114, 0.74) 0%,
+        rgba(34, 98, 145, 0.38) 44%,
         rgba(34, 98, 145, 0) 68%
       );
   }
 
+  .hero-overlay-wrap {
+    padding: 96px 0 36px;
+  }
+
+  .hero-overlay-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
   .hero-overlay-copy {
-    padding: 36px 24px 32px;
     max-width: 100%;
+  }
+
+  .hero-scroll-cue {
+    display: none;
   }
 
   html.large-text-mode .hero-overlay-copy h1 {
