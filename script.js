@@ -304,4 +304,132 @@ document.addEventListener("DOMContentLoaded", () => {
       animId = window.requestAnimationFrame(loop);
     }
   }
+
+  // 8. 「真人主导 · AI 协同」深海晴空蓝版块背景动态星星（柔和呼吸闪烁 + 轻盈微漂浮 + 主星微星芒）
+  const aiStage = document.getElementById("ai-navy-stage");
+  const aiStarsCanvas = document.getElementById("ai-stage-stars");
+  if (aiStage && aiStarsCanvas && aiStarsCanvas.getContext) {
+    const sCtx = aiStarsCanvas.getContext("2d");
+    let sWidth = 0;
+    let sHeight = 0;
+    let stars = [];
+    let sAnimId = null;
+    let isAiStageVisible = false;
+
+    const createStars = () => {
+      const count = sWidth < 720 ? 28 : 46;
+      stars = Array.from({ length: count }, (_, idx) => {
+        const isBrightStar = idx % 4 === 0;
+        return {
+          x: Math.random() * sWidth,
+          y: Math.random() * sHeight,
+          r: isBrightStar ? 1.7 + Math.random() * 1.1 : 0.85 + Math.random() * 1.05,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(0.07 + Math.random() * 0.17),
+          baseAlpha: isBrightStar ? 0.62 + Math.random() * 0.34 : 0.35 + Math.random() * 0.38,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.022 + Math.random() * 0.032,
+          isBrightStar
+        };
+      });
+    };
+
+    const resizeStarsCanvas = () => {
+      const rect = aiStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sWidth = Math.max(1, Math.floor(rect.width));
+      sHeight = Math.max(1, Math.floor(rect.height));
+      aiStarsCanvas.width = Math.floor(sWidth * dpr);
+      aiStarsCanvas.height = Math.floor(sHeight * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createStars();
+    };
+
+    const drawStarsFrame = (animate) => {
+      sCtx.clearRect(0, 0, sWidth, sHeight);
+      for (const st of stars) {
+        if (animate) {
+          st.x += st.vx;
+          st.y += st.vy;
+          st.phase += st.twinkleSpeed;
+
+          if (st.y < -10) {
+            st.y = sHeight + 8;
+            st.x = Math.random() * sWidth;
+          }
+          if (st.x < -10) st.x = sWidth + 10;
+          if (st.x > sWidth + 10) st.x = -10;
+        }
+
+        // 呼吸闪烁曲线：在 0.25 ~ 1.0 倍亮度之间自然明暗跳动
+        const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(st.phase));
+        const alpha = Math.min(1, st.baseAlpha * twinkle);
+        const haloR = st.r * (st.isBrightStar ? 4.2 : 3.0);
+
+        const grad = sCtx.createRadialGradient(st.x, st.y, 0, st.x, st.y, haloR);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(214, 242, 255, ${(alpha * 0.55).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(180, 228, 255, 0)");
+
+        sCtx.fillStyle = grad;
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, haloR, 0, Math.PI * 2);
+        sCtx.fill();
+
+        // 明亮主星叠加细腻十字微星芒，增强肉眼可见的灵动星光闪烁感
+        if (st.isBrightStar && twinkle > 0.52) {
+          const flareLen = st.r * (2.6 + twinkle * 1.8);
+          sCtx.strokeStyle = `rgba(245, 252, 255, ${(alpha * 0.52).toFixed(3)})`;
+          sCtx.lineWidth = 0.85;
+          sCtx.beginPath();
+          sCtx.moveTo(st.x - flareLen, st.y);
+          sCtx.lineTo(st.x + flareLen, st.y);
+          sCtx.moveTo(st.x, st.y - flareLen);
+          sCtx.lineTo(st.x, st.y + flareLen);
+          sCtx.stroke();
+        }
+      }
+    };
+
+    const loopStars = () => {
+      if (!isAiStageVisible) {
+        sAnimId = null;
+        return;
+      }
+      drawStarsFrame(true);
+      sAnimId = window.requestAnimationFrame(loopStars);
+    };
+
+    resizeStarsCanvas();
+    window.addEventListener("resize", () => {
+      resizeStarsCanvas();
+      if (reducedMotion) drawStarsFrame(false);
+    });
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => {
+        resizeStarsCanvas();
+        if (reducedMotion || !isAiStageVisible) drawStarsFrame(false);
+      });
+      ro.observe(aiStage);
+    }
+
+    if (reducedMotion) {
+      drawStarsFrame(false);
+    } else if ("IntersectionObserver" in window) {
+      const stageObserver = new IntersectionObserver(
+        (entries) => {
+          isAiStageVisible = Boolean(entries[0]?.isIntersecting);
+          if (isAiStageVisible && sAnimId === null) {
+            sAnimId = window.requestAnimationFrame(loopStars);
+          }
+        },
+        { threshold: 0.05 }
+      );
+      stageObserver.observe(aiStage);
+    } else {
+      isAiStageVisible = true;
+      sAnimId = window.requestAnimationFrame(loopStars);
+    }
+  }
 });
