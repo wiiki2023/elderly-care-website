@@ -100,10 +100,12 @@ h1, h2, h3, h4 {
   font-weight: 700;
   line-height: 1.28;
   color: var(--ink-main);
+  text-wrap: balance;
 }
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 a:focus-visible,
@@ -840,7 +842,7 @@ button:focus-visible {
 }
 
 .value-add-item {
-  padding: 16px 17px;
+  padding: 15px 15px;
   border-radius: 14px;
   background: linear-gradient(180deg, #f5fafe 0%, #edf6fd 100%);
   border: 1px solid #cde2f3;
@@ -888,9 +890,9 @@ button:focus-visible {
 }
 
 .value-add-item strong {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--ink-main);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .value-add-item span:last-child {
@@ -1382,6 +1384,10 @@ html.large-text-mode .clean-points-glass span {
   color: var(--ink-main);
 }
 
+.faq-question > span:first-child {
+  text-wrap: balance;
+}
+
 .faq-icon {
   width: 26px;
   height: 26px;
@@ -1561,6 +1567,36 @@ html.large-text-mode .clean-points-glass span {
   z-index: 1;
 }
 
+/* 三方共融价值观分条列表：老人与家属 / 一线护理员 / 合作伙伴工整对仗 */
+.value-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  position: relative;
+  z-index: 1;
+}
+
+.value-list li {
+  color: var(--ink-body);
+  font-size: 0.91rem;
+  line-height: 1.65;
+  padding-top: 11px;
+  border-top: 1px solid #e8f2fa;
+}
+
+.value-list li:first-child {
+  padding-top: 2px;
+  border-top: none;
+}
+
+.value-list strong {
+  color: var(--ink-main);
+  font-weight: 700;
+}
+
 /* ==========================================================================
    6. 底部「直接联系顾问」晴空蔚蓝破晓射光主卡 & 清爽晴空浅蓝页脚
    ========================================================================== */
@@ -1576,7 +1612,7 @@ html.large-text-mode .clean-points-glass span {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 42px;
-  align-items: center;
+  align-items: stretch;
   box-shadow: 0 24px 58px rgba(24, 84, 132, 0.18);
   color: #ffffff;
 }
@@ -1703,37 +1739,35 @@ html.large-text-mode .contact-meta {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.96);
   border-radius: var(--radius-md);
-  padding: 28px 24px;
+  padding: 32px 26px;
   text-align: center;
   box-shadow: 0 18px 40px rgba(17, 66, 104, 0.2);
-}
-
-.qr-placeholder {
-  width: 196px;
-  max-width: 100%;
-  height: 196px;
-  margin: 0 auto 14px;
-  border-radius: 16px;
-  border: 1.5px dashed #9fc9e8;
-  background: linear-gradient(180deg, #f4fafe 0%, #e9f4fc 100%);
-  color: var(--sky-deep);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px;
 }
 
-.qr-placeholder span {
-  font-size: 0.86rem;
-  font-weight: 600;
+.qr-code-box {
+  width: 232px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 18px;
+  padding: 10px;
+  border-radius: 18px;
+  background-color: #ffffff;
+  border: 1px solid #d5e6f3;
+  box-shadow: 0 6px 18px rgba(30, 91, 136, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.qr-placeholder small {
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-  line-height: 1.4;
+.qr-code-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
 }
 
 .qr-tip {
