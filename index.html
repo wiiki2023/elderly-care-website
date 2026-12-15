@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>长寿乐爱（AI）｜让每一份关心，都能走到家里</title>
   <meta name="description" content="长寿乐爱（AI），扎根社区的居家养老与家庭支持服务。提供24小时住家保姆、住院一对一照护、出院后1-3个月短期专业照护、4小时陪诊及上海中心城区分时钟点工服务（配套夜间应急响应与适老化改造评估支持）。" />
-  <!-- 引入圆润现代西文字体 Nunito 与免费商用开源寒蝉半圆体 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/243/main/result.css" />
+  <!-- 首屏 WebP 图片按设备分尺寸最高优先级预加载（避免阻塞、加速首屏出图） -->
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-photo-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-photo.webp" media="(min-width: 769px)" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
+  <!-- 免费商用开源寒蝉半圆体：采用非阻塞异步加载，先以系统字体秒开页面，加载完成后平滑切换 -->
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/243/main/result.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fontsapi.zeoseven.com/243/main/result.css" /></noscript>
 </head>
 <body>
   <!-- 顶部极简导航栏：纯文字定制品牌字标 + 老年友好“Aa 大字版”切换按钮 -->
@@ -56,7 +57,11 @@
     <section class="hero-frame-section" id="hero-section">
       <div class="hero-sticky-stage">
         <div class="hero-media-layer" id="hero-media-layer">
-          <img class="hero-frame-bg" src="assets/hero-photo.jpg" alt="午后自然光洒进上海居家客厅，银发奶奶与身穿晴空天蓝色棉麻衬衫的养老顾问面对面喝茶，温暖对视微笑交流" loading="eager" />
+          <picture>
+            <source srcset="assets/hero-photo-mobile.webp" media="(max-width: 768px)" type="image/webp" />
+            <source srcset="assets/hero-photo.webp" type="image/webp" />
+            <img class="hero-frame-bg" src="assets/hero-photo.jpg" alt="午后自然光洒进上海居家客厅，银发奶奶与身穿晴空天蓝色棉麻衬衫的养老顾问面对面喝茶，温暖对视微笑交流" loading="eager" fetchpriority="high" decoding="async" />
+          </picture>
           <div class="hero-frame-mask" aria-hidden="true"></div>
         </div>
 
@@ -109,7 +114,10 @@
           <!-- 服务 01：长期居家 -->
           <article class="service-photo-card reveal" id="service-1">
             <div class="card-photo-wrap">
-              <img src="assets/srv-livein.jpg" alt="24小时住家为老保姆服务实景：阳光餐厅里身穿天蓝色上衣与浅米围裙、利落盘发的照护人员为银发老人端上热汤，两人温和对视微笑" loading="lazy" />
+              <picture>
+                <source srcset="assets/srv-livein.webp" type="image/webp" />
+                <img src="assets/srv-livein.jpg" alt="24小时住家为老保姆服务实景：阳光餐厅里身穿天蓝色上衣与浅米围裙、利落盘发的照护人员为银发老人端上热汤，两人温和对视微笑" loading="lazy" decoding="async" />
+              </picture>
               <span class="photo-tag">长期居家照料</span>
             </div>
             <div class="card-body">
@@ -127,7 +135,10 @@
           <!-- 服务 02：住院陪护 -->
           <article class="service-photo-card reveal" id="service-2">
             <div class="card-photo-wrap">
-              <img src="assets/srv-hospital.jpg" alt="24小时住院一对一照护服务实景：明亮病房床旁身穿天蓝色生活陪护工作服、利落盘发的照护员为银发奶奶递上温水，两人自然对视交流" loading="lazy" />
+              <picture>
+                <source srcset="assets/srv-hospital.webp" type="image/webp" />
+                <img src="assets/srv-hospital.jpg" alt="24小时住院一对一照护服务实景：明亮病房床旁身穿天蓝色生活陪护工作服、利落盘发的照护员为银发奶奶递上温水，两人自然对视交流" loading="lazy" decoding="async" />
+              </picture>
               <span class="photo-tag">住院专人陪护</span>
             </div>
             <div class="card-body">
@@ -148,7 +159,10 @@
           <!-- 服务 03：出院 1–3 个月短期照护 -->
           <article class="service-photo-card reveal" id="service-3">
             <div class="card-photo-wrap">
-              <img src="assets/srv-postdischarge.jpg" alt="出院后短期专业照护实景：洒满清晨暖阳的居家客厅里，身穿晴空天蓝色照护工作服、利落盘发的照护员温和稳妥护扶银发爷爷起身练习，两人微笑信任对视" loading="lazy" />
+              <picture>
+                <source srcset="assets/srv-postdischarge.webp" type="image/webp" />
+                <img src="assets/srv-postdischarge.jpg" alt="出院后短期专业照护实景：洒满清晨暖阳的居家客厅里，身穿晴空天蓝色照护工作服、利落盘发的照护员温和稳妥护扶银发爷爷起身练习，两人微笑信任对视" loading="lazy" decoding="async" />
+              </picture>
               <span class="photo-tag">出院恢复过渡 · 1–3个月</span>
             </div>
             <div class="card-body">
@@ -169,7 +183,10 @@
           <!-- 服务 04：门诊陪诊 -->
           <article class="service-photo-card reveal" id="service-4">
             <div class="card-photo-wrap">
-              <img src="assets/srv-escort.jpg" alt="陪诊服务每次4小时实景：明亮门诊玻璃走廊里身穿天蓝色衬衫、利落盘发并手持资料夹的陪诊顾问侧身指引，与银发奶奶温和对视微笑" loading="lazy" />
+              <picture>
+                <source srcset="assets/srv-escort.webp" type="image/webp" />
+                <img src="assets/srv-escort.jpg" alt="陪诊服务每次4小时实景：明亮门诊玻璃走廊里身穿天蓝色衬衫、利落盘发并手持资料夹的陪诊顾问侧身指引，与银发奶奶温和对视微笑" loading="lazy" decoding="async" />
+              </picture>
               <span class="photo-tag">每次 4 小时</span>
             </div>
             <div class="card-body">
@@ -187,7 +204,10 @@
           <!-- 服务 05（横跨双列宽幅升级卡）：分时钟点工 + 两项居家安全增值能力 -->
           <article class="service-photo-card service-photo-card-wide reveal" id="service-5">
             <div class="card-photo-wrap">
-              <img src="assets/srv-hourly.jpg" alt="上海中心城区分时钟点工为老服务实景：明亮上海公寓客厅里身穿天蓝色工作Polo衫、利落盘发的服务人员为银发奶奶端上鲜切水果，两人亲切对视交谈" loading="lazy" />
+              <picture>
+                <source srcset="assets/srv-hourly.webp" type="image/webp" />
+                <img src="assets/srv-hourly.jpg" alt="上海中心城区分时钟点工为老服务实景：明亮上海公寓客厅里身穿天蓝色工作Polo衫、利落盘发的服务人员为银发奶奶端上鲜切水果，两人亲切对视交谈" loading="lazy" decoding="async" />
+              </picture>
               <span class="photo-tag">上海中心城区</span>
             </div>
             <div class="card-body">
@@ -245,7 +265,10 @@
             </div>
 
             <div class="feature-media">
-              <img src="assets/mgmt-consult.jpg" alt="阳光客厅餐桌旁，身穿晴空天蓝色衬衫、利落盘发的养老顾问摊开手写笔记本，与银发奶奶面对面温暖对视倾听记录需求" loading="lazy" />
+              <picture>
+                <source srcset="assets/mgmt-consult.webp" type="image/webp" />
+                <img src="assets/mgmt-consult.jpg" alt="阳光客厅餐桌旁，身穿晴空天蓝色衬衫、利落盘发的养老顾问摊开手写笔记本，与银发奶奶面对面温暖对视倾听记录需求" loading="lazy" decoding="async" />
+              </picture>
               <span class="media-caption">养老顾问一对一上门认门沟通与全程跟进</span>
             </div>
           </div>
@@ -468,7 +491,10 @@
             </p>
           </div>
           <div class="about-photo">
-            <img src="assets/care-walk-photo.jpg" alt="阳光明媚的上海社区梧桐林荫道上，身穿晴空天蓝色针织衫的照护人员温和挽着银发奶奶散步，两人开怀对视微笑" loading="lazy" />
+            <picture>
+              <source srcset="assets/care-walk-photo.webp" type="image/webp" />
+              <img src="assets/care-walk-photo.jpg" alt="阳光明媚的上海社区梧桐林荫道上，身穿晴空天蓝色针织衫的照护人员温和挽着银发奶奶散步，两人开怀对视微笑" loading="lazy" decoding="async" />
+            </picture>
           </div>
         </div>
 
@@ -551,7 +577,7 @@
           <!-- 顾问企业微信二维码卡片 -->
           <div class="qr-panel">
             <div class="qr-code-box">
-              <img class="qr-code-img" src="assets/advisor-qr.png?v=2" alt="长寿乐爱养老顾问企业微信二维码" loading="lazy" />
+              <img class="qr-code-img" src="assets/advisor-qr.png?v=2" alt="长寿乐爱养老顾问企业微信二维码" loading="lazy" decoding="async" />
             </div>
             <p class="qr-tip">微信扫一扫 · 您的专属养老管家随时在线</p>
           </div>

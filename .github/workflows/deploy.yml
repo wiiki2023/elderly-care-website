@@ -50,6 +50,8 @@ jobs:
             --exclude='README.md' \
             --exclude='logo-proposals-preview.html' \
             --exclude='assets/logo-proposals/' \
+            --exclude='brochure-src/' \
+            --exclude='微信宣传册/' \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             ./ "${SERVER_USER}@${SERVER_HOST}:/var/www/lohais-website/"
 

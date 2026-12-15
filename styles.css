@@ -47,7 +47,7 @@
   --radius-md: 18px;
   --radius-lg: 24px;
 
-  --font-main: "Nunito", "寒蝉半圆体", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-main: "寒蝉半圆体", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --container-width: 1160px;
   --transition: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -78,6 +78,10 @@ body {
   background-color: var(--bg-page);
   line-height: 1.8;
   overflow-x: clip;
+}
+
+picture {
+  display: contents;
 }
 
 img {

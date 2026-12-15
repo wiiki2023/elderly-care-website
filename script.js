@@ -432,4 +432,56 @@ document.addEventListener("DOMContentLoaded", () => {
       sAnimId = window.requestAnimationFrame(loopStars);
     }
   }
+
+  /* ========================================================================
+     6. 跨境弱网图片加载容错：偶发丢包失败时自动静默重试，防止手机端出现破图
+     ======================================================================== */
+  const appendRetryParam = (url, attempt) => {
+    const cleanUrl = url.replace(/([?&])retry=\d+/g, "$1").replace(/[?&]$/, "");
+    const sep = cleanUrl.includes("?") ? "&" : "?";
+    return `${cleanUrl}${sep}retry=${attempt}`;
+  };
+
+  const retryBrokenImage = (img) => {
+    const attempts = Number(img.dataset.retryCount || "0");
+    if (attempts >= 2) return;
+
+    const nextAttempt = attempts + 1;
+    img.dataset.retryCount = String(nextAttempt);
+
+    window.setTimeout(() => {
+      const picture = img.parentElement && img.parentElement.tagName === "PICTURE"
+        ? img.parentElement
+        : null;
+
+      if (picture) {
+        const sources = picture.querySelectorAll("source");
+        if (nextAttempt === 1) {
+          // 第一次重试：给 WebP 源附加重试参数重新拉取
+          sources.forEach((srcEl) => {
+            const raw = srcEl.dataset.origSrcset || srcEl.getAttribute("srcset") || "";
+            if (!srcEl.dataset.origSrcset) srcEl.dataset.origSrcset = raw;
+            if (raw) srcEl.setAttribute("srcset", appendRetryParam(raw, nextAttempt));
+          });
+        } else {
+          // 第二次重试：移除 WebP 源，降级直接拉取原始 JPG 兜底
+          sources.forEach((srcEl) => srcEl.remove());
+        }
+      }
+
+      const rawSrc = img.dataset.origSrc || img.getAttribute("src") || "";
+      if (!img.dataset.origSrc) img.dataset.origSrc = rawSrc;
+      if (rawSrc) {
+        img.setAttribute("src", appendRetryParam(rawSrc, nextAttempt));
+      }
+    }, nextAttempt * 1200);
+  };
+
+  document.querySelectorAll("img").forEach((img) => {
+    img.addEventListener("error", () => retryBrokenImage(img));
+    // 处理脚本初始化前就已经加载失败的图片
+    if (img.complete && img.naturalWidth === 0) {
+      retryBrokenImage(img);
+    }
+  });
 });
