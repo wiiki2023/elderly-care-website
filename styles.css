@@ -5,6 +5,16 @@
             云朵浅白 #f8fbfe · 晴空云雾弥散底 #eaf3fb · 温润深海天蓝墨 #18324a
    适老支持：全站“Aa 大字版”一键切换（20px 基准 + 深浅全区超高对比度 + 弹性无溢出）
    ========================================================================== */
+/* 本地自托管圆润数字与西文字体 Nunito（同源秒加载，零 Google 外链阻塞） */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("assets/fonts/nunito-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* 舒适放松的晴空天蓝基础底色 */
   --bg-page: #f8fbfe;
@@ -47,7 +57,7 @@
   --radius-md: 18px;
   --radius-lg: 24px;
 
-  --font-main: "寒蝉半圆体", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-main: "Nunito", "寒蝉半圆体", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --container-width: 1160px;
   --transition: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -603,15 +613,17 @@ button:focus-visible {
 
 .hero-eyebrow {
   display: inline-block;
-  padding: 6px 14px;
+  padding: 6px 15px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  color: #f4fbff;
+  background-color: rgba(20, 68, 106, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  color: #ffffff;
   font-size: 0.84rem;
   font-weight: 600;
+  text-shadow: 0 1px 6px rgba(10, 38, 64, 0.36);
+  box-shadow: 0 4px 16px rgba(12, 46, 76, 0.16);
   margin-bottom: 18px;
 }
 
@@ -1696,13 +1708,19 @@ html.large-text-mode .contact-meta {
 
 .method-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--ink-muted);
+  margin-bottom: 3px;
 }
 
 .method-value {
-  font-size: 1.06rem;
-  color: var(--ink-main);
+  display: block;
+  font-family: "Nunito", var(--font-main);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: 0.04em;
+  color: var(--sky-deep);
   word-break: break-all;
 }
 
@@ -1979,13 +1997,39 @@ html.large-text-mode .contact-meta {
 
   .hero-frame-mask {
     background:
-      radial-gradient(70% 56% at 86% 12%, rgba(255, 249, 230, 0.32) 0%, transparent 66%),
+      radial-gradient(70% 56% at 86% 12%, rgba(255, 249, 230, 0.28) 0%, transparent 64%),
       linear-gradient(
         0deg,
-        rgba(22, 74, 114, 0.74) 0%,
-        rgba(34, 98, 145, 0.38) 44%,
-        rgba(34, 98, 145, 0) 68%
+        rgba(20, 68, 106, 0.78) 0%,
+        rgba(28, 86, 130, 0.46) 46%,
+        rgba(34, 98, 145, 0.16) 64%,
+        rgba(34, 98, 145, 0) 78%
       );
+  }
+
+  /* 手机端明亮窗帘区域强化首屏顶部小胶囊深晴空蓝毛玻璃衬底，确保白字清晰锐利 */
+  .hero-eyebrow {
+    background-color: rgba(18, 62, 98, 0.76);
+    border-color: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 4px 14px rgba(10, 38, 64, 0.22);
+  }
+
+  .method-item {
+    padding: 13px 15px;
+    gap: 10px;
+  }
+
+  .method-item > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .method-label {
+    font-size: 0.74rem;
+  }
+
+  .method-value {
+    font-size: 1.3rem;
   }
 
   .hero-overlay-wrap {
