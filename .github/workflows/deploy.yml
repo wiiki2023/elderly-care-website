@@ -1,0 +1,58 @@
+name: 自动部署官网到腾讯云服务器
+
+on:
+  # 推送到 main 分支时自动触发部署
+  push:
+    branches:
+      - main
+  # 支持在 GitHub 网页端手动一键触发部署
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: 通过 rsync 同步静态文件到服务器
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取最新代码
+        uses: actions/checkout@v4
+
+      - name: 准备 SSH 部署密钥
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          # 创建 SSH 目录并写入部署专用私钥
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # 将目标服务器指纹加入 known_hosts，避免首次连接交互确认卡住
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: 同步网站文件到服务器目录
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+        run: |
+          # 确保目标网站根目录存在
+          ssh -i ~/.ssh/deploy_key "${SERVER_USER}@${SERVER_HOST}" "mkdir -p /var/www/lohais-website"
+
+          # 使用 rsync 增量同步静态文件并统一修正权限（目录 755，文件 644）
+          rsync -avz --delete \
+            --chmod=D755,F644 \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='.DS_Store' \
+            --exclude='.stitch/' \
+            --exclude='DESIGN.md' \
+            --exclude='README.md' \
+            --exclude='logo-proposals-preview.html' \
+            --exclude='assets/logo-proposals/' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            ./ "${SERVER_USER}@${SERVER_HOST}:/var/www/lohais-website/"
+
+      - name: 清理临时私钥
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

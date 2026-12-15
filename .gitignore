@@ -1,0 +1,16 @@
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 本地设计与开发辅助文件（不提交到线上仓库）
+.stitch/
+DESIGN.md
+logo-proposals-preview.html
+assets/logo-proposals/
+
+# 编辑器与环境变量
+.vscode/
+.idea/
+.env
+.env.*
